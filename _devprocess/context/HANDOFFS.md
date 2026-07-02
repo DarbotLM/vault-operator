@@ -5744,3 +5744,9 @@ Live-Incident nach Reload (Send während 9s-Boot: Chat verschwand nach Boot-Ende
 - **FIX-03-20-01:** `LazyConversationId` (`src/core/history/LazyConversationId.ts`) erzeugt die Conversation-ID lazy sobald der Store initialisiert ist; saveCurrentConversation skippt nicht mehr still bei fehlender ID. Memoisierter create gegen Doppel-IDs bei konkurrierenden Save-Pfaden; reset an allen Konversations-Wechselpunkten.
 
 Live-Verifikation empfohlen: Obsidian reloaden, sofort (während des Boots) eine Nachricht senden; erwartet: Chat bleibt nach Boot-Ende stehen UND erscheint in der History.
+
+### Nachtrag 2026-07-02 (3): IMP-24-05-02 Live-Preiskatalog über OpenRouter
+
+User-Entscheidung: OpenRouter deckt alle gängigen Modelle ab (auch die Bedrock-Modelle) und dient jetzt als Best-Guess-Preisquelle für die Kostenanzeige. Neuer `PriceCatalogService` fetcht `/v1/models` (öffentlich, ohne Key) höchstens einmal pro 24h, persistiert den Snapshot (`price-catalog.json` im GlobalFS-Root) und speist ihn in ModelPricing ein. `getModelPrice` bevorzugt den Live-Katalog (inkl. Intro-Preisen wie Sonnet 5 2/10 und Modellen jenseits der statischen Pflege); die statische Tabelle bleibt Offline-Fallback, Verhalten ohne Netz unverändert. ID-Normalisierung mappt Bedrock- und OpenRouter-Schreibweisen aufeinander. Live gegen die echte API verifiziert (Preise entsprechen exakt den Vendor-Raten inkl. Cache-Read/Write). 20 neue Tests red-green, Suite 3686 passed, tsc clean, Build+Deploy clean.
+
+Bewusste Grenzen: Preise sind Best-Guess (regionale Plattformabweichungen möglich); OpenRouter-`:`-Varianten werden übersprungen; kein Settings-Toggle (Fallback-Verhalten macht ihn entbehrlich).

@@ -64,6 +64,17 @@ ADR-90 (Kosten-Anzeige) wird durch Task 1 operationalisiert.
 
 - 2026-07-02: Plan angelegt (Capture-Commit 3472af98).
 - 2026-07-02: Alle 7 Tasks implementiert, Status auf Done.
+- 2026-07-02 (trigger=bug): FIX-24-05-05 nachgezogen (User-Entscheidung,
+  Thema abschliessen): per-Modell-Akkumulation `usageByModel` durch die
+  ganze Kette AgentTask -> onUsage-Callback -> Sidebar -> TaskMonitor ->
+  TaskTelemetry; Kosten als Summe der per-Modell-computeCost. Task 8,
+  Status zurück auf In Progress bis Task 8 fertig.
+- 2026-07-02: Task 8 (FIX-24-05-05) implementiert und verifiziert
+  (10 neue Tests red-green, Suite 3662 passed, tsc clean, Build+Deploy
+  clean). Status wieder Done. Attribution: Hauptloop/Hard-Limit zur
+  Chunk-Zeit an this.api, Condensing an condensingModelId, FastPath an
+  die interne API-ID, Subtasks via mergeUsageByModel; isSubscription
+  bleibt bewusst am primaeren Modell aufgeloest (dokumentierte Grenze).
 
 ## Implementation Notes
 

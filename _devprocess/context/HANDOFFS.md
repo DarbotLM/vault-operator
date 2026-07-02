@@ -5729,3 +5729,9 @@ TDD red-green pro Fix. 20 neue Tests. Suite 3651 passed + 1 expected fail; 11 Fa
 1. `/testing` für Coverage-Check der neuen Pfade (insb. AgentTask-Report-Sites).
 2. `/security-audit` Delta ist bei dieser Welle nicht zwingend (keine neue Angriffsfläche, keine neuen Dependencies); Kurz-Review im Merge-PR reicht.
 3. `./scripts/merge-to-dev.sh fix/token-cost-audit` nach Review.
+
+### Nachtrag 2026-07-02: FIX-24-05-05 (Summenbepreisung gemischter Modellnutzung)
+
+Auf User-Entscheidung noch in derselben Session gelöst statt als IMP deferred. Per-Modell-Akkumulation `usageByModel` durch die ganze Kette: AgentTask (Hauptloop und Hard-Limit-Recovery attribuieren zur Chunk-Zeit an this.api, Condensing an das Condensing-Modell, FastPath-Planner meldet seine Modell-ID, Subtask-Breakdowns werden gemerged) -> onUsage-Callback (7. Parameter) -> Sidebar -> TaskMonitor -> TaskTelemetry. Kosten werden als Summe der per-Modell-computeCost berechnet (`computeCostForBuckets` in ModelPricing.ts); ohne Breakdown greift der bisherige Single-ID-Pfad. tasks.jsonl persistiert die Breakdown. 10 neue Tests red-green, Suite 3662 passed, tsc clean, Build+Deploy clean.
+
+Bewusste Grenze: das isSubscription-Flag im Footer wird weiterhin über das primäre Modell aufgelöst (ein Task, der Subscription- und API-Modelle mischt, zeigt die Summe mit dem Sub-Flag des Hauptmodells).

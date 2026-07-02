@@ -5735,3 +5735,12 @@ TDD red-green pro Fix. 20 neue Tests. Suite 3651 passed + 1 expected fail; 11 Fa
 Auf User-Entscheidung noch in derselben Session gelöst statt als IMP deferred. Per-Modell-Akkumulation `usageByModel` durch die ganze Kette: AgentTask (Hauptloop und Hard-Limit-Recovery attribuieren zur Chunk-Zeit an this.api, Condensing an das Condensing-Modell, FastPath-Planner meldet seine Modell-ID, Subtask-Breakdowns werden gemerged) -> onUsage-Callback (7. Parameter) -> Sidebar -> TaskMonitor -> TaskTelemetry. Kosten werden als Summe der per-Modell-computeCost berechnet (`computeCostForBuckets` in ModelPricing.ts); ohne Breakdown greift der bisherige Single-ID-Pfad. tasks.jsonl persistiert die Breakdown. 10 neue Tests red-green, Suite 3662 passed, tsc clean, Build+Deploy clean.
 
 Bewusste Grenze: das isSubscription-Flag im Footer wird weiterhin über das primäre Modell aufgelöst (ein Task, der Subscription- und API-Modelle mischt, zeigt die Summe mit dem Sub-Flag des Hauptmodells).
+
+### Nachtrag 2026-07-02 (2): Boot-Race-Fixes FIX-22-07-02 + FIX-03-20-01
+
+Live-Incident nach Reload (Send während 9s-Boot: Chat verschwand nach Boot-Ende, fehlte in der History). Zwei unabhängige, vorbestehende Root-Causes, beide gefixt (TDD red-green, 9 neue Tests):
+
+- **FIX-22-07-02:** FEATURE-2208-Stale-Leaf-Rebuild zykliert nur noch Leaves, deren View nicht instanceof der aktuellen AgentSidebarView-Klasse ist (`src/ui/sidebar/staleLeafGuard.ts`). Der BRAT-Hot-Reload-Fix bleibt funktional (alte Klasse/deferred View wird weiterhin rebuilt), aktive Views überleben den Boot.
+- **FIX-03-20-01:** `LazyConversationId` (`src/core/history/LazyConversationId.ts`) erzeugt die Conversation-ID lazy sobald der Store initialisiert ist; saveCurrentConversation skippt nicht mehr still bei fehlender ID. Memoisierter create gegen Doppel-IDs bei konkurrierenden Save-Pfaden; reset an allen Konversations-Wechselpunkten.
+
+Live-Verifikation empfohlen: Obsidian reloaden, sofort (während des Boots) eine Nachricht senden; erwartet: Chat bleibt nach Boot-Ende stehen UND erscheint in der History.

@@ -36,8 +36,8 @@ Im Live-Incident vom 2026-07-02 kombiniert mit FIX-22-07-02 (View-Zerstörung am
 
 ## Fix
 
-{offen}
+Neue Klasse `LazyConversationId` in `src/core/history/LazyConversationId.ts`: erzeugt die Conversation-ID, sobald ein Store verfügbar ist, memoisiert den in-flight create (konkurrierende Save-Pfade teilen EINE ID) und resolved sofort, wenn schon eine ID existiert. AgentSidebarView nutzt sie in handleSend UND in saveCurrentConversation (der frühere Early-Return auf fehlende ID entfällt; stattdessen wird die ID lazy nachgezogen und dann gespeichert). Der assign-Callback adoptiert die ID nur, wenn die View noch keine hat; reset() an allen vier Konversations-Wechselpunkten (neuer Chat, Laden, Transfer, Löschen).
 
 ## Regression test
 
-{offen}
+`src/core/history/__tests__/LazyConversationId.test.ts` (kein Store -> null, existierende ID ohne create, lazy create + assign, Memoisierung bei konkurrierenden Aufrufen, reset). Regression test verified via red-green cycle on 2026-07-02.

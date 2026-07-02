@@ -35,8 +35,8 @@ Verstärkender Faktor im selben Incident: FIX-03-20-01 (Conversation-ID-Boot-Rac
 
 ## Fix
 
-{offen}
+Neuer Guard `shouldRebuildSidebarLeaf(view, currentViewClass)` in `src/ui/sidebar/staleLeafGuard.ts`: eine Leaf wird nur noch zykliert, wenn ihre View NICHT instanceof der aktuellen AgentSidebarView-Klasse ist (Hot-Reload-Leichen stammen von der alten Klasse bzw. sind deferred; selbst erzeugte Views sind nie stale). main.ts filtert die Leaves vor dem Zyklus; die AutoOpen-Bedingung prüft weiter auf `existing.length === 0`, damit die Semantik unverändert bleibt.
 
 ## Regression test
 
-{offen}
+`src/ui/sidebar/__tests__/staleLeafGuard.test.ts` (Old-Class-View wird rebuilt, deferred/undefined wird rebuilt, aktuelle Instanz NICHT; Source-Pin auf die main.ts-Verdrahtung). Regression test verified via red-green cycle on 2026-07-02.

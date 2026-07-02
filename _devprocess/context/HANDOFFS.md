@@ -5776,3 +5776,30 @@ Keine. Alle 4 substanziellen Findings (L-1, L-2, I-1, I-2) resolved; 1 Low (L-3)
 1. `/consistency-check` mode B fuer den Release-Ready-Check.
 2. `./scripts/merge-to-dev.sh fix/token-cost-audit`.
 3. SEC-20260702-L3 bei Gelegenheit als kleines UX-Item (Opt-out-Toggle) ziehen.
+
+---
+
+## requirements-engineering+architecture-to-coding 2026-07-02
+
+triage: EPIC-41
+triage_kind: improvement
+epic: EPIC-41
+feature: IMP-41-01-01..IMP-41-03-06 (16 Items, 3 Wellen)
+
+**Quelle:** Agent-Loop-Vollanalyse 2026-07-02 (5 parallele Explore-Agents über Loop-Kern, Tool-Pipeline, Context/Condensing, Provider-Layer, Harness). Gesamtbefund: Kontextnutzung und Governance über Best-in-class (Cache-Layout ADR-062, Externalizer, Jaccard-Repetition, Shadow-Git-Checkpoints), Robustheit-Basics und Strukturzukunft dahinter (Retry nur 429/Regex, Approval ohne Timeout, char/4-Drift, 2689-Zeilen-Monolith, kein Resume).
+
+**Artefakte dieser Phase:**
+- EPIC-41-agent-loop-hardening.md (Abgrenzung zu EPIC-24/EPIC-40, 6 ASRs, Erfolgs-Metriken)
+- 16 IMP-Specs unter requirements/improvements/IMP-41-*.md
+- ADR-145 (LoopEngine+State-Machine+Interceptors), ADR-146 (Provider-Resilienz), ADR-147 (Capabilities-Registry), ADR-148 (Token-Counting), ADR-149 (Inflight+MessageLog), ADR-150 (Wire-Adapter), ADR-151 (FastPath-Trust) -- alle Proposed
+- plan-context-epic-41.md (Tech-Anker verifiziert, Wellen-Reihenfolge, Constraints, Blast-Radius)
+- PLAN-44 (20 Tasks T1..T20, TDD-Gates)
+
+**Bindend für /coding:**
+1. TDD durchgehend; Suite (~3693, 11 Bedrock-Failures bekannt) nach jedem Task grün.
+2. Verhaltens-Parität W1+W2 (ASR-41-06); einzige bewusste Verhaltensänderung: Approval-Timeout-Default aktiv.
+3. Wellen-Reihenfolge aus plan-context Section 3 (Batch-Splitter VOR Engine-Extraktion; Engine-Extraktion als letztes W2-Item).
+4. Kein SDK-Umstieg, kein Tokenizer-Bundle, keine neuen Dependencies.
+5. Build+Deploy nach jedem Task.
+
+**Offene Dialog-Punkte:** D-01 (Interceptor-Zyklen -> pre/post-Hooks erlaubt, ADR-145 amendieren), D-02 (count_tokens via requestUrl-Fallback, kein SDK-Bump).

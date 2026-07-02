@@ -1,0 +1,59 @@
+# PLAN-44: EPIC-41 Agent Loop & Harness Hardening
+
+> **Status**: Active
+> **Erstellt**: 2026-07-02
+> **Branch**: feature/epic-41-agent-loop-hardening
+> **Input**: plan-context-epic-41.md, ADR-145..151, IMP-41-Specs
+> **Modus**: TDD durchgehend (RED -> GREEN -> REFACTOR), Build nach jedem Task, Suite-Lauf nach jedem Task
+
+## Kontext
+
+Härtungswelle aus der Agent-Loop-Vollanalyse 2026-07-02. Drei Wellen, 16 Items. Verhaltens-Parität ist das oberste Gate: bestehende ~3693 Tests bleiben grün (11 pre-existing Bedrock-Failures bekannt).
+
+## Task-Breakdown
+
+### Welle 1 (P0)
+
+| Task | Item | Inhalt | Test-First |
+|---|---|---|---|
+| T1 | IMP-41-01-01 | `src/api/retry.ts`: classifyProviderError + executeWithRetry (Retry-After, Backoff+Jitter, abort-aware) | retry.test.ts: Klassifikation je Fehlerform, Backoff-Sequenz, Abort |
+| T2 | IMP-41-01-01 | AgentTask: Regex-Ersatz an :2157/:2188 durch Klassifikation; Provider-Error-Enrichment | Bestehende Emergency-Condense-Tests + neue Klassen-Trigger-Tests |
+| T3 | IMP-41-01-03 | sectionCaps.ts + Assembly-Kappung in systemPrompt.ts | sectionCaps.test.ts: Kappung, Zeilengrenze, Prefix unberührt |
+| T4 | IMP-41-01-04 | TokenEstimator (EMA-Kalibrierung) + Verdrahtung Condensing-Trigger/OutputBudget | TokenEstimator.test.ts: Konvergenz, Clamps, Default-Parität |
+| T5 | IMP-41-01-04 | count_tokens-Seed im Anthropic-Provider (requestUrl-Fallback per D-02) | Provider-Test: Seed-Call-Bedingungen, Fehler-Stille |
+| T6 | IMP-41-01-02 | Approval-Timeout: showApprovalCard-Timer + Abort-Kopplung + Setting | UI-Test (jsdom): Timeout-Resolve, Abort-Resolve, Timer-Cleanup |
+| T7 | IMP-41-01-05 | Signed-Thinking: signature_delta-Capture, ContentBlock.signature, convertMessages-Passback | Wire-Format-Tests: Passback letzter tool_use-Turn, Strip unsignierter |
+
+### Welle 2 (P1)
+
+| Task | Item | Inhalt | Test-First |
+|---|---|---|---|
+| T8 | IMP-41-02-04 | modelCapabilities.ts Registry + Delegates + Paritäts-Invariantentest | Paritäts-Test über komplette Modell-Tabelle |
+| T9 | IMP-41-02-03 | RequestRateLimiter (Token-Bucket) + ApiHandler-Wrapper + rateLimitMs-Mapping | Bucket-Timing (fake timers), Abort, 429-Adaption |
+| T10 | IMP-41-02-05 | FastPath-Trust: trust-Option, Gate-Durchlauf für learned, Filter-Logging | Pipeline-Tests: learned vs user am Mode-Gate |
+| T11 | IMP-41-02-02 | Batch-Splitter: paralleler Präfix + sequenzieller Rest, Result-Order | Timing-Test, Order-Test, Mistake-Parität |
+| T12 | IMP-41-02-01a | LoopState.ts: State-Objekt ersetzt Closure-Variablen (in-place in run()) | Serialisierbarkeits-Test; volle Suite als Paritäts-Gate |
+| T13 | IMP-41-02-01b | AgentLoopEngine-Extraktion (Loop-Kern mit Ports, AgentTask delegiert) | Engine-Tests mit Fake-Ports (4 Szenarien aus SC-1) |
+| T14 | IMP-41-02-01c | Interceptors: FastPath, PowerSteering, Advisor, Stigmergy, RouterEscalation, TodoAnchor einzeln migrieren | Pro Interceptor eigener Test + Suite-Gate |
+
+### Welle 3 (P2)
+
+| Task | Item | Inhalt | Test-First |
+|---|---|---|---|
+| T15 | IMP-41-03-04 | MessageLog (append/commit/rewrite, 3 Generationen) + Engine-Umstellung + Sidebar-Kopie | Log-Tests, Aliasing-Test, Format-Kompatibilität |
+| T16 | IMP-41-03-01 | InflightStore + Snapshot-Hook + Boot-Banner + Resume-Flow | Snapshot/Resume/Discard/Sweeper-Tests |
+| T17 | IMP-41-03-02 | ProviderHealth (Breaker) + optionale Tier-Fallback-Kette | Breaker-Zustandsmaschine, Fallback-Routing, auth-Ausnahme |
+| T18 | IMP-41-03-03 | Wire-Adapter: Golden-Files erzeugen, dann 4 Adapter extrahieren, Provider-Rückbau | Golden-File-Parität je Provider |
+| T19 | IMP-41-03-06 | FileDossier + Zwei-Ebenen-Condense-Summary + reReadAfterCondense-Telemetrie | Dossier-Determinismus, Budget, Condense-Integration |
+| T20 | IMP-41-03-05 | BackgroundTaskRunner + run_in_background-Tool + Status-Kachel | Parallel-Lauf, Write-Gate, Stop-Isolation |
+
+## Verifikation (pro Task)
+
+1. `npx vitest run <neue Tests>` RED vor Implementation, GREEN danach.
+2. `npx tsc --noEmit` clean.
+3. `npx vitest run` volle Suite (Bedrock-11 bekannt).
+4. `npm run build` clean.
+
+## Change Log
+
+- 2026-07-02: Plan angelegt (Status Active), Artefakt-Phase abgeschlossen (EPIC-41, 16 IMP-Specs, ADR-145..151, plan-context).

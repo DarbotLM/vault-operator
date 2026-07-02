@@ -1,0 +1,42 @@
+---
+id: FIX-22-07-02
+feature: FEAT-22-07
+epic: EPIC-22
+adr-refs: []
+plan-refs: []
+depends-on: []
+created: 2026-07-02
+---
+
+# FIX-22-07-02: Stale-Leaf-Rebuild am Boot-Ende zerstört den aktiv genutzten Chat
+
+## Symptom
+
+Nach einem Obsidian-Reload mit langsamem Plugin-Boot (im Live-Fall 9,3s): User sendet während des Boots eine Nachricht, die Response streamt sichtbar, direkt nach Boot-Ende verschwindet der komplette Chat und die Sidebar zeigt einen frischen leeren Zustand.
+
+## Root cause
+
+```
+Plugin-Boot ist langsam (~9s in großen Vaults); die Sidebar-View existiert
+frueh (Workspace-Restore, sidebar.onOpen #1 bei ~0s)
+-> User sendet waehrend des Boots (send.click @ 4.5s), Response kommt (~8s)
+-> Deferred-Init erreicht am Boot-Ende den FEATURE-2208-Block
+   (main.ts:2309-2325, BRAT-Hot-Reload-Fix vom 2026-04-19)
+-> onLayoutReady-Callback feuert sofort (Layout laengst ready)
+-> Block behandelt JEDE existierende Sidebar-Leaf als "stale" und zykliert
+   sie durch setViewState('empty') + setViewState(VIEW_TYPE, active)
+-> die aktiv genutzte View wird zerstoert (onClose) und neu erzeugt
+   (sidebar.onOpen #2) -- der laufende Chat-DOM ist weg
+```
+
+Der Zyklus ist nur fuer echte Hot-Reload-Leichen noetig (View-Instanz stammt von der ALTEN Plugin-Klasse). Eine View, die die aktuelle Plugin-Instanz selbst erzeugt hat (`leaf.view instanceof AgentSidebarView` der aktuellen Klasse), ist nie stale und darf nicht zykliert werden.
+
+Verstärkender Faktor im selben Incident: FIX-03-20-01 (Conversation-ID-Boot-Race), wodurch der zerstörte Chat auch nicht in der History war.
+
+## Fix
+
+{offen}
+
+## Regression test
+
+{offen}

@@ -5750,3 +5750,29 @@ Live-Verifikation empfohlen: Obsidian reloaden, sofort (während des Boots) eine
 User-Entscheidung: OpenRouter deckt alle gängigen Modelle ab (auch die Bedrock-Modelle) und dient jetzt als Best-Guess-Preisquelle für die Kostenanzeige. Neuer `PriceCatalogService` fetcht `/v1/models` (öffentlich, ohne Key) höchstens einmal pro 24h, persistiert den Snapshot (`price-catalog.json` im GlobalFS-Root) und speist ihn in ModelPricing ein. `getModelPrice` bevorzugt den Live-Katalog (inkl. Intro-Preisen wie Sonnet 5 2/10 und Modellen jenseits der statischen Pflege); die statische Tabelle bleibt Offline-Fallback, Verhalten ohne Netz unverändert. ID-Normalisierung mappt Bedrock- und OpenRouter-Schreibweisen aufeinander. Live gegen die echte API verifiziert (Preise entsprechen exakt den Vendor-Raten inkl. Cache-Read/Write). 20 neue Tests red-green, Suite 3686 passed, tsc clean, Build+Deploy clean.
 
 Bewusste Grenzen: Preise sind Best-Guess (regionale Plattformabweichungen möglich); OpenRouter-`:`-Varianten werden übersprungen; kein Settings-Toggle (Fallback-Verhalten macht ihn entbehrlich).
+
+---
+
+## SECURITY-AUDIT (2026-07-02) -- Per-Item, Branch fix/token-cost-audit
+
+**Report:** [_devprocess/analysis/AUDIT-vault-operator-2026-07-02.md](../analysis/AUDIT-vault-operator-2026-07-02.md)
+**Audit summary block + Re-Audit-Delta:** siehe Report. Gesamtrisiko **Low**, 0 Critical/High/Medium.
+
+### Unresolved P0/P1
+
+Keine. Alle 4 substanziellen Findings (L-1, L-2, I-1, I-2) resolved; 1 Low (L-3) bewusst deferred.
+
+### Architectural concerns
+
+- Der Live-Preiskatalog (IMP-24-05-02) fuehrt eine neue Third-Party-Trust-Boundary ein (openrouter.ai). Sie ist jetzt input-validiert (positive/plausible Werte, Persistenz-Revalidierung, Entry-Cap, __proto__-Skiplist) und display-only (kein Routing-/Security-Einfluss, Tier-Classifier laeuft ueber einen separaten Pfad). Kein Redesign noetig.
+- L-3 (SEC-20260702-L3): der Katalog-Fetch feuert bei jedem Start gegen openrouter.ai, auch ohne OpenRouter-Setup. Bewusst deferred, weil der universelle Preisanspruch (auch Bedrock) ein Provider-Gate ausschliesst; ein Settings-Opt-out (Default an) ist die saubere Loesung, aber eine Produktentscheidung.
+
+### Release recommendation
+
+**Green** fuer den Merge von fix/token-cost-audit nach dev. Post-Fix-Verdikt Low. SCA-Baseline unveraendert gegenueber AUDIT-040 (keine Dependency-Aenderungen).
+
+### Next recommended steps
+
+1. `/consistency-check` mode B fuer den Release-Ready-Check.
+2. `./scripts/merge-to-dev.sh fix/token-cost-audit`.
+3. SEC-20260702-L3 bei Gelegenheit als kleines UX-Item (Opt-out-Toggle) ziehen.

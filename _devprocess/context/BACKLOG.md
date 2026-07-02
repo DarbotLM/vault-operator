@@ -3,7 +3,9 @@
 > Single source of truth for state and the artifact relation graph.
 > Status fields live HERE, not in artifact frontmatter.
 
-Last update: 2026-07-02 by coding (IMP-24-05-02 KOMPLETT: Live-Preiskatalog via OpenRouter /v1/models. PriceCatalogService (load + refreshIfStale 24h-TTL, Persistenz price-catalog.json im GlobalFS-Root, defensiv gegen leere/fehlgeschlagene Fetches), getModelPrice-Resolution live-exakt > live-substring > statisch-exakt > statisch-substring > FALLBACK mit ID-Normalisierung (Bedrock eu.anthropic.claude-haiku-4-5-... matcht anthropic/claude-haiku-4.5). Statische Tabelle bleibt Offline-Fallback. 20 neue Tests red-green, Suite 3686 passed (11 pre-existing Bedrock-Failures), tsc clean, Build+Deploy clean. Branch fix/token-cost-audit.)
+Last update: 2026-07-02 by security-audit (Per-Item-Audit des Branch fix/token-cost-audit: Gesamtrisiko Low, 0 Critical/High/Medium, 3 Low + 2 Info. L-1 (unvalidierte/unbegrenzte Preiswerte) + L-2 (Boot-Race-Save speichert Live-Arrays statt Snapshot) + I-1 (Response-Cap) + I-2 (__proto__-Skiplist) RESOLVED (TDD, 7 neue Tests). L-3 (OpenRouter-Beacon ohne Opt-out) deferred als SEC-20260702-L3 (Produktentscheidung). Suite 3693 passed, tsc clean, Build+Deploy clean. Report: _devprocess/analysis/AUDIT-vault-operator-2026-07-02.md. SCA-Delta null. Release-Empfehlung Green.)
+
+[Previous]: Last update: 2026-07-02 by coding (IMP-24-05-02 KOMPLETT: Live-Preiskatalog via OpenRouter /v1/models. PriceCatalogService (load + refreshIfStale 24h-TTL, Persistenz price-catalog.json im GlobalFS-Root, defensiv gegen leere/fehlgeschlagene Fetches), getModelPrice-Resolution live-exakt > live-substring > statisch-exakt > statisch-substring > FALLBACK mit ID-Normalisierung (Bedrock eu.anthropic.claude-haiku-4-5-... matcht anthropic/claude-haiku-4.5). Statische Tabelle bleibt Offline-Fallback. 20 neue Tests red-green, Suite 3686 passed (11 pre-existing Bedrock-Failures), tsc clean, Build+Deploy clean. Branch fix/token-cost-audit.)
 
 [Previous]: Last update: 2026-07-02 by coding (IMP-24-05-02 erfasst: Live-Preiskatalog ueber OpenRouter als Best-Guess fuer alle Modelle inkl. Bedrock. Implementierung folgt in derselben Session. Branch fix/token-cost-audit.)
 
@@ -1037,6 +1039,12 @@ Verwandt: Neue Interaktions-Surface fuer markierten Text in Notes. Elf FEATs in 
 | SEC-034-M41 | Security | Snapshot provider race during async activateView lacks epoch token | Ready | Backlog | AUDIT-034 | SEC | | | 2026-06-24 | InlineToSidebarTransferService.ts:106-149. |
 | SEC-034-L | Security | AUDIT-034 P3 (L-1..L-26) bundle: defensive depth, low-priority refinements | Ready | Backlog | AUDIT-034 | SEC | | | 2026-06-24 | 26 informational/low items including L-22 dev-tooling vulnerabilities, configDir cloud-sync, AstValidator, regex JSON, MCP wrapper, CDN endsWith allowlist, MCP-bridge log redaction, WebFetchTool TOCTOU, Bedrock gateway allowlist, etc. See AUDIT-034 P3 list. |
 
+
+## Standalone Items -- AUDIT-2026-07-02 deferred findings
+
+| ID | Type | Title | Status | Phase | Refs | Source | Commit | Claim | Last change | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-20260702-L3 | Security | OpenRouter-Preiskatalog-Fetch feuert bei jedem Plugin-Start ohne Opt-out | Ready | Backlog | AUDIT-vault-operator-2026-07-02, IMP-24-05-02 | SEC | | | 2026-07-02 | P3 (S effort). CWE-200. `src/main.ts` Wiring + `PriceCatalogService.ts:24,78-80`: GET auf openrouter.ai bei jedem Start, auch fuer User ohne OpenRouter-Setup (IP/Timing/Plugin-Praesenz an Dritte; keine Prompts/PII/Keys). Deferred als Produktentscheidung: der User hat OpenRouter bewusst als universelle Preisquelle fuer ALLE Modelle inkl. Bedrock gewaehlt, ein "nur wenn OpenRouter konfiguriert"-Gate wuerde das Ziel unterlaufen. Fix-Richtung: dedizierter Settings-Opt-out (Default an) statt Provider-Gate. |
 
 ## Standalone Items -- AUDIT-038 fixes (fix/audit-038-all-waves)
 

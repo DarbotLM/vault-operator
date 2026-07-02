@@ -5803,3 +5803,25 @@ feature: IMP-41-01-01..IMP-41-03-06 (16 Items, 3 Wellen)
 5. Build+Deploy nach jedem Task.
 
 **Offene Dialog-Punkte:** D-01 (Interceptor-Zyklen -> pre/post-Hooks erlaubt, ADR-145 amendieren), D-02 (count_tokens via requestUrl-Fallback, kein SDK-Bump).
+
+---
+
+## coding-progress EPIC-41 Session 1 2026-07-03
+
+triage: EPIC-41
+triage_kind: improvement
+epic: EPIC-41
+feature: IMP-41-01-01..IMP-41-03-06
+
+**Stand nach Session 1** (Branch feature/epic-41-agent-loop-hardening, 13 Code-Commits, jeder einzeln grün und deployed):
+
+- **Welle 1 komplett (T1-T7):** `src/api/retry.ts` (Klassifikation, Retry-After, executeWithRetry), `src/core/agent/loopErrorPolicy.ts` (pure Loop-Policy, beide Regex-Stellen ersetzt, 5xx/Netzwerk jetzt retryable), `sectionCaps.ts` (Tail-Caps), `TokenEstimator` (EMA-Kalibrierung aus echten usage-Tokens) + `ApiHandler.countTokens` (Anthropic-Seed), Approval-Timeout (`wireApprovalTimeout`, Setting approvalTimeoutMinutes Default 10, Abort-Kopplung, ApprovalResult.reason), Signed-Thinking-Passback (`ThinkingSegmentCollector`, `prepareThinkingForPassback`, signature_delta-Chunks; schließt FIX-04-03-07).
+- **Welle 2 komplett (T8-T14):** `modelCapabilities.ts` (Aggregator + Paritäts-Test, Design-Abweichung zu ADR-147 im Modul dokumentiert: Delegation an Generations-Regexe statt zweiter Glob-Tabelle), `RequestRateLimiter` + `withRateLimit` (alle Call-Sites, rateLimitMs gemappt, 429-adaptive), FastPath-Trust (`trust: 'user'|'learned'` am Pipeline-Dispatch), `splitToolBatch` (paralleler Präfix + sequenzieller Rest, processToolResult dedupliziert, Abort zwischen sequenziellen Tools), `LoopState` (20 Closure-Vars ersetzt, JSON-serialisierbar), `AgentLoopEngine` Stage 1 (Stream-Consume mit Ports, obsidian-frei testbar), Interceptor-Kontrakt + TodoAnchor (Callback-Mutation beseitigt) + PowerSteering.
+- **Welle 3 teilweise:** T15 `MessageLog` (Fundament, Integration braucht Engine-Stage 3), T16 `InflightStore` (Fundament, Boot-Banner/Resume braucht Engine-Stage 2), T17 `ProviderHealth` Circuit-Breaker KOMPLETT (Decorator outermost in buildApiHandler; Tier-Fallback-Kette als Routing-Folgeschritt).
+- **Mid-Course-Bug:** FIX-04-03-12 (P0 Live-Incident: Bedrock Sonnet 5 "temperature is deprecated"; Claude-5-Generations-Regex in modelSupportsTemperature + modelUsesBudgetTokensThinking; 7 Tests; deployed; Live-Re-Test User bestätigt ausstehend).
+
+**Offen für Session 2 (PLAN-44):** T18 Wire-Adapter (Golden-Files zuerst!), T19 FileDossier/hierarchisches Condensing, T20 Multi-Task-Background, Engine-Stages 2+3 (Preamble/Exit-Checks, Tool-Batch+Condense-Trigger) mit den restlichen Interceptor-Migrationen (FastPath, Advisor, Stigmergy, RouterEscalation), danach MessageLog/Inflight-Integration + Resume-UI.
+
+**Verifikation:** Suite 3857 passed / 11 bekannte Bedrock-Failures (pre-existing, unverändert) / 1 expected fail; tsc clean; Build+Deploy clean nach jedem Task. 164 neue Tests seit Baseline 3693.
+
+**Nächste Schritte:** (1) Live-Re-Test Sonnet 5/Bedrock durch User. (2) /coding Session 2 für T18-T20 + Engine-Stages. (3) Nach W3-Abschluss /testing + /security-audit (V-Model-Checklist), dann Merge-Kette.

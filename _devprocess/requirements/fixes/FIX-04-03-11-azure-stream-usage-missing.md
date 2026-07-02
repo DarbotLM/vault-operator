@@ -31,8 +31,8 @@ github-copilot.ts:180 und kilo-gateway.ts:126 fordern usage unconditionally an; 
 
 ## Fix
 
-{offen}
+`openai.ts` setzt `stream_options.include_usage` jetzt auch für `type === 'azure'` (zusätzlich zu openai/openrouter). Lokale Backends (custom/ollama/lmstudio) bleiben bewusst ausgenommen, weil strikte OpenAI-kompatible Server unbekannte stream_options ablehnen können.
 
 ## Regression test
 
-{offen}
+`src/api/providers/__tests__/azure-stream-usage.test.ts` (Azure bekommt das Flag, openai/openrouter unverändert, lokale Backends weiterhin ohne). Regression test verified via red-green cycle on 2026-07-02.

@@ -31,8 +31,8 @@ Impact begrenzt, da chatgpt-oauth in SUBSCRIPTION_PROVIDERS steht (TaskMonitor.t
 
 ## Fix
 
-{offen}
+`chatgpt-oauth.ts` liest jetzt `usage.input_tokens_details.cached_tokens`, subtrahiert sie vom Input und emittiert sie als `cacheReadTokens` (Konvention IMP-18-01-02, identisch zu openai.ts/github-copilot.ts/kilo-gateway.ts).
 
 ## Regression test
 
-{offen}
+`src/api/providers/__tests__/chatgpt-oauth-cached-tokens.test.ts` (Subtraktion + cacheReadTokens, Verhalten ohne cached_tokens unverändert). Regression test verified via red-green cycle on 2026-07-02.

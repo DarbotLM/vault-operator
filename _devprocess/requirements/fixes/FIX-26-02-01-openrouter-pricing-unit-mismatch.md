@@ -37,8 +37,8 @@ Die Tests maskieren den Bug, weil sie direkt Per-1M-Werte füttern (src/core/rou
 
 ## Fix
 
-{offen}
+`testModelConnection.ts` konvertiert OpenRouter-Preise an der Wire-Boundary mit *1_000_000 (`toUsdPerMillion`); damit stimmen die persistierten Felder mit ihrer Doku (USD pro 1M) und den Classifier-Schwellen überein. Der irreführende Kommentar in `ModelTierClassifier.ts` (classifyByPricing) verweist jetzt auf die Konvertierung. Alte persistierte Per-Token-Werte heilen sich beim nächsten Discovery-Refresh selbst.
 
 ## Regression test
 
-{offen}
+`src/ui/settings/__tests__/openrouterPricingUnits.test.ts` (Wire-Konvertierung + End-to-End: Flagship-Preis wird nicht mehr als 'fast' klassifiziert). Regression test verified via red-green cycle on 2026-07-02.

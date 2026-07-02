@@ -28,8 +28,8 @@ condenseHistory konsumiert vom Provider-Stream nur 'text'-Chunks
 
 ## Fix
 
-{offen}
+Neues Instanz-Feld `auxUsage` in `AgentTask.ts`: der Condensing-Stream akkumuliert usage-Chunks dort hinein; `FastPathExecutor` bekommt einen optionalen onUsage-Konstruktor-Callback, den AgentTask mit einer auxUsage-Closure belegt. `drainAuxUsage()` merged die Werte an allen drei Report-Sites (Success-onUsage/Telemetrie, Abort-Telemetrie, Error-Telemetrie) in die Task-Totals.
 
 ## Regression test
 
-{offen}
+`src/core/__tests__/AgentTask.usageAccounting.test.ts` (describe 'condenseHistory usage accounting'). Regression test verified via red-green cycle on 2026-07-02.

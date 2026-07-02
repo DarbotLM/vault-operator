@@ -5688,3 +5688,44 @@ None. H-1 (Backup-Import Zip-Slip in `BackupTab.doImport`) resolved on the same 
 1. Merge `feature/audit-2026-06-30` back into `feature/perf-implementation`, then `./scripts/merge-to-dev.sh feature/perf-implementation` for the combined EPIC-40 + AUDIT-040 sweep.
 2. After merge: schedule SCA quarterly monitoring tick (per AUDIT-038-003).
 3. When the deferred AUDIT-039 SEC-039-M1..M5 items get fixed, run a delta-audit on their branch only.
+
+---
+
+## CODING (2026-07-02) -- Token-Kosten-Audit Fix-Welle (PLAN-43)
+
+**Branch:** `fix/token-cost-audit` (off `dev`)
+**Quelle:** Kosten-Audit vom 2026-07-02 (Multi-Agent-Workflow, 14 Agents; alle Findings adversarial gegen Code und offizielle Preislisten verifiziert).
+
+### Implementiert
+
+- **FIX-24-05-01** Preistabelle `ModelPricing.ts`: Opus 4.5-4.8 auf 5/25 (Legacy-Key `claude-opus-4` bleibt 15/75 für Opus 4.0/4.1), neue Einträge Fable 5 (10/50), Opus 4.8, Sonnet 5, gpt-5-mini/nano, o3-mini; o3 2/8, gpt-5 1.25/10, gemini-2.5-flash 0.30/2.50; cacheRead-Raten für alle OpenAI/Google-Einträge; PRICING_LAST_UPDATED=2026-07-02.
+- **FIX-24-05-02** Sidebar-onUsage-Callback reicht modelId+routingMode an TaskMonitor durch; TaskMonitor persistiert `lastActualModelId` in der Telemetrie.
+- **FIX-24-05-03** `shouldForwardSubtaskUsage(depth)`: Subtask-Usage-Forward nur noch auf Root-Ebene, Grandchild-Doppelzählung beseitigt.
+- **FIX-24-05-04** `auxUsage`-Akkumulator: Condensing-Stream und FastPath-Planner melden usage-Chunks; `drainAuxUsage()` merged an allen 3 Report-Sites (Success/Abort/Error).
+- **FIX-04-03-11** Azure-Streams bekommen `stream_options.include_usage`.
+- **FIX-21-02-01** chatgpt-oauth subtrahiert `cached_tokens` und emittiert `cacheReadTokens` (IMP-18-01-02-Konvention).
+- **FIX-26-02-01** OpenRouter-Preise werden an der Wire-Boundary auf USD pro 1M konvertiert; pricing-basierte Tier-Klassifikation funktioniert damit erstmals für reale OpenRouter-Daten.
+
+### Verifikation
+
+TDD red-green pro Fix. 20 neue Tests. Suite 3651 passed + 1 expected fail; 11 Failures in bedrock-gateway/bedrock-reasoning-effort sind vorbestehend (via git stash gegen Capture-Stand verifiziert). tsc clean, Build+Deploy clean (main.js 5.0 MB).
+
+### Offene Punkte / bewusst nicht gefixt
+
+- Gemischte Modellnutzung in einem Task (Advisor-Flagship + Fast-Subagents + Eskalation) wird weiter mit EINER Modell-ID bepreist; sauber wäre Akkumulation pro Modell (siehe FIX-24-05-02 Root-cause-Abschnitt, Kandidat für eigenes IMP).
+- Kein Kosten-Footer bei Abort/Error (onUsage feuert nur im Erfolgspfad; Telemetrie hat die Daten).
+- Footer zeigt mid-task Subtask-Einzelwerte statt laufender Summe; stale footerEl nach ask_followup_question.
+- USD_TO_EUR=0.93 statisch; Staleness-Warnung der Preistabelle nur console.warn.
+- ollama/lmstudio/custom/gemini-Streams hängen weiter davon ab, dass der Server usage unaufgefordert liefert.
+- GitHub-Issues für die 7 FIXes wurden NICHT angelegt (flow.py create-issue in autonomer Session verweigert); bei Bedarf nachholen: `flow.py create-issue --item FIX-...` für die 7 IDs.
+
+### Assumptions für Testing/Security
+
+- Azure include_usage auf api-version 2024-10-21: gegen Doku verifiziert, Live-Test gegen echtes Azure-Deployment steht aus.
+- Alte persistierte Per-Token-Preisfelder (OpenRouter) heilen sich beim nächsten Discovery-Refresh; kein Migrations-Code nötig.
+
+### Empfohlene nächste Schritte
+
+1. `/testing` für Coverage-Check der neuen Pfade (insb. AgentTask-Report-Sites).
+2. `/security-audit` Delta ist bei dieser Welle nicht zwingend (keine neue Angriffsfläche, keine neuen Dependencies); Kurz-Review im Merge-PR reicht.
+3. `./scripts/merge-to-dev.sh fix/token-cost-audit` nach Review.

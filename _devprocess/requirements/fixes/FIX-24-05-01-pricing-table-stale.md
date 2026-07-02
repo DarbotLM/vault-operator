@@ -35,8 +35,8 @@ Nebenbefunde im selben Modul: USD_TO_EUR=0.93 ist statisch, Header-Kommentar "co
 
 ## Fix
 
-{offen}
+Preistabelle in `src/core/pricing/ModelPricing.ts` gegen offizielle Preislisten vom 2026-07-02 aktualisiert: Opus 4.5-4.8 auf 5/25 (cacheRead 0.50, cacheWrite 6.25), Legacy-Key `claude-opus-4` bleibt bewusst 15/75 für Opus 4.0/4.1; neue Einträge claude-fable-5 (10/50), claude-opus-4-8, claude-sonnet-5 (Sticker 3/15), gpt-5-mini/nano, o3-mini; o3 auf 2/8, gpt-5 auf 1.25/10, gemini-2.5-flash auf 0.30/2.50; cacheRead-Raten für alle OpenAI/Google-Einträge; PRICING_LAST_UPDATED auf 2026-07-02.
 
 ## Regression test
 
-{offen}
+`src/core/pricing/__tests__/ModelPricing.test.ts` (describe 'FIX-24-05-01 pricing refresh', 8 Tests). Regression test verified via red-green cycle on 2026-07-02 (Tests vor dem Fix rot: 6 Failures, danach 18/18 grün).

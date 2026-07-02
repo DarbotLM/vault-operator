@@ -33,8 +33,8 @@ Korrekt wäre: im spawnSubtask-Callback entweder akkumulieren ODER forwarden, ni
 
 ## Fix
 
-{offen}
+Neuer Helper `shouldForwardSubtaskUsage(depth)` in `AgentTask.ts`: der spawnSubtask-onUsage-Callback forwarded Subtask-Usage nur noch auf Tiefe 0 (Root, Empfänger ist die UI, die nicht akkumuliert). Zwischenebenen akkumulieren nur; ihre eigenen End-Reports enthalten die Child-Tokens bereits.
 
 ## Regression test
 
-{offen}
+`src/core/__tests__/AgentTask.usageAccounting.test.ts` (describe 'shouldForwardSubtaskUsage'). Regression test verified via red-green cycle on 2026-07-02.

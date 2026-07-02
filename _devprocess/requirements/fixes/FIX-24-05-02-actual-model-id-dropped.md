@@ -32,8 +32,8 @@ Verwandt, aber eigenständig (nicht Teil dieses Fixes, siehe Notes): Auch mit du
 
 ## Fix
 
-{offen}
+Sidebar-Callback `AgentSidebarView.ts` reicht jetzt alle 6 onUsage-Parameter an TaskMonitor durch; TaskMonitor merkt sich die zuletzt gemeldete actualModelId (`lastActualModelId`) und nutzt sie auch für die Telemetrie-Persistenz (`persist()`), statt immer auf das Main-Model zurückzufallen.
 
 ## Regression test
 
-{offen}
+`src/ui/sidebar/__tests__/TaskMonitor.test.ts` (Pricing mit/ohne actualModelId, Telemetrie-modelId, Source-Pin auf den Sidebar-Passthrough). Regression test verified via red-green cycle on 2026-07-02.

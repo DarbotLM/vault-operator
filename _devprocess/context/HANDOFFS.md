@@ -5874,3 +5874,16 @@ Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2
 - `main.ts applyLocalePackAtBoot()` (Boot-Verdrahtung): UI-lastig; die Bausteine (loadInstalledLocalePack, OptionalAssetManager.install, Notice) sind einzeln getestet.
 
 **Vitest-Fallstrick dokumentiert:** synchron werfendes `mockImplementation(() => { throw })` in Kombination mit `beforeEach(mockReset)` laesst den Fehler an vitest 4 durch (uncaught statt vom try/catch gefangen). Loesung: `mockRejectedValueOnce(...)` (async reject, wie echtes requestUrl) statt sync throw.
+
+### Nachtrag 2026-07-03 (5): EPIC-42 Localization -- /security-audit
+
+**Report:** `_devprocess/analysis/AUDIT-EPIC-42-2026-07-03.md`. Overall risk **Low**, Release-Empfehlung **Green**.
+
+- **Methodik:** 7-Dimensionen adversarialer Multi-Agenten-Audit (Integritaet, Path-Traversal, Injection-Sinks, Prototype-Pollution, Supply-Chain, DoS/Resource, Boot-Safety) ueber den on-demand Language-Pack-Pfad; jedes aufgeworfene Finding gegengeprueft. **Null bestaetigte Findings.**
+- **Unresolved P0/P1:** keine.
+- **Resolved (2 Info-Haertungen, umgesetzt):** I-1 loadJson stat().size-Vorpruefung (< MAX_ASSET_BYTES vor read/parse, analog install()); I-2 EN_TABLE Null-Prototyp-Snapshot als Default-active/applyLocalePack-Basis/Fallback (t('toString') -> roher Key, kein Prototype-Pollution-Vektor). 3 neue Tests. Suite 4012 passed, tsc clean, Lint 0 errors, Build 4.53 MB.
+- **SCA-Delta 0:** keine neuen Dependencies. Bestands-Critical/High (pptxgenjs/image-size) liegen im EXTERNALISIERTEN office-bundle (nicht in main.js), getrackt im periodischen Full-Audit.
+- **Architektur-Beobachtung (positiv, kein Handlungsbedarf):** Der Optional-Asset-Download-Pfad (SHA256-Pin in main.js, Doppel-Hash-Gate, assertSafeFilename, fail-closed Boot, kein Silent-Download) ist ein sauberes, wiederverwendbares Muster -- FIX-42-06-01 (bundled-skills extern) und die parallele Reranker-Externalisierung nutzen es bereits.
+- **Nicht-Security-Rest:** FIX-42-01-03 (reciprocalProperties deutsch, Qualitaet, P3) offen.
+
+**Release-Recommendation: GREEN.** EPIC-42 ist testing- und security-gepruft. Naechster Schritt: /consistency-check mode B, dann Safe-Merge nach dev NACH EPIC-41-Wave3.

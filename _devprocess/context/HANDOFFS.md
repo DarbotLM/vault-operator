@@ -5887,3 +5887,17 @@ Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2
 - **Nicht-Security-Rest:** FIX-42-01-03 (reciprocalProperties deutsch, Qualitaet, P3) offen.
 
 **Release-Recommendation: GREEN.** EPIC-42 ist testing- und security-gepruft. Naechster Schritt: /consistency-check mode B, dann Safe-Merge nach dev NACH EPIC-41-Wave3.
+
+### Nachtrag 2026-07-03 (6): EPIC-41 Session 5 (Worktree)
+
+Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Session 5 im Worktree `worktree-epic-41-session5` (Basis 5b4c40d8). Kein Deploy aus dem Worktree.
+
+- **T18b/IMP-41-03-03 KOMPLETT:** 4 Wire-Adapter unter `src/api/adapters/` (anthropicBlocks mit prepareAnthropicRequest + parseAnthropicStream; openaiChat als EINE Konvertierung fuer openai/copilot/kilo; bedrockConverse mit prepareBedrockConverseInput + parseBedrockConverseStream; openaiResponses mit prepareResponsesRequest). Provider-Klassen nur noch Auth/Transport/Dispatch. Golden-Suite (14 Snapshots) blieb ueber ALLE Extraktionen unveraendert -- das war das Gate.
+- **Engine-Stage 2:** runIterationPreamble (Abort-Check zuerst, Interceptor-Dispatch in Registrierungs-Reihenfolge, Soft-Limit-Nudge, ADR-114-Steering-Drain) + transformRequestHistory generisch. AdvisorReminderInterceptor ersetzt das Closure-Flag. Mode-Switch/RateLimiter/UI-Callback bleiben bewusst Fassade (Host-Service-Wiring).
+- **IMP-41-03-04 Condense-Forensik:** recordGeneration snapshottet die History VOR jedem Splice (3 Generationen, deep-copied), AgentTask.getCondenseTimeline() als Diagnose-Surface.
+- **Live-Fixes (User-Log):** FIX-18-01-01 P0 (Bedrock global.-Cross-Region-Profil lief KOMPLETT ohne Caching -- Erwartung nach Deploy: cacheCreate>0 erster Call, hitRate>80% ab dem zweiten) + FIX-24-03-04 (tmp-Verzeichnis-Leak durch unlink-auf-dir). Beide auf feature/epic-42-localization committed (Cross-Commit durch geteilten Working Tree VOR der Worktree-Isolation).
+- Suite 3911 passed / 0 failed, tsc clean, 6 Commits im Worktree.
+
+**Verbleibende Architektur-Politur (kein Feature haengt dran):** Engine-Stage 3 (Tool-Batch + Condense-Trigger), dann FastPath/Stigmergy/RouterEscalation-Interceptors + volle MessageLog-Ownership.
+
+**Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.

@@ -5852,3 +5852,25 @@ Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2
 - 4 Commits, tsc clean, Build+Deploy clean.
 
 **EPIC-41-Bilanz nach 4 Sessions:** 18 von 20 PLAN-44-Tasks vollstaendig; T18b (Adapter-Extraktion) + Engine-Stages 2+3/Interceptors/MessageLog-Umstellung verbleiben als reine Architektur-Arbeit ohne Feature-Blocker. **Naechster V-Model-Schritt: /testing, dann /security-audit ueber die EPIC-41-Wellen, dann Merge.**
+
+### Nachtrag 2026-07-03 (4): EPIC-42 Localization -- /testing-Phase
+
+**Test Result:** 4009 passed | 1 expected fail. tsc clean. Neue Testdateien lint clean (0 errors). Coverage der EPIC-42-Kernmodule: localePacks.ts 100/90/100/100 (stmt/branch/func/line), OptionalAssetManager + Onboarding + Memory + TaskNoteCreator deutlich erhoeht.
+
+**+47 Tests aus adversarialer Gap-Analyse (9-Agenten-Workflow, 21 high + 14 medium Funde):**
+- `src/i18n/__tests__/localePacks.test.ts` (NEU, 8): activeLocaleSpec null-bei-en / zh-TW-Case-Split (lowercase Hash-Code vs. Original-Label) / de; loadInstalledLocalePack applied-mit-t()-Seiteneffekt / missing-Pack / kein-leeres-Table. Mockt `_generated/locale-hashes` (gitignored) + getLanguage + loadJson-Spy.
+- `src/i18n/__tests__/localeResolution.test.ts` (NEU, 6): getLanguage-gemockte needsLocalePack-TRUE-Branch (de, zh-HK->zh), throw-Safety, initI18n-reset-Vertrag.
+- `src/i18n/__tests__/localeParity.test.ts` (+4): en.ts-Style-Guard (Em-Dash/Emoji/leer/doppelt-gequotet) -- localeParity prueft sonst NUR die Packs, nicht die gebuendelte Fallback-Tabelle.
+- `src/core/assets/__tests__/OptionalAssetManager.test.ts` (+13): load() binaerer TOCTOU-Content-Rehash, assertSafeFilename Path-Traversal-Reject, install() 404-reject/404-status/500, loadJson invalid-JSON, installFromBuffer, snapshot (installed/outdated/not-installed).
+- `src/core/memory/__tests__/OnboardingService.test.ts` (NEU, 7): FIX-42-01-02 -- kein Deutsch/kein roher Platzhalter bei en, native Option bei de/zh-TW, Gate-Return '', startedAt-once-Seiteneffekt.
+- `src/core/memory/__tests__/MemoryService.test.ts` (+3): initialize->loadMemoryFiles->buildMemoryContext end-to-end (fresh neutral soul, legacy deutsches soul.md unveraendert+geskippt, customized soul injiziert).
+- `src/core/tasks/__tests__/TaskNoteCreator.test.ts` (+5): leerer sourceNote, yamlEscape Quotes/Whitespace, uniquePath-Kollision (-2), Partial-Success bei create-Fehler.
+
+**Offener Befund fuer /security-audit (kein Test-Gap, echter Rest-Leak):**
+- `src/types/settings.ts:1662` `DEFAULT_VAULT_HEALTH_SETTINGS.reciprocalProperties = [['Notizen','Quellen']]` bleibt deutsch, auch fuer Nicht-Deutsch-User (fliesst via :2015 in DEFAULT_SETTINGS.vaultHealth, plus Inline-Fallbacks in main.ts:1891 / AgentSidebarView.ts:4119 / VaultHealthRepairModal.ts:1270). Anders als die FIX-42-01-01-Leaks NICHT UI-sichtbar (Property-Namen fuer Vault-Health, in einem englischen Vault schlicht ein No-op), daher NICHT im selben Zug gefixt: die korrekte OKF-Entsprechung ist eine bewusste Vault-Schema-Entscheidung (wie das OKF-Mapping selbst) und eine Semantik-Aenderung an einem vault-mutierenden Health-Check. Empfehlung: als kleines Folge-Item unter FIX-42-01-01 mit dem User klaeren (Kandidat `[['related','resource']]` oder `[['related','related']]`).
+
+**Bewusst nicht getestet (akzeptierte Gaps):**
+- `FirstRunWizardModal.defaultTemplatesLang()/defaultTemplatesCustomLang()` (static, FIX-42-01-02): Import zieht die volle Obsidian-Modal-UI; die zugrundeliegende resolveLocale-de/en/other-Reduktion ist ueber resolveLocale-Tests abgedeckt. ROI zu niedrig fuer den Import-Aufwand.
+- `main.ts applyLocalePackAtBoot()` (Boot-Verdrahtung): UI-lastig; die Bausteine (loadInstalledLocalePack, OptionalAssetManager.install, Notice) sind einzeln getestet.
+
+**Vitest-Fallstrick dokumentiert:** synchron werfendes `mockImplementation(() => { throw })` in Kombination mit `beforeEach(mockReset)` laesst den Fehler an vitest 4 durch (uncaught statt vom try/catch gefangen). Loesung: `mockRejectedValueOnce(...)` (async reject, wie echtes requestUrl) statt sync throw.

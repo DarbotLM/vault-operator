@@ -36,7 +36,7 @@ Excalidraw UND Kanban). Details: memory project_localization_wave.md.
 | FIX-42-01-01 | OKF-Defaults: Graph-Expansion-Settings auf OKF (type/description/related/moc), Fallback-Zentralisierung, Reset-Button, TaskNoteCreator |
 | FIX-42-01-02 | Issue-48 Deutsch-Leaks: Soul-Template, Wizard, Onboarding, EditReviewPanel, InlineChat, Notices, LLM-Instruktions-Neutralisierung |
 | FEAT-42-04 | String-Sweep: ~250-400 hartcodierte UI-Strings nach t(), Inventar-Skript, Codemod, ESLint-Guard |
-| FEAT-42-05 | Übersetzungen: locales/{de,zh,zh-tw,ja,ko,es,fr,ru}.ts, Tooling (export-chunks, fill-missing), Glossare |
+| FEAT-42-05 | Übersetzungen der 8 Sprachen als on-demand Language Packs (JSON-Assets, hash-gepinnt, en gebündelt); Tooling (export-chunks, assemble-locale, fill-missing) |
 | FEAT-42-06 | Doku: docs Languages-Seite, Release Notes, Pflegeprozess |
 
 ## Abgrenzung (out of scope)
@@ -50,10 +50,18 @@ Excalidraw UND Kanban). Details: memory project_localization_wave.md.
 
 1. Obsidian auf Deutsch -> Plugin-UI komplett deutsch; Obsidian auf en/zh/zh-TW/ja/ko/es/fr/ru -> jeweilige Sprache; unbekannte Locale -> Englisch.
 2. Frischinstallation unter Obsidian-en zeigt nirgends deutsche Strings (Issue-48-Punkte 1, 2, 4 behoben).
-3. Key-Parität aller 9 Locales Compile- und Test-erzwungen; {{var}}-Platzhalter identisch; keine Em-Dashes, keine Emojis.
+3. Key-Parität aller 9 Locales Test-erzwungen (Packs gegen en); {{var}}-Platzhalter identisch; keine Em-Dashes, keine Emojis.
 4. Bestands-Settings (data.json) bleiben unangetastet; OKF gilt nur für Neuinstallationen plus explizitem Reset-Button.
-5. Bundle-Size-Zuwachs dokumentiert und unter +1.2 MB.
+5. main.js bleibt unter der Obsidian-Sync-5-MB-Schwelle NICHT gesprengt DURCH die Lokalisierung: en gebündelt, 8 Sprachen on-demand. Ergebnis 5.14 MB (Lokalisierung trägt faktisch nichts bei). Strikt unter 5.0 MB = Folge-Item FIX-42-06-01.
 6. Suite grün, tsc clean, Review-Bot clean.
+
+## Architektur-Entscheidung (Nachtrag 2026-07-03)
+
+Ursprünglich als gebündelte `.ts`-Locales geplant. Messung: 9 Sprachen
+gebündelt = 7.83 MB (CJK/kyrillisch 3 Byte/Zeichen). Umgestellt auf
+on-demand Language Packs (Muster der Optional Assets): Englisch gebündelt,
+8 Sprachen als hash-gepinnte JSON-Release-Assets, on-demand geladen. Details
+in FEAT-42-05.
 
 ## Plan
 

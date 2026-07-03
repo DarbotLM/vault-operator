@@ -5825,3 +5825,65 @@ feature: IMP-41-01-01..IMP-41-03-06
 **Verifikation:** Suite 3857 passed / 11 bekannte Bedrock-Failures (pre-existing, unverändert) / 1 expected fail; tsc clean; Build+Deploy clean nach jedem Task. 164 neue Tests seit Baseline 3693.
 
 **Nächste Schritte:** (1) Live-Re-Test Sonnet 5/Bedrock durch User. (2) /coding Session 2 für T18-T20 + Engine-Stages. (3) Nach W3-Abschluss /testing + /security-audit (V-Model-Checklist), dann Merge-Kette.
+
+### Nachtrag 2026-07-03: EPIC-41 Session 2 (feature/epic-41-wave3-completion)
+
+Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2 auf neuem Branch:
+
+- **IMP-41-03-06 KOMPLETT:** FileDossier (200 chars/Datei, 30 LRU, 3000-char-Sektion), MicroCompactor füttert das Dossier exakt beim Prunen (bevor Verbatim-Content den Kontext verlässt), condenseHistory rendert die deterministische FILE-DOSSIER-Sektion nach dem LLM-Narrativ und instruiert den Summarizer, Datei-Details dem Dossier zu überlassen. 8 neue Tests.
+- **IMP-41-03-01 Integration:** Turn-Boundary-Snapshots (fire-and-forget, debounced), clear-on-clean-exit im finally (failed-Runs behalten den Snapshot als Forensik, harte Crashes sowieso), main.ts-Boot-Sweep mit Notice, AgentTaskRunner-Option, Sidebar-Durchreichung. Offen: Resume-UI mit Loop-Re-Entry (braucht Engine-Stage 2).
+- Suite 3865 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 3 Commits.
+
+**Session 3 (bindende Reihenfolge):** (1) Engine-Stage 2, dann Resume-UI; (2) Engine-Stage 3, dann MessageLog-Umstellung; (3) restliche Interceptors; (4) T18 Wire-Adapter -- Golden-File-Snapshots ZUERST; (5) T20 Multi-Task-Background als letztes Item.
+
+### Nachtrag 2026-07-03 (2): EPIC-41 Session 3
+
+- **IMP-41-03-01 Task-Resume KOMPLETT:** Wichtige Re-Triage -- Engine-Stage 2 war nicht noetig. Snapshots liegen an Turn-Grenzen (Iteration abgeschlossen), also reicht: `initLoopStateForRun` (iteration+1, Budgets/Mistakes/Usage fortgeschrieben, per-Turn-Flags reset, Snapshot unmutiert), `AgentTaskRunConfig.resumeState`, Loop startet bei der resumed Iteration, Sidebar-Boot-Banner mit Resume (laedt Conversation, armt `pendingResume` one-shot am execute, Resume-Note durch den normalen Send-Pfad) und Discard. 4 neue Tests.
+- **IMP-41-03-03 Teil a:** Golden-File-Suite (8 vitest-Snapshots) pinnt die exakten Request-Payloads von anthropic + openai-shape ueber text/tools+cache/vision/signed-thinking/gpt-5-quirks. Bindende Vorbedingung der Extraktion; Snapshot-Update nur mit begruendetem Commit.
+- Suite 3877 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 2 Commits.
+
+**Session 4:** (1) bedrock-converse + openai-responses Golden-Fixtures, dann T18b provider-weise Extraktion; (2) T20 Multi-Task (TOOL_GROUP_MAP + TOOL_METADATA + Approval-Gruppe nicht vergessen -- Drift-Pattern!); (3) Engine-Stages 2+3 + FastPath/Advisor/Stigmergy/Router-Interceptors + MessageLog-Umstellung (jetzt ohne Feature-Blocker, reine Architektur-Verbesserung).
+
+### Nachtrag 2026-07-03 (3): EPIC-41 Session 4 -- alle Feature-Items geliefert
+
+- **IMP-41-03-05 KOMPLETT:** BackgroundTaskRunner (Single-Slot, abortable, onChange fuer die Kachel), `run_in_background` (subtask-Gruppe = approval-gated; ToolName-Union + TOOL_METADATA + TOOL_GROUP_MAP + Pipeline-Gruppe + Registry + Coverage-Test), headless Executor (research-Profil read-only, depth 1, Helper-Model, Report als neue Conversation + Notice, 'conversation-list-changed'-Event), Sidebar-Status-Kachel mit Stop.
+- **IMP-41-03-03 Golden-Suite komplett:** alle 4 Wire-Formate gepinnt (anthropic-blocks, openai-chat, bedrock-converse inkl. FIX-04-03-12-Pin + cachePoint, openai-responses). 14 Snapshots.
+- **FIX-40-02-01 (Mid-Course-Fund):** Die 11 "pre-existing Bedrock-Failures" waren KEINE Produktions-Bugs, sondern tote Test-Mocks seit der FIX-PERF-13-Lazy-SDK-Umstellung (Mock auf entferntem Feld provider.client griff nie). Mit clientPromise/getClient() bestehen alle 22 Assertions unveraendert. **Suite erstmals komplett gruen: 362/362 Files, 3900 passed, 0 failed.** Lehre in der FIX-Spec: Dispatch-Punkte mocken, nie Konstruktions-Interna.
+- 4 Commits, tsc clean, Build+Deploy clean.
+
+**EPIC-41-Bilanz nach 4 Sessions:** 18 von 20 PLAN-44-Tasks vollstaendig; T18b (Adapter-Extraktion) + Engine-Stages 2+3/Interceptors/MessageLog-Umstellung verbleiben als reine Architektur-Arbeit ohne Feature-Blocker. **Naechster V-Model-Schritt: /testing, dann /security-audit ueber die EPIC-41-Wellen, dann Merge.**
+
+### Nachtrag 2026-07-03 (4): EPIC-42 Localization -- /testing-Phase
+
+**Test Result:** 4009 passed | 1 expected fail. tsc clean. Neue Testdateien lint clean (0 errors). Coverage der EPIC-42-Kernmodule: localePacks.ts 100/90/100/100 (stmt/branch/func/line), OptionalAssetManager + Onboarding + Memory + TaskNoteCreator deutlich erhoeht.
+
+**+47 Tests aus adversarialer Gap-Analyse (9-Agenten-Workflow, 21 high + 14 medium Funde):**
+- `src/i18n/__tests__/localePacks.test.ts` (NEU, 8): activeLocaleSpec null-bei-en / zh-TW-Case-Split (lowercase Hash-Code vs. Original-Label) / de; loadInstalledLocalePack applied-mit-t()-Seiteneffekt / missing-Pack / kein-leeres-Table. Mockt `_generated/locale-hashes` (gitignored) + getLanguage + loadJson-Spy.
+- `src/i18n/__tests__/localeResolution.test.ts` (NEU, 6): getLanguage-gemockte needsLocalePack-TRUE-Branch (de, zh-HK->zh), throw-Safety, initI18n-reset-Vertrag.
+- `src/i18n/__tests__/localeParity.test.ts` (+4): en.ts-Style-Guard (Em-Dash/Emoji/leer/doppelt-gequotet) -- localeParity prueft sonst NUR die Packs, nicht die gebuendelte Fallback-Tabelle.
+- `src/core/assets/__tests__/OptionalAssetManager.test.ts` (+13): load() binaerer TOCTOU-Content-Rehash, assertSafeFilename Path-Traversal-Reject, install() 404-reject/404-status/500, loadJson invalid-JSON, installFromBuffer, snapshot (installed/outdated/not-installed).
+- `src/core/memory/__tests__/OnboardingService.test.ts` (NEU, 7): FIX-42-01-02 -- kein Deutsch/kein roher Platzhalter bei en, native Option bei de/zh-TW, Gate-Return '', startedAt-once-Seiteneffekt.
+- `src/core/memory/__tests__/MemoryService.test.ts` (+3): initialize->loadMemoryFiles->buildMemoryContext end-to-end (fresh neutral soul, legacy deutsches soul.md unveraendert+geskippt, customized soul injiziert).
+- `src/core/tasks/__tests__/TaskNoteCreator.test.ts` (+5): leerer sourceNote, yamlEscape Quotes/Whitespace, uniquePath-Kollision (-2), Partial-Success bei create-Fehler.
+
+**Offener Befund fuer /security-audit (kein Test-Gap, echter Rest-Leak):**
+- `src/types/settings.ts:1662` `DEFAULT_VAULT_HEALTH_SETTINGS.reciprocalProperties = [['Notizen','Quellen']]` bleibt deutsch, auch fuer Nicht-Deutsch-User (fliesst via :2015 in DEFAULT_SETTINGS.vaultHealth, plus Inline-Fallbacks in main.ts:1891 / AgentSidebarView.ts:4119 / VaultHealthRepairModal.ts:1270). Anders als die FIX-42-01-01-Leaks NICHT UI-sichtbar (Property-Namen fuer Vault-Health, in einem englischen Vault schlicht ein No-op), daher NICHT im selben Zug gefixt: die korrekte OKF-Entsprechung ist eine bewusste Vault-Schema-Entscheidung (wie das OKF-Mapping selbst) und eine Semantik-Aenderung an einem vault-mutierenden Health-Check. Empfehlung: als kleines Folge-Item unter FIX-42-01-01 mit dem User klaeren (Kandidat `[['related','resource']]` oder `[['related','related']]`).
+
+**Bewusst nicht getestet (akzeptierte Gaps):**
+- `FirstRunWizardModal.defaultTemplatesLang()/defaultTemplatesCustomLang()` (static, FIX-42-01-02): Import zieht die volle Obsidian-Modal-UI; die zugrundeliegende resolveLocale-de/en/other-Reduktion ist ueber resolveLocale-Tests abgedeckt. ROI zu niedrig fuer den Import-Aufwand.
+- `main.ts applyLocalePackAtBoot()` (Boot-Verdrahtung): UI-lastig; die Bausteine (loadInstalledLocalePack, OptionalAssetManager.install, Notice) sind einzeln getestet.
+
+**Vitest-Fallstrick dokumentiert:** synchron werfendes `mockImplementation(() => { throw })` in Kombination mit `beforeEach(mockReset)` laesst den Fehler an vitest 4 durch (uncaught statt vom try/catch gefangen). Loesung: `mockRejectedValueOnce(...)` (async reject, wie echtes requestUrl) statt sync throw.
+
+### Nachtrag 2026-07-03 (5): EPIC-42 Localization -- /security-audit
+
+**Report:** `_devprocess/analysis/AUDIT-EPIC-42-2026-07-03.md`. Overall risk **Low**, Release-Empfehlung **Green**.
+
+- **Methodik:** 7-Dimensionen adversarialer Multi-Agenten-Audit (Integritaet, Path-Traversal, Injection-Sinks, Prototype-Pollution, Supply-Chain, DoS/Resource, Boot-Safety) ueber den on-demand Language-Pack-Pfad; jedes aufgeworfene Finding gegengeprueft. **Null bestaetigte Findings.**
+- **Unresolved P0/P1:** keine.
+- **Resolved (2 Info-Haertungen, umgesetzt):** I-1 loadJson stat().size-Vorpruefung (< MAX_ASSET_BYTES vor read/parse, analog install()); I-2 EN_TABLE Null-Prototyp-Snapshot als Default-active/applyLocalePack-Basis/Fallback (t('toString') -> roher Key, kein Prototype-Pollution-Vektor). 3 neue Tests. Suite 4012 passed, tsc clean, Lint 0 errors, Build 4.53 MB.
+- **SCA-Delta 0:** keine neuen Dependencies. Bestands-Critical/High (pptxgenjs/image-size) liegen im EXTERNALISIERTEN office-bundle (nicht in main.js), getrackt im periodischen Full-Audit.
+- **Architektur-Beobachtung (positiv, kein Handlungsbedarf):** Der Optional-Asset-Download-Pfad (SHA256-Pin in main.js, Doppel-Hash-Gate, assertSafeFilename, fail-closed Boot, kein Silent-Download) ist ein sauberes, wiederverwendbares Muster -- FIX-42-06-01 (bundled-skills extern) und die parallele Reranker-Externalisierung nutzen es bereits.
+- **Nicht-Security-Rest:** FIX-42-01-03 (reciprocalProperties deutsch, Qualitaet, P3) offen.
+
+**Release-Recommendation: GREEN.** EPIC-42 ist testing- und security-gepruft. Naechster Schritt: /consistency-check mode B, dann Safe-Merge nach dev NACH EPIC-41-Wave3.

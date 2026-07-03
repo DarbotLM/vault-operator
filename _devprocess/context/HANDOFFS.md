@@ -5843,3 +5843,12 @@ Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2
 - Suite 3877 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 2 Commits.
 
 **Session 4:** (1) bedrock-converse + openai-responses Golden-Fixtures, dann T18b provider-weise Extraktion; (2) T20 Multi-Task (TOOL_GROUP_MAP + TOOL_METADATA + Approval-Gruppe nicht vergessen -- Drift-Pattern!); (3) Engine-Stages 2+3 + FastPath/Advisor/Stigmergy/Router-Interceptors + MessageLog-Umstellung (jetzt ohne Feature-Blocker, reine Architektur-Verbesserung).
+
+### Nachtrag 2026-07-03 (3): EPIC-41 Session 4 -- alle Feature-Items geliefert
+
+- **IMP-41-03-05 KOMPLETT:** BackgroundTaskRunner (Single-Slot, abortable, onChange fuer die Kachel), `run_in_background` (subtask-Gruppe = approval-gated; ToolName-Union + TOOL_METADATA + TOOL_GROUP_MAP + Pipeline-Gruppe + Registry + Coverage-Test), headless Executor (research-Profil read-only, depth 1, Helper-Model, Report als neue Conversation + Notice, 'conversation-list-changed'-Event), Sidebar-Status-Kachel mit Stop.
+- **IMP-41-03-03 Golden-Suite komplett:** alle 4 Wire-Formate gepinnt (anthropic-blocks, openai-chat, bedrock-converse inkl. FIX-04-03-12-Pin + cachePoint, openai-responses). 14 Snapshots.
+- **FIX-40-02-01 (Mid-Course-Fund):** Die 11 "pre-existing Bedrock-Failures" waren KEINE Produktions-Bugs, sondern tote Test-Mocks seit der FIX-PERF-13-Lazy-SDK-Umstellung (Mock auf entferntem Feld provider.client griff nie). Mit clientPromise/getClient() bestehen alle 22 Assertions unveraendert. **Suite erstmals komplett gruen: 362/362 Files, 3900 passed, 0 failed.** Lehre in der FIX-Spec: Dispatch-Punkte mocken, nie Konstruktions-Interna.
+- 4 Commits, tsc clean, Build+Deploy clean.
+
+**EPIC-41-Bilanz nach 4 Sessions:** 18 von 20 PLAN-44-Tasks vollstaendig; T18b (Adapter-Extraktion) + Engine-Stages 2+3/Interceptors/MessageLog-Umstellung verbleiben als reine Architektur-Arbeit ohne Feature-Blocker. **Naechster V-Model-Schritt: /testing, dann /security-audit ueber die EPIC-41-Wellen, dann Merge.**

@@ -5825,3 +5825,13 @@ feature: IMP-41-01-01..IMP-41-03-06
 **Verifikation:** Suite 3857 passed / 11 bekannte Bedrock-Failures (pre-existing, unverändert) / 1 expected fail; tsc clean; Build+Deploy clean nach jedem Task. 164 neue Tests seit Baseline 3693.
 
 **Nächste Schritte:** (1) Live-Re-Test Sonnet 5/Bedrock durch User. (2) /coding Session 2 für T18-T20 + Engine-Stages. (3) Nach W3-Abschluss /testing + /security-audit (V-Model-Checklist), dann Merge-Kette.
+
+### Nachtrag 2026-07-03: EPIC-41 Session 2 (feature/epic-41-wave3-completion)
+
+Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2 auf neuem Branch:
+
+- **IMP-41-03-06 KOMPLETT:** FileDossier (200 chars/Datei, 30 LRU, 3000-char-Sektion), MicroCompactor füttert das Dossier exakt beim Prunen (bevor Verbatim-Content den Kontext verlässt), condenseHistory rendert die deterministische FILE-DOSSIER-Sektion nach dem LLM-Narrativ und instruiert den Summarizer, Datei-Details dem Dossier zu überlassen. 8 neue Tests.
+- **IMP-41-03-01 Integration:** Turn-Boundary-Snapshots (fire-and-forget, debounced), clear-on-clean-exit im finally (failed-Runs behalten den Snapshot als Forensik, harte Crashes sowieso), main.ts-Boot-Sweep mit Notice, AgentTaskRunner-Option, Sidebar-Durchreichung. Offen: Resume-UI mit Loop-Re-Entry (braucht Engine-Stage 2).
+- Suite 3865 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 3 Commits.
+
+**Session 3 (bindende Reihenfolge):** (1) Engine-Stage 2, dann Resume-UI; (2) Engine-Stage 3, dann MessageLog-Umstellung; (3) restliche Interceptors; (4) T18 Wire-Adapter -- Golden-File-Snapshots ZUERST; (5) T20 Multi-Task-Background als letztes Item.

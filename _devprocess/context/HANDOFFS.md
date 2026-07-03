@@ -5835,3 +5835,11 @@ Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2
 - Suite 3865 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 3 Commits.
 
 **Session 3 (bindende Reihenfolge):** (1) Engine-Stage 2, dann Resume-UI; (2) Engine-Stage 3, dann MessageLog-Umstellung; (3) restliche Interceptors; (4) T18 Wire-Adapter -- Golden-File-Snapshots ZUERST; (5) T20 Multi-Task-Background als letztes Item.
+
+### Nachtrag 2026-07-03 (2): EPIC-41 Session 3
+
+- **IMP-41-03-01 Task-Resume KOMPLETT:** Wichtige Re-Triage -- Engine-Stage 2 war nicht noetig. Snapshots liegen an Turn-Grenzen (Iteration abgeschlossen), also reicht: `initLoopStateForRun` (iteration+1, Budgets/Mistakes/Usage fortgeschrieben, per-Turn-Flags reset, Snapshot unmutiert), `AgentTaskRunConfig.resumeState`, Loop startet bei der resumed Iteration, Sidebar-Boot-Banner mit Resume (laedt Conversation, armt `pendingResume` one-shot am execute, Resume-Note durch den normalen Send-Pfad) und Discard. 4 neue Tests.
+- **IMP-41-03-03 Teil a:** Golden-File-Suite (8 vitest-Snapshots) pinnt die exakten Request-Payloads von anthropic + openai-shape ueber text/tools+cache/vision/signed-thinking/gpt-5-quirks. Bindende Vorbedingung der Extraktion; Snapshot-Update nur mit begruendetem Commit.
+- Suite 3877 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 2 Commits.
+
+**Session 4:** (1) bedrock-converse + openai-responses Golden-Fixtures, dann T18b provider-weise Extraktion; (2) T20 Multi-Task (TOOL_GROUP_MAP + TOOL_METADATA + Approval-Gruppe nicht vergessen -- Drift-Pattern!); (3) Engine-Stages 2+3 + FastPath/Advisor/Stigmergy/Router-Interceptors + MessageLog-Umstellung (jetzt ohne Feature-Blocker, reine Architektur-Verbesserung).

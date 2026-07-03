@@ -83,6 +83,12 @@ Härtungs- und Strukturwelle für den Agent Loop und den umgebenden Harness. Die
 
 ## Status
 
-- Welle 1: geplant
-- Welle 2: geplant
-- Welle 3: geplant
+- Welle 1: komplett (2026-07-03, Session 1)
+- Welle 2: komplett (2026-07-03/04; AgentLoopEngine-Extraktion inkl. Stage 3 und aller Interceptor-Migrationen abgeschlossen 2026-07-04)
+- Welle 3: komplett (2026-07-03/04; IMP-41-03-04 als Safe Subset geliefert, siehe Deferred)
+
+**Deferred (bewusst, kein Blocker):**
+- Volle MessageLog-Ownership (IMP-41-03-04-Rest): Vorbedingungen Sidebar-Boundary (PLAN-42 PR-1.2), run()-Rückkanal für die finale History, MicroCompactor-Log-API. Dokumentiert im AgentTask.ts-Header und PLAN-44 Session 6.
+- Tier-Fallback-Kette (IMP-41-03-02-Rest): Opt-in-Routing-Folgeschritt auf dem fertigen Breaker, kein Scaffolding vorhanden.
+
+Metriken erreicht: AgentTask.ts 2689 -> 2420 Zeilen (Kern-Loop, Wire-Adapter, Interceptors extrahiert), Retry/Breaker/RateLimiter im API-Layer, Task-Resume mit Boot-Banner, Suite 4085 passed / 0 failed.

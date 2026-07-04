@@ -5901,3 +5901,23 @@ Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Ses
 **Verbleibende Architektur-Politur (kein Feature haengt dran):** Engine-Stage 3 (Tool-Batch + Condense-Trigger), dann FastPath/Stigmergy/RouterEscalation-Interceptors + volle MessageLog-Ownership.
 
 **Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.
+
+### Nachtrag 2026-07-04 (7): EPIC-41 -- /testing-Phase
+
+Branch `feature/epic-41-testing` von dev (nach EPIC-41-Merge d48a66e6). Gap-getriebene Testing-Phase ueber die gesamte EPIC-41-Surface (3 parallele Explore-Agenten + volle Coverage-Messung als Baseline).
+
+**Befund:** Der EPIC-41-Kern war bereits durch die TDD-Coding-Phase exzellent abgedeckt (AgentLoopEngine 100/96/100, LoopState/splitToolBatch/loopErrorPolicy/thinkingSegments 100%, RouterEscalation/FastPath/PowerSteering-Interceptors 100%). Die Testing-Phase schloss die verbliebenen Luecken -- primaer eine fehlende Integrationsebene und drei Einzel-Gaps.
+
+**+21 Tests, 5 Dateien:**
+- `AgentTask.loopIntegration.test.ts` (NEU, 3) -- **PRIMARY**: erster Test, der AgentTask.run() end-to-end durch die reale AgentLoopEngine + reale Interceptor-Verdrahtung faehrt (gemockt nur Pipeline + StigmergyAdapter als externe Boundaries). Assertet: tool_use-Ausfuehrung ueber Pipeline -> tool_result-Push in die History durch die Engine -> UI-Callback -> Stigmergy-Turn oeffnet vor dem Loop + graded im finally (end->accept mit input+output) -> clean exit; plus Stream-tool_error-Pfad (kein Pipeline-Call, Error-Block gepaart, onToolResult mit isError=true).
+- `apiHandlerComposition.test.ts` (NEU, 5) -- withCircuitBreaker success/failure-Feedback + die load-bearing Komposition (Breaker OUTERMOST: offener Breaker failt fast OHNE limiter.acquire zu konsumieren). Schliesst die api/index.ts-Luecke (19%->51% L).
+- `bedrockConverseStream.test.ts` (NEU, 7) -- parseBedrockConverseStream hatte 0 Tests: text/thinking-Deltas, Tool-Akkumulation ueber Deltas, leeres Input, invalid-JSON-tool_error, unterminierter Tool-Call (max_tokens-aware Truncation), usage+cache-Emission. bedrockConverse 56%->87% L.
+- interceptors.test.ts (+4) -- AdvisorReminderInterceptor war 0% (in Session 5 migriert, nie getestet): off->on/on->off Cache-Invalidierungs-Transitionen an der 2-Mistake-Schwelle, keine Per-Iteration-Churn.
+- ProviderHealth.test.ts (+2) -- Outage-Class-Matrix: die 4 Nicht-Outage-Klassen (auth/abort/client/context-overflow) oeffnen NIE, die 5 Outage-Klassen (server/network/overloaded/rate-limit/unknown) oeffnen an der 3er-Schwelle. Sichert gegen Klassifikations-Drift.
+
+**Suite 4106 passed / 0 failed / 1 expected fail, tsc clean, neue Testdateien 0 Lint-Errors.**
+
+**Fuer /security-audit weitergereicht (aus der Gap-Analyse, keine Test-Defekte):**
+- **Latente Falle (kein Live-Bug):** onRunEnd wird in der Facade NUR direkt auf dem StigmergyInterceptor aufgerufen (AgentTask.ts finally), NICHT ueber das loopInterceptors-Array iteriert. Aktuell implementiert kein Array-Interceptor onRunEnd, also kein Defekt -- aber ein kuenftiger Interceptor im Array mit onRunEnd wuerde still nie feuern. Kandidat fuer eine Guard-Assertion oder Facade-Haertung (Verhaltens-Delta, daher bewusst nicht in dieser Refactor-Welle).
+- **Bewusst nicht abgedeckt (akzeptierte Gaps, kein Security-Bezug):** volle MessageLog-Live-Ownership ist per Design deferred (IMP-41-03-04-01), daher sind append/toMessages/commit/rewriteFromCommit nur unit-, nicht integrationsgetestet. RunInBackgroundTool + backgroundTaskExecutor (der Runner selbst ist getestet) und der Resume-UI-Consumer (AgentSidebarView) bleiben ungetestet -- UI-lastig, ROI niedrig. Tier-Fallback-Kette (IMP-41-03-02-01) existiert nicht (deferred).
+- **Backward-Compat-Beobachtung (ASR-41-05):** kein Fixture pinnt die serialisierte InflightSnapshot-/ConversationStore-Form; ein alter On-Disk-Snapshot ohne ein spaeter ergaenztes optionales LoopState-Feld wuerde als undefined wiederbeleben. Kein aktueller Bug (alle Felder seit Einfuehrung stabil), aber ein Kandidat fuer einen Format-Pin. Fuer den Audit als Deserialisierungs-Robustheit vermerkt.

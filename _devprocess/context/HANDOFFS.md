@@ -5901,3 +5901,15 @@ Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Ses
 **Verbleibende Architektur-Politur (kein Feature haengt dran):** Engine-Stage 3 (Tool-Batch + Condense-Trigger), dann FastPath/Stigmergy/RouterEscalation-Interceptors + volle MessageLog-Ownership.
 
 **Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.
+
+### Nachtrag 2026-07-05 (Abend): FIX-01-07-04 P0 Post-Task-Review-Datenverlust
+
+**Anlass:** User-Report "Daily Briefing funktioniert immer noch nicht, HTML aktualisiert sich nicht". Forensik ergab: Der Abend-Run (task-1783279137153, 21:18) schrieb die Tagesdatei KORREKT (write_file 19962 Zeichen, Verifikations-Read gruen), Minuten spaeter lag sie mit 0 Bytes da. Beweiskette im Transkript 2026-07-05-955fdbd68092.json: "[System] Post-task review: User edited 1 file(s)".
+
+**Root Cause (korrigiert Vorfall-5-Attribution):** `showPostTaskReview` (AgentSidebarView.ts) las den Nachher-Stand via `vault.getFileByPath` -- null fuer Dot-Pfade -> after=''. Das EditReviewModal zeigte die Datei als geleert, Decisions haben skipped=false als Default, Apply schrieb '' per ROHEM adapter.write zurueck (vorbei an Empty-Guard und Atomic-Write aus dem Morgen-Fix). Die "User edited"-Systemmeldung war der Apply selbst. Dieselbe Signatur (Nullung Minuten nach Run-Ende, kein neuer Checkpoint-Commit) erklaert vermutlich auch die Vorfall-5-Nullung.
+
+**Fix (TDD, red-green-verifiziert):** Neues Modul `src/ui/edit-review/postTaskReviewIO.ts` (Index-unabhaengiger Read mit Adapter-Fallback, Apply nur bei echter User-Aenderung, Empty-Guard, Atomic-Write); `atomicAdapterWrite` als geteilter Util extrahiert (+ Binary-Variante). Parity-Sweep ueber alle 37 rohen adapter.write-Sites (28-Agenten-Workflow, adversarial verifiziert): EditFileTool (HIGH, 2 Sites), VaultDataFileAdapter.write, SandboxBridge vaultWrite/vaultWriteBinary konvertiert; SkillSnapshotService.restore als FIX-29-09-01 (P2) erfasst. Suite 4144 passed, tsc clean, Build + Deploy erfolgt.
+
+**Vault-seitig:** Tagesdatei 2026-07-05.js aus Transkript wiederhergestellt (20123 Bytes, 7 Sektionen, 26 Items). Dashboard: Always-on-Hintergrund-Poll (60 s + Fokus, erkennt Chat-Runs), Button umbenannt in "Neues Briefing", onerror-Restauration des In-Memory-Stands.
+
+**Offen fuer Testing/Security:** Keine neuen Concerns; FIX-29-09-01 wartet als P2. Obsidian muss neu geladen werden, damit der deployte Fix aktiv ist (bis dahin Post-Task-Review-Modal NICHT bestaetigen bzw. per Escape schliessen).

@@ -1040,6 +1040,15 @@ Verwandt: Neue Interaktions-Surface fuer markierten Text in Notes. Elf FEATs in 
 | PLAN-23 | Plan | FEAT-24-07 Internes Hilfs-Modell-Routing (helperModelKey + getHelperApi + 4 Call-Sites) | Done | Released | FEAT-24-07, EPIC-24, ADR-115, ADR-11, ADR-12, ADR-17, ADR-61 | ARCH |  |  | 2026-05-13 | Implemented 2026-05-13. Coverage Gate erfuellt: SC-1..SC-7 mapped (SC-8 Live-Messlauf manuell). Befund waehrend Implementation: FastPathExecutor-Konstruktor wurde NICHT erweitert (Plugin via neuem `ToolExecutionPipeline.getPlugin()`-accessor on-demand statt Konstruktor-Param). Mock-isolation via vi.mock fuer buildApiHandlerForModel. 1464 Tests gruen (+4 vs dev). |
 
 
+## Standalone Items -- AUDIT-EPIC-41 deferred findings (2026-07-04)
+
+| ID | Type | Title | Status | Phase | Refs | Source | Commit | Claim | Last change | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-041-L1 | Security | InflightStore clear() fire-and-forget + zukuenftiges savedAt nie gesweept | Ready | Backlog | AUDIT-EPIC-41 | SEC | | | 2026-07-04 | P3 (S effort). CWE-636/703. AgentTask.ts:1953-1954 (void clear, auf 'failed' uebersprungen) + InflightStore.ts:73 (Age-Check negativ bei zukuenftigem savedAt). clear()-Fehler behandeln (retry/mark-consumed); Sweep so klammern dass savedAt ausserhalb [now-maxAge, now] inkl. Zukunft als stale gilt. |
+| SEC-041-L2 | Security | thinkingSegments: unsigniertes Zwischenblock-Thinking blutet in naechste Signatur | Ready | Backlog | AUDIT-EPIC-41 | SEC | | | 2026-07-04 | P3 (S effort). CWE-345/Robustheit. thinkingSegments.ts:22-32 (current nur in seal() geleert), Consumer AgentLoopEngine.ts:228-232, Emit-Guard anthropicBlocks.ts:366. current an jeder Block-Grenze (content_block_stop) zuruecksetzen (seal-or-flush pro Block). Impact nur Self-DoS (Passback-400), keine geforgte Reasoning-Akzeptanz; nur ueber non-konformen Anthropic-Stream erreichbar. |
+| SEC-041-L3 | Security | Boot-Diagnostik loggt taskId + Loop-Iteration | Ready | Backlog | AUDIT-EPIC-41 | SEC | | | 2026-07-04 | P3 (S effort, Info). CWE-532. main.ts:2191-2192. console.debug hinter explizites Debug-Flag setzen oder Per-Task-Detail droppen. Kein History-Inhalt, minimaler Metadaten-Leak. |
+| SEC-041-L4 | Security | FastPath-Debug-Log gibt bis zu 80 Zeichen User-Prompt aus | Ready | Backlog | AUDIT-EPIC-41 | SEC | | | 2026-07-04 | P3 (S effort, Info). CWE-532. FastPathInterceptor.ts:93. Text droppen (nur Fakt/Laenge loggen) oder hinter Verbose-Flag gaten. Geringe Sensitivitaet, User-eigener Content, keine Credentials. |
+
 ## Standalone Items -- AUDIT-034 deferred findings
 
 | ID | Type | Title | Status | Phase | Refs | Source | Commit | Claim | Last change | Notes |

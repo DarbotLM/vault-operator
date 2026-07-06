@@ -1,5 +1,11 @@
 <!-- See skills/security-audit/SKILL.md for how to fill -->
 
+## Reasoned exception
+
+Ueberschreitet den Audit-Zeilen-Cap: der Report enthaelt die Finding-Tabellen,
+die SCA-Bundle-Reality-Tabelle und den Re-Audit-Delta (per Konvention sind
+Finding-Tabellen ohnehin Cap-exempt). Der Umfang ist inhaltlich begruendet.
+
 # Security Audit Report
 
 | Field | Value |

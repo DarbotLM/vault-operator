@@ -5902,17 +5902,6 @@ Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Ses
 
 **Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.
 
-### Nachtrag 2026-07-07: FIX-01-12-03 PDF-Attachment detached ArrayBuffer (Hotfix-Lane)
-
-User-Report: "Attachment auto-save failed: Cannot perform Construct on a detached ArrayBuffer" beim Anhängen externer PDFs im Chat; Auto-Save in den Attachment-Ordner schlug fehl, vault_path fehlte im attached_document-XML.
-
-- **Root Cause:** parsePdf gab den Caller-Buffer direkt an pdfjs getDocument; pdf.js 4.10.38 übernimmt Ownership und transferiert ihn per postMessage an den (Fake-)Worker (LoopbackPort structuredClone mit Transfer-Liste, pdf.mjs:11459/11525/12191, adversarial auf Source-Ebene verifiziert). processFile nutzte denselben Buffer danach für vault.createBinary -> TypeError. Latent seit v2.12.0, triggert sobald das pdfjs-Optional-Asset installiert ist.
-- **Fix:** PdfParser.ts übergibt eine Kopie (`data.slice(0)`). Fix an der Root Cause (parsePdf) statt am Symptom (AttachmentHandler), damit alle 8 parseDocument-Call-Sites abgedeckt sind. Call-Site-Sweep (2 Agents): kein weiterer betroffener Aufrufer; JSZip/ooxml/TextDecoder-Parser transferieren nicht.
-- **Regression-Test:** parsers/__tests__/PdfParser.test.ts, describe FIX-01-12-03 (Mock detacht via structuredClone-transfer). RED vor Fix verifiziert, GREEN nach Fix; volle Suite 4086 passed + 1 expected fail; tsc clean; Build + Deploy nach Nexus.
-- **Follow-ups (Planned/Candidates, P2):** IMP-06-01-02 (loadingTask.destroy() im finally) + IMP-06-01-03 (SemanticIndexService buffer.buffer byteOffset-Hardening).
-- **Für Testing/Security:** kein neuer Angriffsvektor; Speicherkosten transient eine zusätzliche Buffer-Kopie pro PDF-Parse (bis MAX_DOCUMENT_FILE_SIZE).
-- **Deploy-Falle (bindend für Merge-Reihenfolge):** Fix liegt NUR auf `fix/fix-01-12-03-pdf-detached-arraybuffer`. Das deployte main.js im Vault enthält den Fix bereits; jeder weitere Build+Deploy von feature/community-issues-48-35-32 (parallele Session) überschreibt ihn wieder, bis der fix-Branch gemerged ist. Fix-Branch zügig nach dev (Safe-Merge) oder in den Feature-Branch mergen. (Erledigt: Safe-Merge nach dev 2026-07-07.)
-
 ### Nachtrag 2026-07-04 (7): EPIC-41 -- /testing-Phase
 
 Branch `feature/epic-41-testing` von dev (nach EPIC-41-Merge d48a66e6). Gap-getriebene Testing-Phase ueber die gesamte EPIC-41-Surface (3 parallele Explore-Agenten + volle Coverage-Messung als Baseline).
@@ -5932,3 +5921,26 @@ Branch `feature/epic-41-testing` von dev (nach EPIC-41-Merge d48a66e6). Gap-getr
 - **Latente Falle (kein Live-Bug):** onRunEnd wird in der Facade NUR direkt auf dem StigmergyInterceptor aufgerufen (AgentTask.ts finally), NICHT ueber das loopInterceptors-Array iteriert. Aktuell implementiert kein Array-Interceptor onRunEnd, also kein Defekt -- aber ein kuenftiger Interceptor im Array mit onRunEnd wuerde still nie feuern. Kandidat fuer eine Guard-Assertion oder Facade-Haertung (Verhaltens-Delta, daher bewusst nicht in dieser Refactor-Welle).
 - **Bewusst nicht abgedeckt (akzeptierte Gaps, kein Security-Bezug):** volle MessageLog-Live-Ownership ist per Design deferred (IMP-41-03-04-01), daher sind append/toMessages/commit/rewriteFromCommit nur unit-, nicht integrationsgetestet. RunInBackgroundTool + backgroundTaskExecutor (der Runner selbst ist getestet) und der Resume-UI-Consumer (AgentSidebarView) bleiben ungetestet -- UI-lastig, ROI niedrig. Tier-Fallback-Kette (IMP-41-03-02-01) existiert nicht (deferred).
 - **Backward-Compat-Beobachtung (ASR-41-05):** kein Fixture pinnt die serialisierte InflightSnapshot-/ConversationStore-Form; ein alter On-Disk-Snapshot ohne ein spaeter ergaenztes optionales LoopState-Feld wuerde als undefined wiederbeleben. Kein aktueller Bug (alle Felder seit Einfuehrung stabil), aber ein Kandidat fuer einen Format-Pin. Fuer den Audit als Deserialisierungs-Robustheit vermerkt.
+
+### Nachtrag 2026-07-05 (Abend): FIX-01-07-04 P0 Post-Task-Review-Datenverlust
+
+**Anlass:** User-Report "Daily Briefing funktioniert immer noch nicht, HTML aktualisiert sich nicht". Forensik ergab: Der Abend-Run (task-1783279137153, 21:18) schrieb die Tagesdatei KORREKT (write_file 19962 Zeichen, Verifikations-Read gruen), Minuten spaeter lag sie mit 0 Bytes da. Beweiskette im Transkript 2026-07-05-955fdbd68092.json: "[System] Post-task review: User edited 1 file(s)".
+
+**Root Cause (korrigiert Vorfall-5-Attribution):** `showPostTaskReview` (AgentSidebarView.ts) las den Nachher-Stand via `vault.getFileByPath` -- null fuer Dot-Pfade -> after=''. Das EditReviewModal zeigte die Datei als geleert, Decisions haben skipped=false als Default, Apply schrieb '' per ROHEM adapter.write zurueck (vorbei an Empty-Guard und Atomic-Write aus dem Morgen-Fix). Die "User edited"-Systemmeldung war der Apply selbst. Dieselbe Signatur (Nullung Minuten nach Run-Ende, kein neuer Checkpoint-Commit) erklaert vermutlich auch die Vorfall-5-Nullung.
+
+**Fix (TDD, red-green-verifiziert):** Neues Modul `src/ui/edit-review/postTaskReviewIO.ts` (Index-unabhaengiger Read mit Adapter-Fallback, Apply nur bei echter User-Aenderung, Empty-Guard, Atomic-Write); `atomicAdapterWrite` als geteilter Util extrahiert (+ Binary-Variante). Parity-Sweep ueber alle 37 rohen adapter.write-Sites (28-Agenten-Workflow, adversarial verifiziert): EditFileTool (HIGH, 2 Sites), VaultDataFileAdapter.write, SandboxBridge vaultWrite/vaultWriteBinary konvertiert; SkillSnapshotService.restore als FIX-29-09-01 (P2) erfasst. Suite 4144 passed, tsc clean, Build + Deploy erfolgt.
+
+**Vault-seitig:** Tagesdatei 2026-07-05.js aus Transkript wiederhergestellt (20123 Bytes, 7 Sektionen, 26 Items). Dashboard: Always-on-Hintergrund-Poll (60 s + Fokus, erkennt Chat-Runs), Button umbenannt in "Neues Briefing", onerror-Restauration des In-Memory-Stands.
+
+**Offen fuer Testing/Security:** Keine neuen Concerns; FIX-29-09-01 wartet als P2. Obsidian muss neu geladen werden, damit der deployte Fix aktiv ist (bis dahin Post-Task-Review-Modal NICHT bestaetigen bzw. per Escape schliessen).
+
+### Nachtrag 2026-07-07: FIX-01-12-03 PDF-Attachment detached ArrayBuffer (Hotfix-Lane)
+
+User-Report: "Attachment auto-save failed: Cannot perform Construct on a detached ArrayBuffer" beim Anhängen externer PDFs im Chat; Auto-Save in den Attachment-Ordner schlug fehl, vault_path fehlte im attached_document-XML.
+
+- **Root Cause:** parsePdf gab den Caller-Buffer direkt an pdfjs getDocument; pdf.js 4.10.38 übernimmt Ownership und transferiert ihn per postMessage an den (Fake-)Worker (LoopbackPort structuredClone mit Transfer-Liste, pdf.mjs:11459/11525/12191, adversarial auf Source-Ebene verifiziert). processFile nutzte denselben Buffer danach für vault.createBinary -> TypeError. Latent seit v2.12.0, triggert sobald das pdfjs-Optional-Asset installiert ist.
+- **Fix:** PdfParser.ts übergibt eine Kopie (`data.slice(0)`). Fix an der Root Cause (parsePdf) statt am Symptom (AttachmentHandler), damit alle 8 parseDocument-Call-Sites abgedeckt sind. Call-Site-Sweep (2 Agents): kein weiterer betroffener Aufrufer; JSZip/ooxml/TextDecoder-Parser transferieren nicht.
+- **Regression-Test:** parsers/__tests__/PdfParser.test.ts, describe FIX-01-12-03 (Mock detacht via structuredClone-transfer). RED vor Fix verifiziert, GREEN nach Fix; volle Suite 4086 passed + 1 expected fail; tsc clean; Build + Deploy nach Nexus.
+- **Follow-ups (Planned/Candidates, P2):** IMP-06-01-02 (loadingTask.destroy() im finally) + IMP-06-01-03 (SemanticIndexService buffer.buffer byteOffset-Hardening).
+- **Für Testing/Security:** kein neuer Angriffsvektor; Speicherkosten transient eine zusätzliche Buffer-Kopie pro PDF-Parse (bis MAX_DOCUMENT_FILE_SIZE).
+- **Deploy-Falle (bindend für Merge-Reihenfolge):** Fix liegt NUR auf `fix/fix-01-12-03-pdf-detached-arraybuffer`. Das deployte main.js im Vault enthält den Fix bereits; jeder weitere Build+Deploy von feature/community-issues-48-35-32 (parallele Session) überschreibt ihn wieder, bis der fix-Branch gemerged ist. Fix-Branch zügig nach dev (Safe-Merge) oder in den Feature-Branch mergen. (Erledigt: Safe-Merge nach dev 2026-07-07.)

@@ -5688,3 +5688,286 @@ None. H-1 (Backup-Import Zip-Slip in `BackupTab.doImport`) resolved on the same 
 1. Merge `feature/audit-2026-06-30` back into `feature/perf-implementation`, then `./scripts/merge-to-dev.sh feature/perf-implementation` for the combined EPIC-40 + AUDIT-040 sweep.
 2. After merge: schedule SCA quarterly monitoring tick (per AUDIT-038-003).
 3. When the deferred AUDIT-039 SEC-039-M1..M5 items get fixed, run a delta-audit on their branch only.
+
+---
+
+## CODING (2026-07-02) -- Token-Kosten-Audit Fix-Welle (PLAN-43)
+
+**Branch:** `fix/token-cost-audit` (off `dev`)
+**Quelle:** Kosten-Audit vom 2026-07-02 (Multi-Agent-Workflow, 14 Agents; alle Findings adversarial gegen Code und offizielle Preislisten verifiziert).
+
+### Implementiert
+
+- **FIX-24-05-01** Preistabelle `ModelPricing.ts`: Opus 4.5-4.8 auf 5/25 (Legacy-Key `claude-opus-4` bleibt 15/75 für Opus 4.0/4.1), neue Einträge Fable 5 (10/50), Opus 4.8, Sonnet 5, gpt-5-mini/nano, o3-mini; o3 2/8, gpt-5 1.25/10, gemini-2.5-flash 0.30/2.50; cacheRead-Raten für alle OpenAI/Google-Einträge; PRICING_LAST_UPDATED=2026-07-02.
+- **FIX-24-05-02** Sidebar-onUsage-Callback reicht modelId+routingMode an TaskMonitor durch; TaskMonitor persistiert `lastActualModelId` in der Telemetrie.
+- **FIX-24-05-03** `shouldForwardSubtaskUsage(depth)`: Subtask-Usage-Forward nur noch auf Root-Ebene, Grandchild-Doppelzählung beseitigt.
+- **FIX-24-05-04** `auxUsage`-Akkumulator: Condensing-Stream und FastPath-Planner melden usage-Chunks; `drainAuxUsage()` merged an allen 3 Report-Sites (Success/Abort/Error).
+- **FIX-04-03-11** Azure-Streams bekommen `stream_options.include_usage`.
+- **FIX-21-02-01** chatgpt-oauth subtrahiert `cached_tokens` und emittiert `cacheReadTokens` (IMP-18-01-02-Konvention).
+- **FIX-26-02-01** OpenRouter-Preise werden an der Wire-Boundary auf USD pro 1M konvertiert; pricing-basierte Tier-Klassifikation funktioniert damit erstmals für reale OpenRouter-Daten.
+
+### Verifikation
+
+TDD red-green pro Fix. 20 neue Tests. Suite 3651 passed + 1 expected fail; 11 Failures in bedrock-gateway/bedrock-reasoning-effort sind vorbestehend (via git stash gegen Capture-Stand verifiziert). tsc clean, Build+Deploy clean (main.js 5.0 MB).
+
+### Offene Punkte / bewusst nicht gefixt
+
+- Gemischte Modellnutzung in einem Task (Advisor-Flagship + Fast-Subagents + Eskalation) wird weiter mit EINER Modell-ID bepreist; sauber wäre Akkumulation pro Modell (siehe FIX-24-05-02 Root-cause-Abschnitt, Kandidat für eigenes IMP).
+- Kein Kosten-Footer bei Abort/Error (onUsage feuert nur im Erfolgspfad; Telemetrie hat die Daten).
+- Footer zeigt mid-task Subtask-Einzelwerte statt laufender Summe; stale footerEl nach ask_followup_question.
+- USD_TO_EUR=0.93 statisch; Staleness-Warnung der Preistabelle nur console.warn.
+- ollama/lmstudio/custom/gemini-Streams hängen weiter davon ab, dass der Server usage unaufgefordert liefert.
+- GitHub-Issues für die 7 FIXes wurden NICHT angelegt (flow.py create-issue in autonomer Session verweigert); bei Bedarf nachholen: `flow.py create-issue --item FIX-...` für die 7 IDs.
+
+### Assumptions für Testing/Security
+
+- Azure include_usage auf api-version 2024-10-21: gegen Doku verifiziert, Live-Test gegen echtes Azure-Deployment steht aus.
+- Alte persistierte Per-Token-Preisfelder (OpenRouter) heilen sich beim nächsten Discovery-Refresh; kein Migrations-Code nötig.
+
+### Empfohlene nächste Schritte
+
+1. `/testing` für Coverage-Check der neuen Pfade (insb. AgentTask-Report-Sites).
+2. `/security-audit` Delta ist bei dieser Welle nicht zwingend (keine neue Angriffsfläche, keine neuen Dependencies); Kurz-Review im Merge-PR reicht.
+3. `./scripts/merge-to-dev.sh fix/token-cost-audit` nach Review.
+
+### Nachtrag 2026-07-02: FIX-24-05-05 (Summenbepreisung gemischter Modellnutzung)
+
+Auf User-Entscheidung noch in derselben Session gelöst statt als IMP deferred. Per-Modell-Akkumulation `usageByModel` durch die ganze Kette: AgentTask (Hauptloop und Hard-Limit-Recovery attribuieren zur Chunk-Zeit an this.api, Condensing an das Condensing-Modell, FastPath-Planner meldet seine Modell-ID, Subtask-Breakdowns werden gemerged) -> onUsage-Callback (7. Parameter) -> Sidebar -> TaskMonitor -> TaskTelemetry. Kosten werden als Summe der per-Modell-computeCost berechnet (`computeCostForBuckets` in ModelPricing.ts); ohne Breakdown greift der bisherige Single-ID-Pfad. tasks.jsonl persistiert die Breakdown. 10 neue Tests red-green, Suite 3662 passed, tsc clean, Build+Deploy clean.
+
+Bewusste Grenze: das isSubscription-Flag im Footer wird weiterhin über das primäre Modell aufgelöst (ein Task, der Subscription- und API-Modelle mischt, zeigt die Summe mit dem Sub-Flag des Hauptmodells).
+
+### Nachtrag 2026-07-02 (2): Boot-Race-Fixes FIX-22-07-02 + FIX-03-20-01
+
+Live-Incident nach Reload (Send während 9s-Boot: Chat verschwand nach Boot-Ende, fehlte in der History). Zwei unabhängige, vorbestehende Root-Causes, beide gefixt (TDD red-green, 9 neue Tests):
+
+- **FIX-22-07-02:** FEATURE-2208-Stale-Leaf-Rebuild zykliert nur noch Leaves, deren View nicht instanceof der aktuellen AgentSidebarView-Klasse ist (`src/ui/sidebar/staleLeafGuard.ts`). Der BRAT-Hot-Reload-Fix bleibt funktional (alte Klasse/deferred View wird weiterhin rebuilt), aktive Views überleben den Boot.
+- **FIX-03-20-01:** `LazyConversationId` (`src/core/history/LazyConversationId.ts`) erzeugt die Conversation-ID lazy sobald der Store initialisiert ist; saveCurrentConversation skippt nicht mehr still bei fehlender ID. Memoisierter create gegen Doppel-IDs bei konkurrierenden Save-Pfaden; reset an allen Konversations-Wechselpunkten.
+
+Live-Verifikation empfohlen: Obsidian reloaden, sofort (während des Boots) eine Nachricht senden; erwartet: Chat bleibt nach Boot-Ende stehen UND erscheint in der History.
+
+### Nachtrag 2026-07-02 (3): IMP-24-05-02 Live-Preiskatalog über OpenRouter
+
+User-Entscheidung: OpenRouter deckt alle gängigen Modelle ab (auch die Bedrock-Modelle) und dient jetzt als Best-Guess-Preisquelle für die Kostenanzeige. Neuer `PriceCatalogService` fetcht `/v1/models` (öffentlich, ohne Key) höchstens einmal pro 24h, persistiert den Snapshot (`price-catalog.json` im GlobalFS-Root) und speist ihn in ModelPricing ein. `getModelPrice` bevorzugt den Live-Katalog (inkl. Intro-Preisen wie Sonnet 5 2/10 und Modellen jenseits der statischen Pflege); die statische Tabelle bleibt Offline-Fallback, Verhalten ohne Netz unverändert. ID-Normalisierung mappt Bedrock- und OpenRouter-Schreibweisen aufeinander. Live gegen die echte API verifiziert (Preise entsprechen exakt den Vendor-Raten inkl. Cache-Read/Write). 20 neue Tests red-green, Suite 3686 passed, tsc clean, Build+Deploy clean.
+
+Bewusste Grenzen: Preise sind Best-Guess (regionale Plattformabweichungen möglich); OpenRouter-`:`-Varianten werden übersprungen; kein Settings-Toggle (Fallback-Verhalten macht ihn entbehrlich).
+
+---
+
+## SECURITY-AUDIT (2026-07-02) -- Per-Item, Branch fix/token-cost-audit
+
+**Report:** [_devprocess/analysis/AUDIT-vault-operator-2026-07-02.md](../analysis/AUDIT-vault-operator-2026-07-02.md)
+**Audit summary block + Re-Audit-Delta:** siehe Report. Gesamtrisiko **Low**, 0 Critical/High/Medium.
+
+### Unresolved P0/P1
+
+Keine. Alle 4 substanziellen Findings (L-1, L-2, I-1, I-2) resolved; 1 Low (L-3) bewusst deferred.
+
+### Architectural concerns
+
+- Der Live-Preiskatalog (IMP-24-05-02) fuehrt eine neue Third-Party-Trust-Boundary ein (openrouter.ai). Sie ist jetzt input-validiert (positive/plausible Werte, Persistenz-Revalidierung, Entry-Cap, __proto__-Skiplist) und display-only (kein Routing-/Security-Einfluss, Tier-Classifier laeuft ueber einen separaten Pfad). Kein Redesign noetig.
+- L-3 (SEC-20260702-L3): der Katalog-Fetch feuert bei jedem Start gegen openrouter.ai, auch ohne OpenRouter-Setup. Bewusst deferred, weil der universelle Preisanspruch (auch Bedrock) ein Provider-Gate ausschliesst; ein Settings-Opt-out (Default an) ist die saubere Loesung, aber eine Produktentscheidung.
+
+### Release recommendation
+
+**Green** fuer den Merge von fix/token-cost-audit nach dev. Post-Fix-Verdikt Low. SCA-Baseline unveraendert gegenueber AUDIT-040 (keine Dependency-Aenderungen).
+
+### Next recommended steps
+
+1. `/consistency-check` mode B fuer den Release-Ready-Check.
+2. `./scripts/merge-to-dev.sh fix/token-cost-audit`.
+3. SEC-20260702-L3 bei Gelegenheit als kleines UX-Item (Opt-out-Toggle) ziehen.
+
+---
+
+## requirements-engineering+architecture-to-coding 2026-07-02
+
+triage: EPIC-41
+triage_kind: improvement
+epic: EPIC-41
+feature: IMP-41-01-01..IMP-41-03-06 (16 Items, 3 Wellen)
+
+**Quelle:** Agent-Loop-Vollanalyse 2026-07-02 (5 parallele Explore-Agents über Loop-Kern, Tool-Pipeline, Context/Condensing, Provider-Layer, Harness). Gesamtbefund: Kontextnutzung und Governance über Best-in-class (Cache-Layout ADR-062, Externalizer, Jaccard-Repetition, Shadow-Git-Checkpoints), Robustheit-Basics und Strukturzukunft dahinter (Retry nur 429/Regex, Approval ohne Timeout, char/4-Drift, 2689-Zeilen-Monolith, kein Resume).
+
+**Artefakte dieser Phase:**
+- EPIC-41-agent-loop-hardening.md (Abgrenzung zu EPIC-24/EPIC-40, 6 ASRs, Erfolgs-Metriken)
+- 16 IMP-Specs unter requirements/improvements/IMP-41-*.md
+- ADR-145 (LoopEngine+State-Machine+Interceptors), ADR-146 (Provider-Resilienz), ADR-147 (Capabilities-Registry), ADR-148 (Token-Counting), ADR-149 (Inflight+MessageLog), ADR-150 (Wire-Adapter), ADR-151 (FastPath-Trust) -- alle Proposed
+- plan-context-epic-41.md (Tech-Anker verifiziert, Wellen-Reihenfolge, Constraints, Blast-Radius)
+- PLAN-44 (20 Tasks T1..T20, TDD-Gates)
+
+**Bindend für /coding:**
+1. TDD durchgehend; Suite (~3693, 11 Bedrock-Failures bekannt) nach jedem Task grün.
+2. Verhaltens-Parität W1+W2 (ASR-41-06); einzige bewusste Verhaltensänderung: Approval-Timeout-Default aktiv.
+3. Wellen-Reihenfolge aus plan-context Section 3 (Batch-Splitter VOR Engine-Extraktion; Engine-Extraktion als letztes W2-Item).
+4. Kein SDK-Umstieg, kein Tokenizer-Bundle, keine neuen Dependencies.
+5. Build+Deploy nach jedem Task.
+
+**Offene Dialog-Punkte:** D-01 (Interceptor-Zyklen -> pre/post-Hooks erlaubt, ADR-145 amendieren), D-02 (count_tokens via requestUrl-Fallback, kein SDK-Bump).
+
+---
+
+## coding-progress EPIC-41 Session 1 2026-07-03
+
+triage: EPIC-41
+triage_kind: improvement
+epic: EPIC-41
+feature: IMP-41-01-01..IMP-41-03-06
+
+**Stand nach Session 1** (Branch feature/epic-41-agent-loop-hardening, 13 Code-Commits, jeder einzeln grün und deployed):
+
+- **Welle 1 komplett (T1-T7):** `src/api/retry.ts` (Klassifikation, Retry-After, executeWithRetry), `src/core/agent/loopErrorPolicy.ts` (pure Loop-Policy, beide Regex-Stellen ersetzt, 5xx/Netzwerk jetzt retryable), `sectionCaps.ts` (Tail-Caps), `TokenEstimator` (EMA-Kalibrierung aus echten usage-Tokens) + `ApiHandler.countTokens` (Anthropic-Seed), Approval-Timeout (`wireApprovalTimeout`, Setting approvalTimeoutMinutes Default 10, Abort-Kopplung, ApprovalResult.reason), Signed-Thinking-Passback (`ThinkingSegmentCollector`, `prepareThinkingForPassback`, signature_delta-Chunks; schließt FIX-04-03-07).
+- **Welle 2 komplett (T8-T14):** `modelCapabilities.ts` (Aggregator + Paritäts-Test, Design-Abweichung zu ADR-147 im Modul dokumentiert: Delegation an Generations-Regexe statt zweiter Glob-Tabelle), `RequestRateLimiter` + `withRateLimit` (alle Call-Sites, rateLimitMs gemappt, 429-adaptive), FastPath-Trust (`trust: 'user'|'learned'` am Pipeline-Dispatch), `splitToolBatch` (paralleler Präfix + sequenzieller Rest, processToolResult dedupliziert, Abort zwischen sequenziellen Tools), `LoopState` (20 Closure-Vars ersetzt, JSON-serialisierbar), `AgentLoopEngine` Stage 1 (Stream-Consume mit Ports, obsidian-frei testbar), Interceptor-Kontrakt + TodoAnchor (Callback-Mutation beseitigt) + PowerSteering.
+- **Welle 3 teilweise:** T15 `MessageLog` (Fundament, Integration braucht Engine-Stage 3), T16 `InflightStore` (Fundament, Boot-Banner/Resume braucht Engine-Stage 2), T17 `ProviderHealth` Circuit-Breaker KOMPLETT (Decorator outermost in buildApiHandler; Tier-Fallback-Kette als Routing-Folgeschritt).
+- **Mid-Course-Bug:** FIX-04-03-12 (P0 Live-Incident: Bedrock Sonnet 5 "temperature is deprecated"; Claude-5-Generations-Regex in modelSupportsTemperature + modelUsesBudgetTokensThinking; 7 Tests; deployed; Live-Re-Test User bestätigt ausstehend).
+
+**Offen für Session 2 (PLAN-44):** T18 Wire-Adapter (Golden-Files zuerst!), T19 FileDossier/hierarchisches Condensing, T20 Multi-Task-Background, Engine-Stages 2+3 (Preamble/Exit-Checks, Tool-Batch+Condense-Trigger) mit den restlichen Interceptor-Migrationen (FastPath, Advisor, Stigmergy, RouterEscalation), danach MessageLog/Inflight-Integration + Resume-UI.
+
+**Verifikation:** Suite 3857 passed / 11 bekannte Bedrock-Failures (pre-existing, unverändert) / 1 expected fail; tsc clean; Build+Deploy clean nach jedem Task. 164 neue Tests seit Baseline 3693.
+
+**Nächste Schritte:** (1) Live-Re-Test Sonnet 5/Bedrock durch User. (2) /coding Session 2 für T18-T20 + Engine-Stages. (3) Nach W3-Abschluss /testing + /security-audit (V-Model-Checklist), dann Merge-Kette.
+
+### Nachtrag 2026-07-03: EPIC-41 Session 2 (feature/epic-41-wave3-completion)
+
+Session 1 per Safe-Merge nach dev (dev-backup c8531ffc, dev b87cbb02). Session 2 auf neuem Branch:
+
+- **IMP-41-03-06 KOMPLETT:** FileDossier (200 chars/Datei, 30 LRU, 3000-char-Sektion), MicroCompactor füttert das Dossier exakt beim Prunen (bevor Verbatim-Content den Kontext verlässt), condenseHistory rendert die deterministische FILE-DOSSIER-Sektion nach dem LLM-Narrativ und instruiert den Summarizer, Datei-Details dem Dossier zu überlassen. 8 neue Tests.
+- **IMP-41-03-01 Integration:** Turn-Boundary-Snapshots (fire-and-forget, debounced), clear-on-clean-exit im finally (failed-Runs behalten den Snapshot als Forensik, harte Crashes sowieso), main.ts-Boot-Sweep mit Notice, AgentTaskRunner-Option, Sidebar-Durchreichung. Offen: Resume-UI mit Loop-Re-Entry (braucht Engine-Stage 2).
+- Suite 3865 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 3 Commits.
+
+**Session 3 (bindende Reihenfolge):** (1) Engine-Stage 2, dann Resume-UI; (2) Engine-Stage 3, dann MessageLog-Umstellung; (3) restliche Interceptors; (4) T18 Wire-Adapter -- Golden-File-Snapshots ZUERST; (5) T20 Multi-Task-Background als letztes Item.
+
+### Nachtrag 2026-07-03 (2): EPIC-41 Session 3
+
+- **IMP-41-03-01 Task-Resume KOMPLETT:** Wichtige Re-Triage -- Engine-Stage 2 war nicht noetig. Snapshots liegen an Turn-Grenzen (Iteration abgeschlossen), also reicht: `initLoopStateForRun` (iteration+1, Budgets/Mistakes/Usage fortgeschrieben, per-Turn-Flags reset, Snapshot unmutiert), `AgentTaskRunConfig.resumeState`, Loop startet bei der resumed Iteration, Sidebar-Boot-Banner mit Resume (laedt Conversation, armt `pendingResume` one-shot am execute, Resume-Note durch den normalen Send-Pfad) und Discard. 4 neue Tests.
+- **IMP-41-03-03 Teil a:** Golden-File-Suite (8 vitest-Snapshots) pinnt die exakten Request-Payloads von anthropic + openai-shape ueber text/tools+cache/vision/signed-thinking/gpt-5-quirks. Bindende Vorbedingung der Extraktion; Snapshot-Update nur mit begruendetem Commit.
+- Suite 3877 passed / 11 bekannte Bedrock-Failures, tsc clean, Build+Deploy clean, 2 Commits.
+
+**Session 4:** (1) bedrock-converse + openai-responses Golden-Fixtures, dann T18b provider-weise Extraktion; (2) T20 Multi-Task (TOOL_GROUP_MAP + TOOL_METADATA + Approval-Gruppe nicht vergessen -- Drift-Pattern!); (3) Engine-Stages 2+3 + FastPath/Advisor/Stigmergy/Router-Interceptors + MessageLog-Umstellung (jetzt ohne Feature-Blocker, reine Architektur-Verbesserung).
+
+### Nachtrag 2026-07-03 (3): EPIC-41 Session 4 -- alle Feature-Items geliefert
+
+- **IMP-41-03-05 KOMPLETT:** BackgroundTaskRunner (Single-Slot, abortable, onChange fuer die Kachel), `run_in_background` (subtask-Gruppe = approval-gated; ToolName-Union + TOOL_METADATA + TOOL_GROUP_MAP + Pipeline-Gruppe + Registry + Coverage-Test), headless Executor (research-Profil read-only, depth 1, Helper-Model, Report als neue Conversation + Notice, 'conversation-list-changed'-Event), Sidebar-Status-Kachel mit Stop.
+- **IMP-41-03-03 Golden-Suite komplett:** alle 4 Wire-Formate gepinnt (anthropic-blocks, openai-chat, bedrock-converse inkl. FIX-04-03-12-Pin + cachePoint, openai-responses). 14 Snapshots.
+- **FIX-40-02-01 (Mid-Course-Fund):** Die 11 "pre-existing Bedrock-Failures" waren KEINE Produktions-Bugs, sondern tote Test-Mocks seit der FIX-PERF-13-Lazy-SDK-Umstellung (Mock auf entferntem Feld provider.client griff nie). Mit clientPromise/getClient() bestehen alle 22 Assertions unveraendert. **Suite erstmals komplett gruen: 362/362 Files, 3900 passed, 0 failed.** Lehre in der FIX-Spec: Dispatch-Punkte mocken, nie Konstruktions-Interna.
+- 4 Commits, tsc clean, Build+Deploy clean.
+
+**EPIC-41-Bilanz nach 4 Sessions:** 18 von 20 PLAN-44-Tasks vollstaendig; T18b (Adapter-Extraktion) + Engine-Stages 2+3/Interceptors/MessageLog-Umstellung verbleiben als reine Architektur-Arbeit ohne Feature-Blocker. **Naechster V-Model-Schritt: /testing, dann /security-audit ueber die EPIC-41-Wellen, dann Merge.**
+
+### Nachtrag 2026-07-03 (4): EPIC-42 Localization -- /testing-Phase
+
+**Test Result:** 4009 passed | 1 expected fail. tsc clean. Neue Testdateien lint clean (0 errors). Coverage der EPIC-42-Kernmodule: localePacks.ts 100/90/100/100 (stmt/branch/func/line), OptionalAssetManager + Onboarding + Memory + TaskNoteCreator deutlich erhoeht.
+
+**+47 Tests aus adversarialer Gap-Analyse (9-Agenten-Workflow, 21 high + 14 medium Funde):**
+- `src/i18n/__tests__/localePacks.test.ts` (NEU, 8): activeLocaleSpec null-bei-en / zh-TW-Case-Split (lowercase Hash-Code vs. Original-Label) / de; loadInstalledLocalePack applied-mit-t()-Seiteneffekt / missing-Pack / kein-leeres-Table. Mockt `_generated/locale-hashes` (gitignored) + getLanguage + loadJson-Spy.
+- `src/i18n/__tests__/localeResolution.test.ts` (NEU, 6): getLanguage-gemockte needsLocalePack-TRUE-Branch (de, zh-HK->zh), throw-Safety, initI18n-reset-Vertrag.
+- `src/i18n/__tests__/localeParity.test.ts` (+4): en.ts-Style-Guard (Em-Dash/Emoji/leer/doppelt-gequotet) -- localeParity prueft sonst NUR die Packs, nicht die gebuendelte Fallback-Tabelle.
+- `src/core/assets/__tests__/OptionalAssetManager.test.ts` (+13): load() binaerer TOCTOU-Content-Rehash, assertSafeFilename Path-Traversal-Reject, install() 404-reject/404-status/500, loadJson invalid-JSON, installFromBuffer, snapshot (installed/outdated/not-installed).
+- `src/core/memory/__tests__/OnboardingService.test.ts` (NEU, 7): FIX-42-01-02 -- kein Deutsch/kein roher Platzhalter bei en, native Option bei de/zh-TW, Gate-Return '', startedAt-once-Seiteneffekt.
+- `src/core/memory/__tests__/MemoryService.test.ts` (+3): initialize->loadMemoryFiles->buildMemoryContext end-to-end (fresh neutral soul, legacy deutsches soul.md unveraendert+geskippt, customized soul injiziert).
+- `src/core/tasks/__tests__/TaskNoteCreator.test.ts` (+5): leerer sourceNote, yamlEscape Quotes/Whitespace, uniquePath-Kollision (-2), Partial-Success bei create-Fehler.
+
+**Offener Befund fuer /security-audit (kein Test-Gap, echter Rest-Leak):**
+- `src/types/settings.ts:1662` `DEFAULT_VAULT_HEALTH_SETTINGS.reciprocalProperties = [['Notizen','Quellen']]` bleibt deutsch, auch fuer Nicht-Deutsch-User (fliesst via :2015 in DEFAULT_SETTINGS.vaultHealth, plus Inline-Fallbacks in main.ts:1891 / AgentSidebarView.ts:4119 / VaultHealthRepairModal.ts:1270). Anders als die FIX-42-01-01-Leaks NICHT UI-sichtbar (Property-Namen fuer Vault-Health, in einem englischen Vault schlicht ein No-op), daher NICHT im selben Zug gefixt: die korrekte OKF-Entsprechung ist eine bewusste Vault-Schema-Entscheidung (wie das OKF-Mapping selbst) und eine Semantik-Aenderung an einem vault-mutierenden Health-Check. Empfehlung: als kleines Folge-Item unter FIX-42-01-01 mit dem User klaeren (Kandidat `[['related','resource']]` oder `[['related','related']]`).
+
+**Bewusst nicht getestet (akzeptierte Gaps):**
+- `FirstRunWizardModal.defaultTemplatesLang()/defaultTemplatesCustomLang()` (static, FIX-42-01-02): Import zieht die volle Obsidian-Modal-UI; die zugrundeliegende resolveLocale-de/en/other-Reduktion ist ueber resolveLocale-Tests abgedeckt. ROI zu niedrig fuer den Import-Aufwand.
+- `main.ts applyLocalePackAtBoot()` (Boot-Verdrahtung): UI-lastig; die Bausteine (loadInstalledLocalePack, OptionalAssetManager.install, Notice) sind einzeln getestet.
+
+**Vitest-Fallstrick dokumentiert:** synchron werfendes `mockImplementation(() => { throw })` in Kombination mit `beforeEach(mockReset)` laesst den Fehler an vitest 4 durch (uncaught statt vom try/catch gefangen). Loesung: `mockRejectedValueOnce(...)` (async reject, wie echtes requestUrl) statt sync throw.
+
+### Nachtrag 2026-07-03 (5): EPIC-42 Localization -- /security-audit
+
+**Report:** `_devprocess/analysis/AUDIT-EPIC-42-2026-07-03.md`. Overall risk **Low**, Release-Empfehlung **Green**.
+
+- **Methodik:** 7-Dimensionen adversarialer Multi-Agenten-Audit (Integritaet, Path-Traversal, Injection-Sinks, Prototype-Pollution, Supply-Chain, DoS/Resource, Boot-Safety) ueber den on-demand Language-Pack-Pfad; jedes aufgeworfene Finding gegengeprueft. **Null bestaetigte Findings.**
+- **Unresolved P0/P1:** keine.
+- **Resolved (2 Info-Haertungen, umgesetzt):** I-1 loadJson stat().size-Vorpruefung (< MAX_ASSET_BYTES vor read/parse, analog install()); I-2 EN_TABLE Null-Prototyp-Snapshot als Default-active/applyLocalePack-Basis/Fallback (t('toString') -> roher Key, kein Prototype-Pollution-Vektor). 3 neue Tests. Suite 4012 passed, tsc clean, Lint 0 errors, Build 4.53 MB.
+- **SCA-Delta 0:** keine neuen Dependencies. Bestands-Critical/High (pptxgenjs/image-size) liegen im EXTERNALISIERTEN office-bundle (nicht in main.js), getrackt im periodischen Full-Audit.
+- **Architektur-Beobachtung (positiv, kein Handlungsbedarf):** Der Optional-Asset-Download-Pfad (SHA256-Pin in main.js, Doppel-Hash-Gate, assertSafeFilename, fail-closed Boot, kein Silent-Download) ist ein sauberes, wiederverwendbares Muster -- FIX-42-06-01 (bundled-skills extern) und die parallele Reranker-Externalisierung nutzen es bereits.
+- **Nicht-Security-Rest:** FIX-42-01-03 (reciprocalProperties deutsch, Qualitaet, P3) offen.
+
+**Release-Recommendation: GREEN.** EPIC-42 ist testing- und security-gepruft. Naechster Schritt: /consistency-check mode B, dann Safe-Merge nach dev NACH EPIC-41-Wave3.
+
+### Nachtrag 2026-07-03 (6): EPIC-41 Session 5 (Worktree)
+
+Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Session 5 im Worktree `worktree-epic-41-session5` (Basis 5b4c40d8). Kein Deploy aus dem Worktree.
+
+- **T18b/IMP-41-03-03 KOMPLETT:** 4 Wire-Adapter unter `src/api/adapters/` (anthropicBlocks mit prepareAnthropicRequest + parseAnthropicStream; openaiChat als EINE Konvertierung fuer openai/copilot/kilo; bedrockConverse mit prepareBedrockConverseInput + parseBedrockConverseStream; openaiResponses mit prepareResponsesRequest). Provider-Klassen nur noch Auth/Transport/Dispatch. Golden-Suite (14 Snapshots) blieb ueber ALLE Extraktionen unveraendert -- das war das Gate.
+- **Engine-Stage 2:** runIterationPreamble (Abort-Check zuerst, Interceptor-Dispatch in Registrierungs-Reihenfolge, Soft-Limit-Nudge, ADR-114-Steering-Drain) + transformRequestHistory generisch. AdvisorReminderInterceptor ersetzt das Closure-Flag. Mode-Switch/RateLimiter/UI-Callback bleiben bewusst Fassade (Host-Service-Wiring).
+- **IMP-41-03-04 Condense-Forensik:** recordGeneration snapshottet die History VOR jedem Splice (3 Generationen, deep-copied), AgentTask.getCondenseTimeline() als Diagnose-Surface.
+- **Live-Fixes (User-Log):** FIX-18-01-01 P0 (Bedrock global.-Cross-Region-Profil lief KOMPLETT ohne Caching -- Erwartung nach Deploy: cacheCreate>0 erster Call, hitRate>80% ab dem zweiten) + FIX-24-03-04 (tmp-Verzeichnis-Leak durch unlink-auf-dir). Beide auf feature/epic-42-localization committed (Cross-Commit durch geteilten Working Tree VOR der Worktree-Isolation).
+- Suite 3911 passed / 0 failed, tsc clean, 6 Commits im Worktree.
+
+**Verbleibende Architektur-Politur (kein Feature haengt dran):** Engine-Stage 3 (Tool-Batch + Condense-Trigger), dann FastPath/Stigmergy/RouterEscalation-Interceptors + volle MessageLog-Ownership.
+
+**Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.
+
+### Nachtrag 2026-07-04 (7): EPIC-41 -- /testing-Phase
+
+Branch `feature/epic-41-testing` von dev (nach EPIC-41-Merge d48a66e6). Gap-getriebene Testing-Phase ueber die gesamte EPIC-41-Surface (3 parallele Explore-Agenten + volle Coverage-Messung als Baseline).
+
+**Befund:** Der EPIC-41-Kern war bereits durch die TDD-Coding-Phase exzellent abgedeckt (AgentLoopEngine 100/96/100, LoopState/splitToolBatch/loopErrorPolicy/thinkingSegments 100%, RouterEscalation/FastPath/PowerSteering-Interceptors 100%). Die Testing-Phase schloss die verbliebenen Luecken -- primaer eine fehlende Integrationsebene und drei Einzel-Gaps.
+
+**+21 Tests, 5 Dateien:**
+- `AgentTask.loopIntegration.test.ts` (NEU, 3) -- **PRIMARY**: erster Test, der AgentTask.run() end-to-end durch die reale AgentLoopEngine + reale Interceptor-Verdrahtung faehrt (gemockt nur Pipeline + StigmergyAdapter als externe Boundaries). Assertet: tool_use-Ausfuehrung ueber Pipeline -> tool_result-Push in die History durch die Engine -> UI-Callback -> Stigmergy-Turn oeffnet vor dem Loop + graded im finally (end->accept mit input+output) -> clean exit; plus Stream-tool_error-Pfad (kein Pipeline-Call, Error-Block gepaart, onToolResult mit isError=true).
+- `apiHandlerComposition.test.ts` (NEU, 5) -- withCircuitBreaker success/failure-Feedback + die load-bearing Komposition (Breaker OUTERMOST: offener Breaker failt fast OHNE limiter.acquire zu konsumieren). Schliesst die api/index.ts-Luecke (19%->51% L).
+- `bedrockConverseStream.test.ts` (NEU, 7) -- parseBedrockConverseStream hatte 0 Tests: text/thinking-Deltas, Tool-Akkumulation ueber Deltas, leeres Input, invalid-JSON-tool_error, unterminierter Tool-Call (max_tokens-aware Truncation), usage+cache-Emission. bedrockConverse 56%->87% L.
+- interceptors.test.ts (+4) -- AdvisorReminderInterceptor war 0% (in Session 5 migriert, nie getestet): off->on/on->off Cache-Invalidierungs-Transitionen an der 2-Mistake-Schwelle, keine Per-Iteration-Churn.
+- ProviderHealth.test.ts (+2) -- Outage-Class-Matrix: die 4 Nicht-Outage-Klassen (auth/abort/client/context-overflow) oeffnen NIE, die 5 Outage-Klassen (server/network/overloaded/rate-limit/unknown) oeffnen an der 3er-Schwelle. Sichert gegen Klassifikations-Drift.
+
+**Suite 4106 passed / 0 failed / 1 expected fail, tsc clean, neue Testdateien 0 Lint-Errors.**
+
+**Fuer /security-audit weitergereicht (aus der Gap-Analyse, keine Test-Defekte):**
+- **Latente Falle (kein Live-Bug):** onRunEnd wird in der Facade NUR direkt auf dem StigmergyInterceptor aufgerufen (AgentTask.ts finally), NICHT ueber das loopInterceptors-Array iteriert. Aktuell implementiert kein Array-Interceptor onRunEnd, also kein Defekt -- aber ein kuenftiger Interceptor im Array mit onRunEnd wuerde still nie feuern. Kandidat fuer eine Guard-Assertion oder Facade-Haertung (Verhaltens-Delta, daher bewusst nicht in dieser Refactor-Welle).
+- **Bewusst nicht abgedeckt (akzeptierte Gaps, kein Security-Bezug):** volle MessageLog-Live-Ownership ist per Design deferred (IMP-41-03-04-01), daher sind append/toMessages/commit/rewriteFromCommit nur unit-, nicht integrationsgetestet. RunInBackgroundTool + backgroundTaskExecutor (der Runner selbst ist getestet) und der Resume-UI-Consumer (AgentSidebarView) bleiben ungetestet -- UI-lastig, ROI niedrig. Tier-Fallback-Kette (IMP-41-03-02-01) existiert nicht (deferred).
+- **Backward-Compat-Beobachtung (ASR-41-05):** kein Fixture pinnt die serialisierte InflightSnapshot-/ConversationStore-Form; ein alter On-Disk-Snapshot ohne ein spaeter ergaenztes optionales LoopState-Feld wuerde als undefined wiederbeleben. Kein aktueller Bug (alle Felder seit Einfuehrung stabil), aber ein Kandidat fuer einen Format-Pin. Fuer den Audit als Deserialisierungs-Robustheit vermerkt.
+
+### Nachtrag 2026-07-05 (Abend): FIX-01-07-04 P0 Post-Task-Review-Datenverlust
+
+**Anlass:** User-Report "Daily Briefing funktioniert immer noch nicht, HTML aktualisiert sich nicht". Forensik ergab: Der Abend-Run (task-1783279137153, 21:18) schrieb die Tagesdatei KORREKT (write_file 19962 Zeichen, Verifikations-Read gruen), Minuten spaeter lag sie mit 0 Bytes da. Beweiskette im Transkript 2026-07-05-955fdbd68092.json: "[System] Post-task review: User edited 1 file(s)".
+
+**Root Cause (korrigiert Vorfall-5-Attribution):** `showPostTaskReview` (AgentSidebarView.ts) las den Nachher-Stand via `vault.getFileByPath` -- null fuer Dot-Pfade -> after=''. Das EditReviewModal zeigte die Datei als geleert, Decisions haben skipped=false als Default, Apply schrieb '' per ROHEM adapter.write zurueck (vorbei an Empty-Guard und Atomic-Write aus dem Morgen-Fix). Die "User edited"-Systemmeldung war der Apply selbst. Dieselbe Signatur (Nullung Minuten nach Run-Ende, kein neuer Checkpoint-Commit) erklaert vermutlich auch die Vorfall-5-Nullung.
+
+**Fix (TDD, red-green-verifiziert):** Neues Modul `src/ui/edit-review/postTaskReviewIO.ts` (Index-unabhaengiger Read mit Adapter-Fallback, Apply nur bei echter User-Aenderung, Empty-Guard, Atomic-Write); `atomicAdapterWrite` als geteilter Util extrahiert (+ Binary-Variante). Parity-Sweep ueber alle 37 rohen adapter.write-Sites (28-Agenten-Workflow, adversarial verifiziert): EditFileTool (HIGH, 2 Sites), VaultDataFileAdapter.write, SandboxBridge vaultWrite/vaultWriteBinary konvertiert; SkillSnapshotService.restore als FIX-29-09-01 (P2) erfasst. Suite 4144 passed, tsc clean, Build + Deploy erfolgt.
+
+**Vault-seitig:** Tagesdatei 2026-07-05.js aus Transkript wiederhergestellt (20123 Bytes, 7 Sektionen, 26 Items). Dashboard: Always-on-Hintergrund-Poll (60 s + Fokus, erkennt Chat-Runs), Button umbenannt in "Neues Briefing", onerror-Restauration des In-Memory-Stands.
+
+**Offen fuer Testing/Security:** Keine neuen Concerns; FIX-29-09-01 wartet als P2. Obsidian muss neu geladen werden, damit der deployte Fix aktiv ist (bis dahin Post-Task-Review-Modal NICHT bestaetigen bzw. per Escape schliessen).
+
+### Nachtrag 2026-07-07: FIX-01-12-03 PDF-Attachment detached ArrayBuffer (Hotfix-Lane)
+
+User-Report: "Attachment auto-save failed: Cannot perform Construct on a detached ArrayBuffer" beim Anhängen externer PDFs im Chat; Auto-Save in den Attachment-Ordner schlug fehl, vault_path fehlte im attached_document-XML.
+
+- **Root Cause:** parsePdf gab den Caller-Buffer direkt an pdfjs getDocument; pdf.js 4.10.38 übernimmt Ownership und transferiert ihn per postMessage an den (Fake-)Worker (LoopbackPort structuredClone mit Transfer-Liste, pdf.mjs:11459/11525/12191, adversarial auf Source-Ebene verifiziert). processFile nutzte denselben Buffer danach für vault.createBinary -> TypeError. Latent seit v2.12.0, triggert sobald das pdfjs-Optional-Asset installiert ist.
+- **Fix:** PdfParser.ts übergibt eine Kopie (`data.slice(0)`). Fix an der Root Cause (parsePdf) statt am Symptom (AttachmentHandler), damit alle 8 parseDocument-Call-Sites abgedeckt sind. Call-Site-Sweep (2 Agents): kein weiterer betroffener Aufrufer; JSZip/ooxml/TextDecoder-Parser transferieren nicht.
+- **Regression-Test:** parsers/__tests__/PdfParser.test.ts, describe FIX-01-12-03 (Mock detacht via structuredClone-transfer). RED vor Fix verifiziert, GREEN nach Fix; volle Suite 4086 passed + 1 expected fail; tsc clean; Build + Deploy nach Nexus.
+- **Follow-ups (Planned/Candidates, P2):** IMP-06-01-02 (loadingTask.destroy() im finally) + IMP-06-01-03 (SemanticIndexService buffer.buffer byteOffset-Hardening).
+- **Für Testing/Security:** kein neuer Angriffsvektor; Speicherkosten transient eine zusätzliche Buffer-Kopie pro PDF-Parse (bis MAX_DOCUMENT_FILE_SIZE).
+- **Deploy-Falle (bindend für Merge-Reihenfolge):** Fix liegt NUR auf `fix/fix-01-12-03-pdf-detached-arraybuffer`. Das deployte main.js im Vault enthält den Fix bereits; jeder weitere Build+Deploy von feature/community-issues-48-35-32 (parallele Session) überschreibt ihn wieder, bis der fix-Branch gemerged ist. Fix-Branch zügig nach dev (Safe-Merge) oder in den Feature-Branch mergen. (Erledigt: Safe-Merge nach dev 2026-07-07.)
+
+### Nachtrag 2026-07-07 (2): Delta-Security-Audit + Fix-Loop (AUDIT-VaultOperator-2026-07-07)
+
+Pre-Release-Audit über die 4 heute gemergten Wellen (16 Produktiv-Dateien seit Baseline 2b836c9d). Report: `_devprocess/analysis/AUDIT-VaultOperator-2026-07-07.md`.
+
+- **Methodik:** 5 adversariale Finder-Dimensionen (DOM/XSS, Write-Paths, Concurrency/DoS, Parser/Bundle, SCA-Delta) + 1 Verifier pro Finding (9/9 Confirmed, 0 Refuted), Fix-Loop über alle 9 (User-Entscheid), Re-Audit als 4-Gruppen-Workflow (alle resolved).
+- **Ergebnis:** Overall Low, 0 P1 / 1 P2 / 8 P3, ALLE 9 Resolved. Kern-Fix ATW-1 (Medium): Zwei-Writer-Race in atomicAdapterWrite konnte Zieldateien still löschen; jetzt unique tmp-Namen + exists-Guard + Direct-Stage-Rettungsanker + Stale-Orphan-Sweep. Dazu SEM-1/2 (Enrichment-Cancellation + AbortSignal an createMessage), PTR-1/2 (Sink-Revalidierung + applyIncomplete-Notice, neuer i18n-Key in en + allen 8 Packs), POOL-1, DOM-D1 (Render-Generation-Guard), SCA fast-uri 4.1.0 (Duplikat-Override-Key entfernt, Baseline-Tabelle 2026-07-05 korrigiert: fast-uri WAR in main.js, Grep-False-Negative).
+- **Unresolved P0/P1:** keine.
+- **Architektur-Concerns:** keine neuen; vorbestehende Beobachtungen im Report (runBackgroundEnrichment-Infinite-Refetch bei dauerhaft toten Chunks, vault-interne PDF-Reads ohne Size-Gate, dbSizeWarning nicht auf Recovery-Pfad).
+- **Offen für Review-Bot/nächste Session:** pre-existing ESLint-Error `AgentSidebarView.ts:3760` (require-await, importConversation, aus Community-Welle) bricht den Lint-Gate; npm-Optional-Deps-Bug frisst @rollup/rollup-darwin-arm64 bei jedem npm install (Workaround --no-save-Reinstall).
+- **Verifikation:** Suite 4193 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus (inkl. neu gepinnter Language-Packs wegen i18n-Key).
+
+**Release-Recommendation: GREEN.** Empfohlen: /consistency-check mode B, dann Merge feature/audit-2026-07-07 nach dev (Safe-Merge) und Release-Zug.
+
+### Nachtrag 2026-07-07 (3): FIX-41-03-01 + FIX-01-01-02 gefixt (User-Report "keine Response, Spinner dreht")
+
+User-Report mit Live-Forensik aufgeklärt (3-Lens-Trace, Engine-Hang-Verdacht WIDERLEGT: der Loop endete sauber; drei getrennte Defekte gefunden):
+
+- **FIX-41-03-01 (P1, Done):** attempt_completion-Antworten wurden verworfen, wenn irgendwo im Task Text gestreamt wurde (task-globales hasStreamedText-Gate, AgentTask.ts:1710). Fix: `streamedTextChars` im LoopState (Engine zählt Text-Chunks), Gate rendert das Result wenn es mehr Substanz trägt als alles Gestreamte; Resume-Reset für completionResult/attemptCompletionFired (Snapshot-Insta-Complete-Falle); InflightStore-Schema erweitert. 4 neue Tests (RED-GREEN, AgentTask.completionResult.test.ts).
+- **FIX-01-01-02 (P1, Done):** Persistierte API-History fror mid-task ein (2 belegte Datenverlust-Fälle), weil loadConversation/clearConversation/importConversation/deleteConversation(active) die conversationHistory-Referenz unter dem laufenden Task neu zuwiesen. Fix: refuseWhileTaskRuns-Guard mit Notice (i18n en+8 Packs). Vermutlich Wurzel der FIX-01-04-01-Signatur -- bei deren Wiedervorlage prüfen.
+- **FIX-41-03-02 (P2, Ready/Candidates):** tasks.jsonl-Einträge ohne taskId/iterations/toolSequence (Forensik-False-Negative) -- erfasst, nicht umgesetzt.
+- **Für Testing/Security:** Latente Löcher aus dem Trace in der FIX-41-03-01-Spec dokumentiert (signalCompletion-no-op-Guard, tool_uses nach Completion im Batch ohne tool_results, Abort-Telemetrie-Fallthroughs, Post-Task-Review-Modal synchron über der Antwort) -- Kandidaten für die nächste Hardening-Welle.
+- **Verifikation:** Suite 4197 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus. Branch fix/fix-41-03-01-completion-result (gestackt auf feature/audit-2026-07-07).
+
+### Nachtrag 2026-07-07 (4): Per-Item-Delta-Audit FIX-41-03-01/FIX-01-01-02 + Fix-Loop
+
+Delta-Audit über `25e1abf7..HEAD` (2 Finder-Dimensionen + adversarialer Verifier pro Finding): **Low/GREEN**, 3 Findings (2 Low, 1 Info), alle im selben Zug gefixt (User-Entscheid). DELTA-0707B-L1 (Guard-TOCTOU: Re-Check nach awaits in loadConversation/deleteConversation), GUARD-L1 (Stop-Drain-Race: taskDraining-Flag mit 30-s-Fallback), GUARD-I1 (importConversation liefert boolean, Transfer-Service mappt Refusal auf ok:false + Contract-Test). Positivbefund: Der FIX-41-03-01-Resume-Reset schließt einen Baseline-Ära-Snapshot-Tampering-Vektor (on-disk completionResult konnte beim Resume als Assistant-Message gerendert werden). Suite 4198 grün, tsc clean, lint-clean, Build + Deploy. Details: AUDIT-VaultOperator-2026-07-07.md, Nachtrag-Sektion.

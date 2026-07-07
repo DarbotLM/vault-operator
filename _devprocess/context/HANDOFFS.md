@@ -5901,3 +5901,14 @@ Parallelitaets-Entscheidung: EPIC-42-Session arbeitet im Haupt-Tree, EPIC-41 Ses
 **Verbleibende Architektur-Politur (kein Feature haengt dran):** Engine-Stage 3 (Tool-Batch + Condense-Trigger), dann FastPath/Stigmergy/RouterEscalation-Interceptors + volle MessageLog-Ownership.
 
 **Merge-Reihenfolge (bindend):** (1) feature/epic-42-localization -> dev (andere Session), (2) worktree-epic-41-session5 -> dev; BACKLOG.md-Header-Konflikt erwartbar (append-additiv, trivial loesbar). Danach /testing + /security-audit ueber EPIC-41 gesamt, dann Release.
+
+### Nachtrag 2026-07-07: FIX-01-12-03 PDF-Attachment detached ArrayBuffer (Hotfix-Lane)
+
+User-Report: "Attachment auto-save failed: Cannot perform Construct on a detached ArrayBuffer" beim Anhängen externer PDFs im Chat; Auto-Save in den Attachment-Ordner schlug fehl, vault_path fehlte im attached_document-XML.
+
+- **Root Cause:** parsePdf gab den Caller-Buffer direkt an pdfjs getDocument; pdf.js 4.10.38 übernimmt Ownership und transferiert ihn per postMessage an den (Fake-)Worker (LoopbackPort structuredClone mit Transfer-Liste, pdf.mjs:11459/11525/12191, adversarial auf Source-Ebene verifiziert). processFile nutzte denselben Buffer danach für vault.createBinary -> TypeError. Latent seit v2.12.0, triggert sobald das pdfjs-Optional-Asset installiert ist.
+- **Fix:** PdfParser.ts übergibt eine Kopie (`data.slice(0)`). Fix an der Root Cause (parsePdf) statt am Symptom (AttachmentHandler), damit alle 8 parseDocument-Call-Sites abgedeckt sind. Call-Site-Sweep (2 Agents): kein weiterer betroffener Aufrufer; JSZip/ooxml/TextDecoder-Parser transferieren nicht.
+- **Regression-Test:** parsers/__tests__/PdfParser.test.ts, describe FIX-01-12-03 (Mock detacht via structuredClone-transfer). RED vor Fix verifiziert, GREEN nach Fix; volle Suite 4086 passed + 1 expected fail; tsc clean; Build + Deploy nach Nexus.
+- **Follow-ups (Planned/Candidates, P2):** IMP-06-01-02 (loadingTask.destroy() im finally) + IMP-06-01-03 (SemanticIndexService buffer.buffer byteOffset-Hardening).
+- **Für Testing/Security:** kein neuer Angriffsvektor; Speicherkosten transient eine zusätzliche Buffer-Kopie pro PDF-Parse (bis MAX_DOCUMENT_FILE_SIZE).
+- **Deploy-Falle (bindend für Merge-Reihenfolge):** Fix liegt NUR auf `fix/fix-01-12-03-pdf-detached-arraybuffer`. Das deployte main.js im Vault enthält den Fix bereits; jeder weitere Build+Deploy von feature/community-issues-48-35-32 (parallele Session) überschreibt ihn wieder, bis der fix-Branch gemerged ist. Fix-Branch zügig nach dev (Safe-Merge) oder in den Feature-Branch mergen.

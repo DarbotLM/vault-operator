@@ -35,10 +35,16 @@ Ergänzende Härtung (aus dem Trace, latente Löcher, nicht ausgelöst):
 - Post-Task-Review nicht synchron in onComplete über die frische Antwort legen (hinter Klick auf die Review-Bar verschieben).
 - Abort-Fallthroughs: abort-at-preamble endet als outcome='completed' (AgentTask.ts:1798 unguarded), abort-during-retry-wait ruft onComplete ohne Telemetrie (:1961-1967).
 
+## Umsetzung (2026-07-07)
+
+- `LoopState`: neues serialisierbares Feld `streamedTextChars` (Engine akkumuliert Text-Chunk-Längen in consumeStream); im InflightStore-Schema als NUMERIC_STATE_KEY registriert (alte Snapshots ohne Feld fallen auf 0, ASR-41-05-konform).
+- Gate in AgentTask: Result rendert, wenn kein Text gestreamt wurde ODER das Result mehr Zeichen trägt als alles im Run Gestreamte. Kurze Summary nach voll gestreamter Antwort bleibt still (kein Doppel-Render).
+- Resume-Härtung: `initLoopStateForRun` setzt `completionResult`/`attemptCompletionFired`/`streamedTextChars` zurück (Snapshots werden nach dem Completion-Push gestempelt; ein Resume hätte sonst sofort completed).
+
 ## Regression test
 
-Repro-Test: Modell streamt einen Satz, führt Tools aus, ruft dann attempt_completion mit langem result -> das result MUSS gerendert und in uiMessages gepusht werden. Bestehender No-Stream-Fallback (hasStreamedText===false-Pfad) muss weiter funktionieren.
+`src/core/__tests__/AgentTask.completionResult.test.ts` (4 Tests, echtes Engine+Interceptor-Wiring wie loopIntegration): (1) Narration gestreamt + langes result -> onText(result) [Bug-Repro, RED vor Fix]; (2) volle Antwort gestreamt + kurzes Summary-result -> NICHT gerendert; (3) kein Text gestreamt -> result gerendert (Bestandsfallback); (4) Resume-Reset des Completion-States [RED vor Fix].
 
 ## How tested
 
-(offen -- Fix noch nicht implementiert)
+RED-GREEN verifiziert am 2026-07-07 (Tests 1+4 RED vor dem Fix, alle 4 GREEN danach); volle Suite 4197 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean.

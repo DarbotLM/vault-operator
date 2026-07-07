@@ -5957,3 +5957,13 @@ Pre-Release-Audit über die 4 heute gemergten Wellen (16 Produktiv-Dateien seit 
 - **Verifikation:** Suite 4193 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus (inkl. neu gepinnter Language-Packs wegen i18n-Key).
 
 **Release-Recommendation: GREEN.** Empfohlen: /consistency-check mode B, dann Merge feature/audit-2026-07-07 nach dev (Safe-Merge) und Release-Zug.
+
+### Nachtrag 2026-07-07 (3): FIX-41-03-01 + FIX-01-01-02 gefixt (User-Report "keine Response, Spinner dreht")
+
+User-Report mit Live-Forensik aufgeklärt (3-Lens-Trace, Engine-Hang-Verdacht WIDERLEGT: der Loop endete sauber; drei getrennte Defekte gefunden):
+
+- **FIX-41-03-01 (P1, Done):** attempt_completion-Antworten wurden verworfen, wenn irgendwo im Task Text gestreamt wurde (task-globales hasStreamedText-Gate, AgentTask.ts:1710). Fix: `streamedTextChars` im LoopState (Engine zählt Text-Chunks), Gate rendert das Result wenn es mehr Substanz trägt als alles Gestreamte; Resume-Reset für completionResult/attemptCompletionFired (Snapshot-Insta-Complete-Falle); InflightStore-Schema erweitert. 4 neue Tests (RED-GREEN, AgentTask.completionResult.test.ts).
+- **FIX-01-01-02 (P1, Done):** Persistierte API-History fror mid-task ein (2 belegte Datenverlust-Fälle), weil loadConversation/clearConversation/importConversation/deleteConversation(active) die conversationHistory-Referenz unter dem laufenden Task neu zuwiesen. Fix: refuseWhileTaskRuns-Guard mit Notice (i18n en+8 Packs). Vermutlich Wurzel der FIX-01-04-01-Signatur -- bei deren Wiedervorlage prüfen.
+- **FIX-41-03-02 (P2, Ready/Candidates):** tasks.jsonl-Einträge ohne taskId/iterations/toolSequence (Forensik-False-Negative) -- erfasst, nicht umgesetzt.
+- **Für Testing/Security:** Latente Löcher aus dem Trace in der FIX-41-03-01-Spec dokumentiert (signalCompletion-no-op-Guard, tool_uses nach Completion im Batch ohne tool_results, Abort-Telemetrie-Fallthroughs, Post-Task-Review-Modal synchron über der Antwort) -- Kandidaten für die nächste Hardening-Welle.
+- **Verifikation:** Suite 4197 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus. Branch fix/fix-41-03-01-completion-result (gestackt auf feature/audit-2026-07-07).

@@ -23,10 +23,10 @@ Die in ConversationStore persistierte API-History (`messages`-Array) endet mitte
 
 `ConversationStore.save` ([ConversationStore.ts:262-273](src/core/history/ConversationStore.ts#L262-L273)) überschreibt beide Arrays plain; die Divergenz muss also aus den Array-REFERENZEN der Sidebar stammen: `this.conversationHistory` wird während eines laufenden Tasks neu zugewiesen bzw. vom History-Array des Tasks entkoppelt (Kandidaten: loadConversation, clearConversation, pendingResume [AgentSidebarView.ts:3151-3155](src/ui/AgentSidebarView.ts#L3151-L3155)), sodass Saves einen stale API-Tail persistieren. Vermutlich die Wurzel der FIX-01-04-01-Signatur (stale read-back -> Agent erzeugt Duplikate).
 
-## Fix (Vorschlag)
+## Fix (umgesetzt 2026-07-07)
 
-Jede Reassignment-Stelle von `this.conversationHistory` auditieren; die History des laufenden Tasks als Single Source of Truth für Saves nutzen (Save über die Task-Referenz, oder Conversation-Switch/Load blockieren solange ein Task läuft). Ergänzend beim Laden orphaned tool_use-Tails reparieren (synthetisches tool_result), damit Alt-Conversations nicht 400en.
+Referenz-Audit ergab fünf Reassignment-Stellen von `this.conversationHistory` (pendingResume vor task.execute ist safe; loadConversation, clearConversation, importConversation, deleteConversation-active sind die Gefahrenstellen). Umsetzung: `refuseWhileTaskRuns()`-Guard, der die vier Operationen bei laufendem Task (`currentAbortController` gesetzt) mit einer Notice verweigert (neuer i18n-Key `ui.sidebar.taskRunningNoSwitch`, en + alle 8 Language Packs). Damit kann die Array-Referenz, in die der laufende Task schreibt, nie mehr mid-task entkoppelt werden. Alt-Conversations mit eingefrorenen orphaned-tool_use-Tails werden vom bestehenden BUG-017-Orphan-Cleanup im Send-Pfad (AgentTask.ts:1449) abgefangen (kein 400).
 
 ## Regression test
 
-Task starten, mid-task eine Conversation-Operation auslösen (load/clear/resume), Task abschließen lassen -> persistierte messages MÜSSEN den kompletten Task-Verlauf inkl. finaler assistant-Message enthalten; uiMessages und messages dürfen nicht divergieren.
+Guard-Verhalten ist UI-gebunden (AgentSidebarView hat keinen Test-Harness; akzeptierte Projekt-Gap analog EPIC-41-Testing). Live-Smoke: Task starten, während er läuft einen History-Eintrag anklicken bzw. New Chat ausführen -> Notice erscheint, Conversation bleibt; nach Task-Ende funktioniert der Wechsel. Die Persistenz-Invariante (messages enthält den kompletten Task-Verlauf) ist damit konstruktiv gesichert.

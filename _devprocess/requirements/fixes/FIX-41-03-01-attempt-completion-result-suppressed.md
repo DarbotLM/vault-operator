@@ -1,0 +1,44 @@
+# FIX-41-03-01: attempt_completion-Antwort wird verworfen (task-globales hasStreamedText-Gate)
+
+> **Item**: FIX-41-03-01
+> **Epic**: EPIC-41
+> **ADR**: ADR-145
+> **Status**: siehe BACKLOG.md
+> **Prio**: P1
+> **Created**: 2026-07-07
+
+## Symptom
+
+User-Report 2026-07-07 (zwei Vorfälle): "Working"-Spinner scheint zu laufen, der Agent hat aber abgeschlossen, und es erscheint keine Response im Chat. Im ersten Vorfall fragte der User anschließend "wo wurde das ergebnis jetzt geschrieben?", weil die einzige sichtbare Ausgabe drei Narrationssätze waren.
+
+## Root Cause (kausale Kette, 3-Lens-Trace 2026-07-07 mit Live-Vault-Forensik)
+
+Problem: Die finale Antwort existiert nur im `result`-Parameter von attempt_completion und wird nie angezeigt.
+
+Kette (belegt an task-1783433038307, Conversation 2026-07-07-f33fd84fa0c9.json):
+
+1. Das Modell streamt früh im Task Narrations-Text -> `AgentLoopEngine.consumeStream` setzt `loopState.hasStreamedText = true` ([AgentLoopEngine.ts:234](src/core/agent/AgentLoopEngine.ts#L234)). Das Flag ist task-global und wird nie pro Iteration zurückgesetzt ([LoopState.ts:82](src/core/agent/LoopState.ts#L82)).
+2. Am Task-Ende packt das Modell die vollständige Antwort in `attempt_completion.result` (hier: nur 325 Zeichen Narration gestreamt, volle deutsche Analyse im result). `AttemptCompletionTool.execute` ruft `signalCompletion(result)` und pusht `<completion_result>...` als normales tool_result ([AttemptCompletionTool.ts:58-64](src/core/tools/agent/AttemptCompletionTool.ts#L58-L64)) -- das tool_result-Paar in der History (API-msg #70/#71) ist DESIGN, kein Defekt.
+3. Der Loop endet SAUBER: Engine-Break nach dem Completion-Tool (AgentLoopEngine.ts:369), Facade-Break AgentTask.ts:1708, Telemetrie 14:13:35.427 (outcome=completed), onComplete 14:13:35.434 (uiMessage-Push mit finalisiertem 57-Actions-Steps-HTML, setRunningState(false)).
+4. Das Gate [AgentTask.ts:1710](src/core/AgentTask.ts#L1710) rendert `loopState.completionResult` nur bei `hasStreamedText === false`. Wegen Schritt 1 ist das Flag true -> die Antwort wird verworfen und erreicht keinen UI-Callback.
+5. onComplete öffnet gleichzeitig synchron das Post-Task-EditReviewModal (AgentSidebarView.ts:2883) ÜBER der (dünnen) Antwort-Bubble -> verstärkt den Eindruck "hängt / keine Antwort". Die "[System] Post-task review"-Message (#72) entstand später beim Modal-Apply.
+
+Der ursprüngliche Verdacht "Loop-Exit verloren / Engine-Hang" ist WIDERLEGT (kein EPIC-41-Regressionsfehler in der Terminierung; Stage-3-Diff ce513370 ist 1:1-Port). Der "fehlende" Telemetrie-Eintrag war ein forensischer False Negative -> FIX-41-03-02. Die "abgeschnittene" API-History ist ein separater Persistenz-Bug -> FIX-01-01-02.
+
+## Fix (Vorschlag)
+
+Primär: Suppression per-final-turn statt task-global. Entweder (a) `streamedTextThisTurn` pro Iteration zurücksetzen und das completionResult rendern, wenn der FINALE Assistant-Turn keinen Text streamte, oder (b) content-aware: Result rendern, wenn es substanziell länger ist als der gestreamte Text bzw. nicht in dessen Tail enthalten (Routing über taskCallbacks.onText vor dem Break).
+
+Ergänzende Härtung (aus dem Trace, latente Löcher, nicht ausgelöst):
+- AttemptCompletionTool no-op't still, wenn `context.signalCompletion` unverdrahtet ist (würde exakt den befürchteten push-and-continue erzeugen) -> Guard/Assert.
+- tool_uses NACH attempt_completion im selben Batch bleiben ohne tool_results (Engine-Break :369) -> 400-Risiko im Folge-Turn; synthetische tool_results erzeugen.
+- Post-Task-Review nicht synchron in onComplete über die frische Antwort legen (hinter Klick auf die Review-Bar verschieben).
+- Abort-Fallthroughs: abort-at-preamble endet als outcome='completed' (AgentTask.ts:1798 unguarded), abort-during-retry-wait ruft onComplete ohne Telemetrie (:1961-1967).
+
+## Regression test
+
+Repro-Test: Modell streamt einen Satz, führt Tools aus, ruft dann attempt_completion mit langem result -> das result MUSS gerendert und in uiMessages gepusht werden. Bestehender No-Stream-Fallback (hasStreamedText===false-Pfad) muss weiter funktionieren.
+
+## How tested
+
+(offen -- Fix noch nicht implementiert)

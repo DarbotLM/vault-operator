@@ -5971,3 +5971,16 @@ User-Report mit Live-Forensik aufgeklärt (3-Lens-Trace, Engine-Hang-Verdacht WI
 ### Nachtrag 2026-07-07 (4): Per-Item-Delta-Audit FIX-41-03-01/FIX-01-01-02 + Fix-Loop
 
 Delta-Audit über `25e1abf7..HEAD` (2 Finder-Dimensionen + adversarialer Verifier pro Finding): **Low/GREEN**, 3 Findings (2 Low, 1 Info), alle im selben Zug gefixt (User-Entscheid). DELTA-0707B-L1 (Guard-TOCTOU: Re-Check nach awaits in loadConversation/deleteConversation), GUARD-L1 (Stop-Drain-Race: taskDraining-Flag mit 30-s-Fallback), GUARD-I1 (importConversation liefert boolean, Transfer-Service mappt Refusal auf ok:false + Contract-Test). Positivbefund: Der FIX-41-03-01-Resume-Reset schließt einen Baseline-Ära-Snapshot-Tampering-Vektor (on-disk completionResult konnte beim Resume als Assistant-Message gerendert werden). Suite 4198 grün, tsc clean, lint-clean, Build + Deploy. Details: AUDIT-VaultOperator-2026-07-07.md, Nachtrag-Sektion.
+
+### Nachtrag 2026-07-07 (5): Agent-Perf-Fixes (Meeting-Summary-Vorfall) + Delta-Audit 2
+
+Live-Vorfall (Meeting-Summary 10+ Min., tote Block-Links) auf 4 Root Causes zerlegt und gefixt (Branch fix/agent-perf-and-blockrefs, Safe-Merge dev bdcc6352): FIX-05-02-04 (P0, setInterval-Post-Build-Rename brach evaluate_expression komplett; scheduleRecurring + Invarianten-Test), IMP-01-04-01 (read_file offset-Chunk-Read), IMP-01-04-02 (read_document Plaintext-Fallback), IMP-19-31-02 (meeting-summary SKILL.md: Absatz-Split-Pflicht für Block-Anker, Verifikations-Schritt, Bulk-Insert, Chunk-Read).
+
+Anschließend Delta-Audit 2 über 3a1ee0ba..bdcc6352 (Review-Bot-Pass + Fix-Merge). Report: `_devprocess/analysis/AUDIT-VaultOperator-2026-07-07-delta2.md`.
+
+- **Ergebnis:** Overall Low, 0 P1 / 1 P2 / 3 P3; M-1, L-1, L-2 im Fix-Loop direkt resolved, I-1 accepted. M-1 (Medium): read_document lieferte Dokument- und (neu) Plaintext-Inhalte ohne untrusted-content-Boundary; jetzt formatUntrustedContent analog read_file. L-1: read_file offset NaN-Guard. L-2: rohes NUL-Byte in EmbeddingService.ts machte die Datei git-binär (Review-Blindstelle); jetzt Escape-Sequenz.
+- **Unresolved P0/P1:** keine.
+- **Architektur-Concerns:** keine neuen. SCA-Delta 0 (Dependencies unverändert; 321 Bestand-Findings siehe Audit 2026-07-05, 0 runtime-exploitable).
+- **Verifikation:** Suite 4209 (4208 passed + 1 expected fail), Build + Deploy nach Nexus.
+
+**Release-Recommendation: GREEN** für den 3.2.2-Release-Zug (Version-Bump-Commit e758f7ca liegt bereits auf dev).

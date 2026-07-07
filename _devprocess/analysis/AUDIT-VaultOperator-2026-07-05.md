@@ -79,7 +79,7 @@ Format pro Finding: `**{ID}** - Severity / CWE-{n} / path/to/file.ts:LineNN - Ri
 
 | Package | Version | Severity (npm) | Im Bundle? | Bewertung |
 |---------|---------|----------------|------------|-----------|
-| fast-uri | 4.0.0 | Critical | Nein (0x in main.js) | Nicht ausnutzbar -- MCP-SDK-Server-Kette (express/ajv) wird nicht importiert, McpClient nutzt nur den Client-Transport |
+| fast-uri | 4.0.0 | Critical | **KORRIGIERT 2026-07-07: JA, in main.js** (via SDK-Client ajv-Validator; "0x" war ein Grep-False-Negative auf minifiziertem Output, siehe AUDIT-VaultOperator-2026-07-07.md SCA-0707-L1) | Im Kontext Low: ajv-Schema-Kompilierung MCP-Server-gelieferter Output-Schemas, kein Security-Entscheid am Parse-Ergebnis. Resolved 2026-07-07 via npm-Override fast-uri >=4.0.1 (installiert: 4.1.0) |
 | express / express-rate-limit | 5.2.1 / 8.5.2 | High | Nein (0x in main.js) | McpBridge nutzt Node `http.createServer`, nicht express |
 | image-size | 2.0.2 | Critical | Nein (0x in office-bundle) | pptxgenjs-Kette, lazy; Pfad nicht gebundelt |
 | pptxgenjs | 4.0.1 | Critical | Lazy (office-bundle) | Nur beim `create_pptx`-Pfad geladen, nicht in main.js |

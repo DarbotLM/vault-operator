@@ -5944,3 +5944,30 @@ User-Report: "Attachment auto-save failed: Cannot perform Construct on a detache
 - **Follow-ups (Planned/Candidates, P2):** IMP-06-01-02 (loadingTask.destroy() im finally) + IMP-06-01-03 (SemanticIndexService buffer.buffer byteOffset-Hardening).
 - **Für Testing/Security:** kein neuer Angriffsvektor; Speicherkosten transient eine zusätzliche Buffer-Kopie pro PDF-Parse (bis MAX_DOCUMENT_FILE_SIZE).
 - **Deploy-Falle (bindend für Merge-Reihenfolge):** Fix liegt NUR auf `fix/fix-01-12-03-pdf-detached-arraybuffer`. Das deployte main.js im Vault enthält den Fix bereits; jeder weitere Build+Deploy von feature/community-issues-48-35-32 (parallele Session) überschreibt ihn wieder, bis der fix-Branch gemerged ist. Fix-Branch zügig nach dev (Safe-Merge) oder in den Feature-Branch mergen. (Erledigt: Safe-Merge nach dev 2026-07-07.)
+
+### Nachtrag 2026-07-07 (2): Delta-Security-Audit + Fix-Loop (AUDIT-VaultOperator-2026-07-07)
+
+Pre-Release-Audit über die 4 heute gemergten Wellen (16 Produktiv-Dateien seit Baseline 2b836c9d). Report: `_devprocess/analysis/AUDIT-VaultOperator-2026-07-07.md`.
+
+- **Methodik:** 5 adversariale Finder-Dimensionen (DOM/XSS, Write-Paths, Concurrency/DoS, Parser/Bundle, SCA-Delta) + 1 Verifier pro Finding (9/9 Confirmed, 0 Refuted), Fix-Loop über alle 9 (User-Entscheid), Re-Audit als 4-Gruppen-Workflow (alle resolved).
+- **Ergebnis:** Overall Low, 0 P1 / 1 P2 / 8 P3, ALLE 9 Resolved. Kern-Fix ATW-1 (Medium): Zwei-Writer-Race in atomicAdapterWrite konnte Zieldateien still löschen; jetzt unique tmp-Namen + exists-Guard + Direct-Stage-Rettungsanker + Stale-Orphan-Sweep. Dazu SEM-1/2 (Enrichment-Cancellation + AbortSignal an createMessage), PTR-1/2 (Sink-Revalidierung + applyIncomplete-Notice, neuer i18n-Key in en + allen 8 Packs), POOL-1, DOM-D1 (Render-Generation-Guard), SCA fast-uri 4.1.0 (Duplikat-Override-Key entfernt, Baseline-Tabelle 2026-07-05 korrigiert: fast-uri WAR in main.js, Grep-False-Negative).
+- **Unresolved P0/P1:** keine.
+- **Architektur-Concerns:** keine neuen; vorbestehende Beobachtungen im Report (runBackgroundEnrichment-Infinite-Refetch bei dauerhaft toten Chunks, vault-interne PDF-Reads ohne Size-Gate, dbSizeWarning nicht auf Recovery-Pfad).
+- **Offen für Review-Bot/nächste Session:** pre-existing ESLint-Error `AgentSidebarView.ts:3760` (require-await, importConversation, aus Community-Welle) bricht den Lint-Gate; npm-Optional-Deps-Bug frisst @rollup/rollup-darwin-arm64 bei jedem npm install (Workaround --no-save-Reinstall).
+- **Verifikation:** Suite 4193 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus (inkl. neu gepinnter Language-Packs wegen i18n-Key).
+
+**Release-Recommendation: GREEN.** Empfohlen: /consistency-check mode B, dann Merge feature/audit-2026-07-07 nach dev (Safe-Merge) und Release-Zug.
+
+### Nachtrag 2026-07-07 (3): FIX-41-03-01 + FIX-01-01-02 gefixt (User-Report "keine Response, Spinner dreht")
+
+User-Report mit Live-Forensik aufgeklärt (3-Lens-Trace, Engine-Hang-Verdacht WIDERLEGT: der Loop endete sauber; drei getrennte Defekte gefunden):
+
+- **FIX-41-03-01 (P1, Done):** attempt_completion-Antworten wurden verworfen, wenn irgendwo im Task Text gestreamt wurde (task-globales hasStreamedText-Gate, AgentTask.ts:1710). Fix: `streamedTextChars` im LoopState (Engine zählt Text-Chunks), Gate rendert das Result wenn es mehr Substanz trägt als alles Gestreamte; Resume-Reset für completionResult/attemptCompletionFired (Snapshot-Insta-Complete-Falle); InflightStore-Schema erweitert. 4 neue Tests (RED-GREEN, AgentTask.completionResult.test.ts).
+- **FIX-01-01-02 (P1, Done):** Persistierte API-History fror mid-task ein (2 belegte Datenverlust-Fälle), weil loadConversation/clearConversation/importConversation/deleteConversation(active) die conversationHistory-Referenz unter dem laufenden Task neu zuwiesen. Fix: refuseWhileTaskRuns-Guard mit Notice (i18n en+8 Packs). Vermutlich Wurzel der FIX-01-04-01-Signatur -- bei deren Wiedervorlage prüfen.
+- **FIX-41-03-02 (P2, Ready/Candidates):** tasks.jsonl-Einträge ohne taskId/iterations/toolSequence (Forensik-False-Negative) -- erfasst, nicht umgesetzt.
+- **Für Testing/Security:** Latente Löcher aus dem Trace in der FIX-41-03-01-Spec dokumentiert (signalCompletion-no-op-Guard, tool_uses nach Completion im Batch ohne tool_results, Abort-Telemetrie-Fallthroughs, Post-Task-Review-Modal synchron über der Antwort) -- Kandidaten für die nächste Hardening-Welle.
+- **Verifikation:** Suite 4197 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy nach Nexus. Branch fix/fix-41-03-01-completion-result (gestackt auf feature/audit-2026-07-07).
+
+### Nachtrag 2026-07-07 (4): Per-Item-Delta-Audit FIX-41-03-01/FIX-01-01-02 + Fix-Loop
+
+Delta-Audit über `25e1abf7..HEAD` (2 Finder-Dimensionen + adversarialer Verifier pro Finding): **Low/GREEN**, 3 Findings (2 Low, 1 Info), alle im selben Zug gefixt (User-Entscheid). DELTA-0707B-L1 (Guard-TOCTOU: Re-Check nach awaits in loadConversation/deleteConversation), GUARD-L1 (Stop-Drain-Race: taskDraining-Flag mit 30-s-Fallback), GUARD-I1 (importConversation liefert boolean, Transfer-Service mappt Refusal auf ok:false + Contract-Test). Positivbefund: Der FIX-41-03-01-Resume-Reset schließt einen Baseline-Ära-Snapshot-Tampering-Vektor (on-disk completionResult konnte beim Resume als Assistant-Message gerendert werden). Suite 4198 grün, tsc clean, lint-clean, Build + Deploy. Details: AUDIT-VaultOperator-2026-07-07.md, Nachtrag-Sektion.

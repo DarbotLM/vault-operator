@@ -133,3 +133,33 @@ Sweep und das fast-uri-4.1.0-Symbol normalizeQueryFragmentEncoding.
 **Nebenbefund Tooling:** npm-Optional-Deps-Bug (npm/cli#4828): jedes
 npm install entfernte @rollup/rollup-darwin-arm64 (vitest-Startup-Error);
 Workaround gezielter --no-save-Reinstall.
+
+---
+
+## Nachtrag: Per-Item-Delta-Audit FIX-41-03-01 + FIX-01-01-02 (2026-07-07, Abend)
+
+Scope: `git diff 25e1abf7..HEAD` auf `fix/fix-41-03-01-completion-result` (6 Produktiv-Dateien, 1 Testdatei, 9 i18n-Dateien). Dependencies unverändert (git-diff-Beweis), SCA übersprungen. 2 Finder-Dimensionen (Loop-State-Integrität, UI-Guard/Availability) + adversarialer Verifier pro Finding: 3 distinkte Findings, alle Confirmed, 0 Refuted. **Delta-Rating: Low / GREEN.**
+
+### Findings
+
+- **DELTA-0707B-L1** - Low / CWE-367 / `src/ui/AgentSidebarView.ts:3692,3696,3712-3713` + `:3854,3860-3869` - Risk: Der refuseWhileTaskRuns-Guard prüft nur am Methodenanfang; loadConversation (await store.load) und deleteConversation (await Memory-Cascade + store.delete, längstes Fenster) reassignen die Arrays NACH awaits ohne Re-Check. Ein im Fenster gestarteter Task (Composer-Enter setzt currentAbortController) reproduziert exakt die Mid-Task-Entkopplung, die der Fix schließen soll. Selbst-Race in Millisekunden-Fenster, kein Angreifer-Vektor. - Remediation: Guard nach dem letzten await erneut prüfen (Refusal: geladene Daten verwerfen). - Effort: S - Status: Resolved
+- **GUARD-L1** - Low / CWE-362 / `src/ui/AgentSidebarView.ts:3212-3214` + `:2875-2903` - Risk: handleStop nullt den Controller synchron, die abgebrochene Loop drained aber bis zum nächsten Abort-Checkpoint (laufender Tool-Call, Approval-Wait: Sekunden bis Minuten) und ruft danach onComplete. Stop + Schnellwechsel: die späte onComplete-Closure pusht den Text des gestoppten Tasks in die NEUE Konversation und persistiert ihn dort (History-Kontamination). Vorbestehendes Verhalten, aber Restloch im Kontrakt des neuen Guards. - Remediation: draining-Flag (Stop setzt es, refuseWhileTaskRuns prüft es mit, onComplete/onError räumen es; Timeout-Fallback gegen Wedge) oder Generation-/conversationId-Check in der onComplete-Closure. - Effort: S - Status: Resolved
+- **GUARD-I1** - Info / CWE-684 / `src/ui/AgentSidebarView.ts:3784` + `InlineToSidebarTransferService.ts:139-148` - Risk: Ein refused Import resolved als void; transfer() meldet ok:true und schließt das Inline-Panel. Heute toter Pfad (isBusy-Check mit identischem Prädikat direkt davor, kein await dazwischen; Inline-Conversation bleibt persistiert), latenter Contract-Hazard für FEAT-33-13 Parallel-Sessions. - Remediation: Outcome-Return oder typed throw statt silent void. - Effort: S - Status: Resolved
+
+### Positivbefunde (Auswahl)
+
+- Kein neuer Rendering-Sink: attempt_completion.result fließt durch denselben onText/MarkdownRenderer-Pfad wie gestreamter Text (identisches Trust-Level, keine Sanitization umgangen).
+- Der Resume-Reset SCHLIESST einen Baseline-Ära-Tampering-Vektor: ein manipulierter Inflight-Snapshot mit gesetztem completionResult konnte vor dem Delta beim Resume attacker-controlled Markdown als Assistant-Message rendern lassen; jetzt wird das Feld beim Resume-Init unconditional genullt.
+- M-1-Härtung deckt streamedTextChars korrekt (NUMERIC_STATE_KEYS: Missing->0, Non-Number->Snapshot-Reject, Clamp >= 0); kein NaN-Pfad.
+- Kein Lockout: handleStop nullt synchron ohne Task-Kooperation; auch bei gewedgtem Task genügt ein Stop-Klick (kein Plugin-Reload nötig). Löschen nicht-aktiver Conversations bleibt frei.
+- Guard-Abdeckung vollständig: alle vier user-erreichbaren Reassignment-Stellen guarded; Background-/Subtasks halten eigene History-Arrays und sind korrekt außen vor.
+
+### Delta-Verdict und Re-Audit
+
+0 P1, 0 P2, 2 P3 (Low) + 1 Info -- ALLE 3 im selben Zug Resolved (User-Entscheid "alle fixen"):
+
+- **DELTA-0707B-L1 Resolved:** refuseWhileTaskRuns wird in loadConversation nach dem store.load-await und in deleteConversation im active-Branch nach den awaits erneut geprüft; bei Refusal werden die geladenen Daten verworfen bzw. bleiben die In-Memory-Arrays unter der laufenden Loop (der nächste Save legt die Conversation-Datei neu an).
+- **GUARD-L1 Resolved:** taskDraining-Flag: handleStop setzt es (nur wenn ein Task lief), refuseWhileTaskRuns hält den Switch-Guard auch während des Drains, onComplete/onError räumen es; 30-s-Timeout-Fallback verhindert einen Lockout bei gewedgtem Task (dokumentiertes Restfenster nach Ablauf).
+- **GUARD-I1 Resolved:** importConversation liefert Promise<boolean> (false = refused); SidebarHandshake-Contract angepasst, InlineToSidebarTransferService mappt Refusal auf { ok: false, reason: 'sidebar-busy' } und schließt das Panel NICHT. Neuer Contract-Test (RED-GREEN) in InlineToSidebarTransferService.test.ts.
+
+Verifikation Re-Audit: Suite 4198 passed + 1 expected fail, tsc clean, geänderte Dateien lint-clean, Build + Deploy. **Delta-Rating bleibt Low / GREEN, jetzt mit 0 offenen Findings.**

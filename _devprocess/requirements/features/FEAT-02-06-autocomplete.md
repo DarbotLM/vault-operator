@@ -73,7 +73,7 @@ A popover search interface for attaching multiple vault files at once:
 | `customPrompts` | `[]` | Support prompt definitions (name, slug, content, mode) |
 
 ## Known Limitations / Edge Cases
-- `@` file search is limited to markdown files only — PDFs, images, and other file types are not searchable.
+- `@` file search is limited to markdown files only — PDFs, images, and other file types are not searchable. Folders are supported as manifest attachments via FEAT-02-11 (path list only, contents fetched on-demand via `read_file` / `read_document`).
 - File search results are capped at 10 (autocomplete) or 80 (VaultFilePicker) — large vaults may not show all matching files.
 - The autocomplete dropdown uses a single `click` listener with `{ once: true }` for outside-click detection — rapid open/close sequences could lose the listener.
 - No fuzzy matching — both `/` and `@` use simple `startsWith` or `includes` matching.

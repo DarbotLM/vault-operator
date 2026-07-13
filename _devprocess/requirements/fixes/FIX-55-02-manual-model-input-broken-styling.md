@@ -1,4 +1,4 @@
-# FIX-55-02: Freitext-Input fuer manuelle Modell-IDs rendert kaputt (Select-Styling auf Text-Input)
+# FIX-55-02: Freitext-Input für manuelle Modell-IDs rendert kaputt (Select-Styling auf Text-Input)
 
 > **Item**: FIX-55-02
 > **Epic**: EPIC-26
@@ -9,11 +9,11 @@
 
 ## Symptom
 
-Waehlt der User im Tier-Slot "Enter model ID manually...", erscheint statt eines normalen Text-Eingabefelds ein visuell kaputtes Control: Chevron-Hintergrundbild eines Dropdowns, falsches Padding, kein Text-Cursor-Feedback. Zusaetzlich schlaegt der Placeholder die laengst vom Backend zurueckgezogene ID `gpt-5.3-codex` vor (GitHub Issue #55).
+Wählt der User im Tier-Slot "Enter model ID manually...", erscheint statt eines normalen Text-Eingabefelds ein visuell kaputtes Control: Chevron-Hintergrundbild eines Dropdowns, falsches Padding, kein Text-Cursor-Feedback. Zusätzlich schlägt der Placeholder die längst vom Backend zurückgezogene ID `gpt-5.3-codex` vor (GitHub Issue #55).
 
 ## Root Cause
 
-`renderManualTierControl` (ProviderDetailModal.ts) erzeugt das `<input type="text">` mit `cls: 'dropdown mcm-tier-dropdown mcm-tier-manual-input'`. Obsidian-Core stylt `.dropdown` fuer `<select>`-Elemente (appearance:none, Chevron als background-image, Select-Padding); auf einem Text-Input zerlegt das die Optik. styles.css hat keine eigene Regel fuer `.mcm-tier-manual-input`, das Feld erbt also nur das Select-Styling. Der Placeholder-Key `settings.providers.tier.manualPlaceholder` traegt in en + allen 8 Packs das Beispiel `gpt-5.3-codex`, eine ID, die der Codex-Backend inzwischen mit 400 ablehnt.
+`renderManualTierControl` (ProviderDetailModal.ts) erzeugt das `<input type="text">` mit `cls: 'dropdown mcm-tier-dropdown mcm-tier-manual-input'`. Obsidian-Core stylt `.dropdown` für `<select>`-Elemente (appearance:none, Chevron als background-image, Select-Padding); auf einem Text-Input zerlegt das die Optik. styles.css hat keine eigene Regel für `.mcm-tier-manual-input`, das Feld erbt also nur das Select-Styling. Der Placeholder-Key `settings.providers.tier.manualPlaceholder` trägt in en + allen 8 Packs das Beispiel `gpt-5.3-codex`, eine ID, die der Codex-Backend inzwischen mit 400 ablehnt.
 
 Kette: cls 'dropdown' auf Text-Input → Obsidian-Select-Styles greifen → kaputtes Rendering; kein eigener CSS-Hook → nichts korrigiert es; veralteter Placeholder → User tippt eine tote ID ab.
 
@@ -25,7 +25,7 @@ Kette: cls 'dropdown' auf Text-Input → Obsidian-Select-Styles greifen → kapu
 
 ## Regression test
 
-`src/ui/settings/__tests__/manualModelEntry.test.ts`: MANUAL_TIER_INPUT_CLS enthaelt keine 'dropdown'-Klasse; styles.css enthaelt eine `.mcm-tier-manual-input`-Regel; en-Placeholder nennt keine zurueckgezogene ID mehr (kein `gpt-5.3-codex`), sondern `gpt-5.6`.
+`src/ui/settings/__tests__/manualModelEntry.test.ts`: MANUAL_TIER_INPUT_CLS enthält keine 'dropdown'-Klasse; styles.css enthält eine `.mcm-tier-manual-input`-Regel; en-Placeholder nennt keine zurückgezogene ID mehr (kein `gpt-5.3-codex`), sondern `gpt-5.6`.
 
 ## Kontext
 

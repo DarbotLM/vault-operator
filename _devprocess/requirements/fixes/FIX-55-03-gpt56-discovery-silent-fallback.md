@@ -35,3 +35,9 @@ Kette: gepinnte alte client_version → Backend liefert altes Lineup (bzw. Fetch
 ## Kontext
 
 GitHub Issue #55 (https://github.com/pssah4/vault-operator/issues/55). codex-cli-Version und Modell-IDs am 2026-07-13 per WebFetch verifiziert (npm registry + OpenAI-Doku).
+
+## Nachtrag Review-Follow-up (2026-07-13)
+
+Adversarial-Review-Fund: der Fallback-Grund `empty-list` (HTTP 200, aber `parseCodexModelsResponse` liefert 0 Einträge, z.B. bei geändertem Backend-Antwortformat) war als einziger Zweig ohne `console.debug` und ohne Testabdeckung, obwohl genau dieser Fall Teil des Issue-#55-Symptombilds war. Fix: Debug-Log ergänzt und Testfall `{ status: 200, json: {} }` in `chatgptOAuthModelFetch.test.ts` aufgenommen (TDD RED zuerst).
+
+Offen geblieben (als FIX-55-04 erfasst): `lastModelFetchStatus` ist ein Modul-Singleton; ein paralleler Fetch (refreshOnStartup, maybeAutoRefresh, zweites Modal) kann den Status zwischen `refreshProvider`-Await und Notice-Read im ProviderDetailModal überschreiben und die Notice fehlklassifizieren. Rein kosmetisch, sauberer Fix braucht einen Rückgabekontrakt statt des Getters.

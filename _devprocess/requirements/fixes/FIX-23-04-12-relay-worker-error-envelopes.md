@@ -1,5 +1,9 @@
 # FIX-23-04-12: Unbehandelte Worker-Exceptions liefern Cloudflare-1101-HTML statt JSON-RPC-Fehler
 
+## Reasoned exception
+
+43 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-23-04-12
 > **Epic**: EPIC-23
 > **Feature**: FEAT-23-04

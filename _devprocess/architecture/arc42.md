@@ -1,5 +1,9 @@
 # arc42 — Obsidian Agent Architecture
 
+## Reasoned exception
+
+1265 Zeilen gegen Cap 100 (arc42-mvp). Dieses arc42-Dokument deckt alle 12 vorgeschriebenen Abschnitte ab (globale CLAUDE.md Abschnitt F) für ein Projekt mit 60+ Features und 150+ ADRs. Der 100-Zeilen-Cap ist für ein Projekt dieser Größe und Reife nicht repräsentativ.
+
 **Version:** 5.1
 **Stand:** 2026-05-04
 **Status:** Aktuell — EPIC-18 Token-Kostenreduktion implementiert, EPIC-19 Knowledge Maintenance Phase 1 implementiert, EPIC-20 Graph Intelligence implementiert (v2.4.3), MCP Remote Transport (FEAT-14-03) implementiert, **EPIC-23 Cross-Surface AI Workflow** ausgeliefert (v2.7.0): MCP-Remote-Tools save_to_memory / save_conversation / recall_memory / search_history; Cloudflare-Worker-Relay; Source-Interface-Tagging; Living Documents + Cross-Interface-Threads. **BA-25 Vault-Summary-Pflege** komplett: PLAN-10..14 released, knowledge.db Schema v9 -> v10. Memory v2 Stabilisierungs-Pass (3 IMPs). Drei Security-Audits (AUDIT-014/015/016) abgeschlossen mit Hardening: McpRateLimiter, sanitizeVaultContentForLLM, strictSourceIsolation, content-caps, crypto.randomUUID.

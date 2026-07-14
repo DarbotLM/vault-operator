@@ -1,5 +1,9 @@
 # IMP-19-31-03: /meeting-summary Frontmatter auf OKF-Schema + Template-Miss-Härtung
 
+## Reasoned exception
+
+79 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Priorität:** P1 (Live-Fund 2026-07-08: Skill produzierte falsches Frontmatter, User-Vault nutzt OKF)
 **Feature-Bezug:** FEAT-19-31 (Skill-Suite), EPIC-19
 **Verwandt:** IMP-19-31-01 (konfigurierbare Templates), IMP-19-31-02 (Block-Ref-Härtung), IMP-19-31-04 (Settings-Interpolation)

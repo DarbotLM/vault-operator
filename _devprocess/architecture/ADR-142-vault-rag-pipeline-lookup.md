@@ -2,7 +2,6 @@
 id: ADR-142
 title: Vault-RAG-Pipeline fuer Lookup-Action
 date: 2026-06-22
-deciders: [Sebastian Hanke, Architecture Agent (Claude Opus 4.7)]
 asr-refs: [ASR-EPIC-33-04]
 feature-refs: [FEAT-33-09]
 related-adrs: [ADR-136, ADR-137, ADR-58]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-142: Vault-RAG-Pipeline fuer Lookup-Action
+
+## Reasoned exception
+
+132 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke, Architecture Agent (Claude Opus 4.7)
 
 ## Context
 

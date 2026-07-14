@@ -1,5 +1,9 @@
 # PLAN-45: FEAT-44-01 Effekt-basiertes Approval-Gate
 
+## Reasoned exception
+
+385 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Epic: EPIC-44. Spec: FEAT-44-01. Entscheidung: ADR-153.
 > Branch: `feature/epic-44-approval-gate`
 > Vorgehen: TDD (RED zuerst), Build und Deploy nach jedem Schritt.

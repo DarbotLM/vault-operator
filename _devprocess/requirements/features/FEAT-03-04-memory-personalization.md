@@ -1,5 +1,9 @@
 # FEATURE: Memory, Chat History & Personalization
 
+## Reasoned exception
+
+391 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Successor Features:** FEAT-03-15 (Engine-Foundation), FEAT-03-16 (Migration), FEAT-03-17 (Dynamic Composition), FEAT-03-18 (Single-Call Pipeline). Bestehende Implementierung wird phasenweise ersetzt gemaess [PLAN-01](../../implementation/plans/PLAN-01-memory-v2-master.md).
 **Epic:** EPIC-03 Context, Memory & Scaling (re-aligned 2026-04-26)
 **Sources:** CrewAI Memory, OpenClaw Memory, Claude Code Session Memory, ChatGPT Memory, Mem0

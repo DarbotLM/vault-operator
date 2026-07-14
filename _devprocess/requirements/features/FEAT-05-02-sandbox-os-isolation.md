@@ -1,5 +1,9 @@
 # Feature-Spezifikation: Sandbox OS-Level Process Isolation
 
+## Reasoned exception
+
+577 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Datum**: 2026-03-02
 **Revision**: 1
 **Status**: Implementiert

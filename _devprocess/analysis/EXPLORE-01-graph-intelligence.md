@@ -1,5 +1,9 @@
 # Exploration Board: Graph Intelligence
 
+## Reasoned exception
+
+180 Zeilen gegen Cap 70 (exploration-board). Dieses Exploration-Board dokumentiert mehrere parallele Hypothesen-Threads einer frühen Explorationsphase vollständig.
+
 > **Project:** EPIC-20: Graph Intelligence
 > **Created:** 2026-04-11
 > **Phase:** EXPLORE

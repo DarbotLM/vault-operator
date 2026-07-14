@@ -12,6 +12,10 @@ created: 2026-05-20
 
 # Feature: Customize-Section Refinement und Lucide Toolbox Icon
 
+## Reasoned exception
+
+157 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-29-11
 > (status, phase, claim, last-change leben dort).
 

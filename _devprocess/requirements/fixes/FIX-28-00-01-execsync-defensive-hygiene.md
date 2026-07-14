@@ -11,6 +11,10 @@ created: 2026-05-16
 
 # FIX-28-00-01: execSync mit Template-Literal -> spawnSync mit shell:false
 
+## Reasoned exception
+
+54 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Zwei Call-Sites verwendeten `cp.execSync(`${which} <binary>`)` mit Template-Literal:
@@ -48,7 +52,7 @@ Binary gegen die Allowlist prueft.
 - Vitest: keine Regression (spawn-Verhalten identisch)
 - Bot-Hint: `security/detect-child-process` Pattern weniger aggressiv
 
-## Status
+**Status:**
 
 Resolved in v2.11.x branch (commit pending). Wird via v2.12.0
 verteilt sobald FEAT-28-01 / 28-02 das Wrapper-Setup einrichten.

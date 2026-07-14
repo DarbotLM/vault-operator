@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-06: Translate-Action mit Sub-Menu fuer Zielsprache
 
+## Reasoned exception
+
+144 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Der User markiert Text im aktiven Markdown-Editor, oeffnet das Floating-Menu (FEAT-33-01) und waehlt "Translate". Ein Sub-Menu listet die verfuegbaren Zielsprachen mit den zuletzt-genutzten oben. Nach der Auswahl uebersetzt eine Inline-Action den markierten Text in die gewaehlte Sprache. Der Output erscheint im Default-Modus als Inline-Diff mit Accept/Reject (Tastenkombination wie in FEAT-33-03 Rewrite), optional als Direct-Replace, wenn der User das in den Settings so eingestellt hat.
@@ -84,16 +88,14 @@ Aus BA Sektion 5.4 (Need N-09):
 - Q2: Wo lebt die Sprach-Liste-Resolver-Logik (built-in plus custom plus recently-used)? Kandidat: neuer `TranslateLanguageRegistry` unter src/services/.
 - Q3: Wie wird die Action-spezifische Skill-Auswahl gemappt? Generischer Translate-Skill oder Skill-frei mit reinem System-Prompt? Empfehlung Skill-frei fuer GA, Skill-Hook fuer spaeter offenhalten.
 
+## Activation Path
+
+- Type: Floating-Menu-Eintrag plus Command-Palette-Commands
+- Identifier: Menu-Eintrag "Translate" mit Sub-Menu (Action-IDs `translate:english` und `translate:german`); Commands "vault-operator:translate-selection-to-<lang-code>"
+- Where: Aktiver Markdown-Editor mit nicht-leerer Selektion; Command-Palette global
+- How: Selection setzen, Floating-Menu oeffnet automatisch, "Translate" klicken, Zielsprache im Sub-Menu waehlen; oder Command-Palette aufrufen und den gewuenschten Translate-Command auswaehlen
+
 ## Definition of Done
-
-### Activation path (mandatory)
-
-| Feld | Wert |
-|------|------|
-| Type | Floating-Menu-Eintrag plus Command-Palette-Commands |
-| Identifier | Menu-Eintrag "Translate" mit Sub-Menu; Commands "vault-operator:translate-selection-to-<lang-code>" |
-| Where | Aktiver Markdown-Editor mit nicht-leerer Selektion; Command-Palette global |
-| How | Selection setzen, Floating-Menu oeffnet automatisch, "Translate" klicken, Zielsprache im Sub-Menu waehlen; oder Command-Palette aufrufen und den gewuenschten Translate-Command auswaehlen |
 
 ### Functional checklist
 

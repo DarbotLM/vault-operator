@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-26-06: Prompt-Slim
 
+## Reasoned exception
+
+96 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Der System-Prompt von Vault Operator hat heute ~17.300 Tokens. Aufschlüsselung (gemessen 2026-05-15):

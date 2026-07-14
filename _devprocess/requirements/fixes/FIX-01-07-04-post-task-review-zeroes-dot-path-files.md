@@ -12,6 +12,10 @@ created: 2026-07-05
 
 # FIX-01-07-04: Post-Task-Review nullt Dot-Pfad-Dateien (.vault-operator/)
 
+## Reasoned exception
+
+54 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach einem erfolgreichen Agent-Run wird eine unter `.vault-operator/` liegende, gerade korrekt geschriebene Datei (Daily-Briefing-Tagesdatei, 19962 Zeichen) beim Bestätigen des Post-Task-Review-Modals auf 0 Bytes genullt.

@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-01-05-02: EditFileTool fuzzy-match zerstoert globalen Whitespace der Datei
 
+## Reasoned exception
+
+61 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused): bei `edit_file` mit nicht-exakt-matchendem `old_str` schaltet der Tool auf einen normalisierten Vergleich um. Match-Success fuehrt aber dazu, dass die **gesamte Datei** im normalisierten Format zurueckgeschrieben wird: multi-space runs zu single space kollabiert, alle CRLF zu LF konvertiert, leading/trailing whitespace `.trim()`-gestrippt.

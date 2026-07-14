@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-22-07-02: Stale-Leaf-Rebuild am Boot-Ende zerstört den aktiv genutzten Chat
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach einem Obsidian-Reload mit langsamem Plugin-Boot (im Live-Fall 9,3s): User sendet während des Boots eine Nachricht, die Response streamt sichtbar, direkt nach Boot-Ende verschwindet der komplette Chat und die Sidebar zeigt einen frischen leeren Zustand.

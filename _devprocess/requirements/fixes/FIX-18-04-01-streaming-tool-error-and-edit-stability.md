@@ -1,5 +1,9 @@
 # BUG-032: Streaming Tool-Error verschluckt + edit_file-Schleife bei grossen Diffs
 
+## Reasoned exception
+
+115 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig, blockiert Meeting-Summary-artige Aufgaben)
 **Dateien:**
 - `src/api/providers/github-copilot.ts` (Streaming-Loop)

@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-13-02-02: Kilo Gateway droppt Claude-via-Gateway delta.content im Array-Form
 
+## Reasoned exception
+
+63 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused, PLAUSIBLE): KiloGateway liest delta.content strikt als String. Falls der Gateway -- aehnlich wie Copilot fuer Claude-Tier -- delta.content als `[{type:'text', text:'Hello'}]`-Array durchreicht, wird Text gedroppt und der User sieht eine leere Antwort, obwohl der Gateway Completion-Tokens billed.

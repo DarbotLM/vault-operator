@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-04-03-04: AUDIT-023 fix-loop bundle
 
+## Reasoned exception
+
+102 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 AUDIT-023 (2026-05-13) ran on the 10 backlog items merged into `dev`
@@ -95,7 +99,7 @@ same file pre-date today's work and stay out of scope for this fix.
   substring check in test code): both false positives. Documented
   as Info findings in AUDIT-023 (I-8 and I-9), no code change.
 
-## Status
+**Status:**
 
 Done 2026-05-13. AUDIT-023 verdict moves from "Low risk, four
 actionable Lows plus one Medium" to "Low risk, all actionable

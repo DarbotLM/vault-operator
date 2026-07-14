@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-04-03-09: OpenAI/Copilot/Kilo droppen image-Bloecke auf User-Messages
 
+## Reasoned exception
+
+52 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused): User zieht PNG/JPEG/GIF/WEBP in den Chat. AttachmentHandler legt einen `{type:'image', source:{type:'base64', media_type, data}}` Block in das User-Message-Content-Array. Anthropic + Bedrock mappen das korrekt auf Vision-Input. Bei OpenAI/Copilot/Kilo-Gateway wird der Block stumm verworfen, der Request geht text-only raus. gpt-4o/Gemini-via-OpenAI/OpenRouter-Vision-Modelle antworten "Ich sehe kein Bild" oder fabuliert basierend auf dem Dateinamen.

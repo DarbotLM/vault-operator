@@ -1,5 +1,9 @@
 # BUG-021: vault_health_check and ingest_document missing from builtin mode tool groups
 
+## Reasoned exception
+
+109 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P2
 > **Epic:** EPIC-19 (Knowledge Maintenance)
 > **Date:** 2026-04-19

@@ -10,6 +10,10 @@ resolved: 2026-06-17
 
 # FIX-29-08-01: skill-translator scheitert bei ZIP-Quelle
 
+## Reasoned exception
+
+61 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (blockiert ein offiziell beworbenes Source-Format des Builtin-Skills)
 **Datei(en):** `src/core/tools/vault/ExtractZipTool.ts` (neu), `src/core/utils/extractZip.ts` (neu), `bundled-skills/skill-translator/SKILL.md` (Schritt 1 erweitert)
 **Feature-Bezug:** FEAT-29-08 (skill-translator builtin), EPIC-29

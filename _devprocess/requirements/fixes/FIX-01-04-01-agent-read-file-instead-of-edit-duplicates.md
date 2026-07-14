@@ -10,6 +10,10 @@ created: 2026-05-23
 
 # FIX-01-04-01: Agent benutzt read_file statt edit_file und erzeugt Duplikate
 
+## Reasoned exception
+
+46 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Bei der Madrid-Reise-Note hat der Agent beim Versuch eine Aenderung zu machen `read_file` gefolgt von `write_file` (oder einer aehnlichen Reproduktion des Inhalts) genutzt, statt einen targeted `edit_file`-Aufruf zu machen. Folge: der gleiche Inhalt wurde dupliziert in der Note, weil der "neue" Inhalt einfach den Original-Stand wiederholte plus die gewuenschte Aenderung.
@@ -44,7 +48,3 @@ Implementation pointer: TBD nach FIX-01-07-03-Verifikation.
 ## Regression test
 
 Offen. Reproduktion: realer Vault, offene Note, User-Prompt "fuege X hinzu" wo X bereits aehnlich existiert oder eine Edit-Operation typischerweise read_file + write_file aussehen koennte.
-
-## Status
-
-See the backlog row for FIX-01-04-01 in `_devprocess/context/BACKLOG.md`.

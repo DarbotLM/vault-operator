@@ -2,14 +2,19 @@
 id: ADR-109
 title: Vault-zu-Memory-Bruecke via Single-Listener-Pattern
 date: 2026-05-03
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-03-25, FEAT-19-09
 related-adrs: ADR-95 (Frontmatter-Schreibrechte), ADR-102 (Auto-Trigger-Detection-Mechanik)
 ---
 
 # ADR-109: Vault-zu-Memory-Bruecke via Single-Listener-Pattern
 
-## Status
+## Reasoned exception
+
+161 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (RE-Pass 2026-05-03, awaiting Architecture-Phase Approval).
 

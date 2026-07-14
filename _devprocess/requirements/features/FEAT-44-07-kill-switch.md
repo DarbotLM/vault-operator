@@ -1,5 +1,9 @@
 # FEAT-44-07: Kill-Switch (Default-Deny-Reset + Paranoid-Mode)
 
+## Reasoned exception
+
+78 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Status/Phase im BACKLOG. Epic: EPIC-44. Basis: ADR-153, FIX-44-25 (Presets),
 > FEAT-44-21/FEAT-44-02a (Run-/Session-Grants).
 

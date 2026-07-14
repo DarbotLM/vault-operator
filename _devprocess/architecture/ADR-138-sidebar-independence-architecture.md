@@ -2,7 +2,6 @@
 id: ADR-138
 title: Sidebar-Independence-Architektur fuer Inline-AI-Actions
 date: 2026-06-22
-deciders:
   - Sebastian Hanke
   - Architecture Agent (Claude Opus 4.7)
 asr-refs:
@@ -25,6 +24,12 @@ superseded-by: null
 ---
 
 # ADR-138: Sidebar-Independence-Architektur fuer Inline-AI-Actions
+
+## Reasoned exception
+
+163 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** 
 
 ## Context
 

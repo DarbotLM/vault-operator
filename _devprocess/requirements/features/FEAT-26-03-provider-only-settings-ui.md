@@ -12,6 +12,10 @@ depends-on: [FEAT-26-02]
 
 # FEAT-26-03: Provider-only Settings UI
 
+## Reasoned exception
+
+86 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Settings-Tab "Models" wird zu "Providers". Statt einer flachen Liste konfigurierter Modelle sieht der User pro Provider einen kompakten Block mit Enable-Toggle, Auth-Eingabe (API-Key oder OAuth-Sign-In), Discovered-Modell-Liste mit Refresh-Anzeige und einer Tier-Mapping-Tabelle (fast, mid, flagship) mit Auto-Default und Override-Dropdown pro Slot. Ein globaler "Active Provider"-Selector wählt genau einen Provider als aktiv.

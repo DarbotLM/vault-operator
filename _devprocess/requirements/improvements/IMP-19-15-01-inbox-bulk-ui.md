@@ -1,5 +1,9 @@
 # IMP-19-15-01: Bulk-UI fuer Triage-Inbox-Tab
 
+## Reasoned exception
+
+38 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2
 **Feature-Bezug:** FEAT-19-15 (Inbox-Workflow fuer Batch-Triage), EPIC-19
 

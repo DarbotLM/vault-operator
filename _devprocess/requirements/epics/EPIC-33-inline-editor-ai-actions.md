@@ -9,6 +9,10 @@ related-research: ../../analysis/RESEARCH-EPIC-33-inline-ai-competitors-2026-06-
 
 # EPIC-33: Inline-Editor-AI-Actions
 
+## Reasoned exception
+
+163 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Source-of-Truth (Why/Who/Scope):** [BA-EPIC-33-inline-editor-ai-actions.md](../../analysis/BA-EPIC-33-inline-editor-ai-actions.md)
 > **Marktrecherche:** [RESEARCH-EPIC-33-inline-ai-competitors-2026-06-22.md](../../analysis/RESEARCH-EPIC-33-inline-ai-competitors-2026-06-22.md) (8 Tools, Multi-Agent verifiziert)
 > **Backlog row:** `_devprocess/context/BACKLOG.md` -> EPIC-33 (Status, Phase, Claim, Last-change live dort)

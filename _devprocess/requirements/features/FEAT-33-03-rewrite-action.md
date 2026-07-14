@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-03: Rewrite-Action mit Inline-Diff und Per-Hunk Accept/Reject
 
+## Reasoned exception
+
+210 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Die Rewrite-Action schreibt einen markierten Absatz auf Basis einer User-Instruktion oder eines Default-Prompts neu und zeigt das Ergebnis als Inline-Diff direkt im CodeMirror-Editor an. Roter Marker fuer entfernten Text, gruener Marker fuer neuen Text, Per-Hunk Accept/Reject-Buttons inline. Der Stream rendert die Diff-Hunks live, waehrend Tokens reinkommen, sodass der Nutzer das Original und die Aenderung gleichzeitig im Blick behaelt.
@@ -134,16 +138,14 @@ sodass ich einen schnellen Cleanup-Pass mache, wenn ich keine spezifische Anweis
 
 ---
 
+## Activation Path
+
+- Type: Floating-Menu-Eintrag plus Hotkey
+- Identifier: Floating-Menu-Eintrag "Rewrite"; Hotkey-Variante konfigurierbar in Obsidian-Hotkeys-Settings unter "Vault Operator: Rewrite Selection"
+- Where: Editor-Floating-Menu auf jeder Markdown-Selection; Hotkey global im Markdown-Editor
+- How: Selection setzen, Floating-Menu erscheint -> "Rewrite" klicken, optional Freitext-Prompt eingeben, Enter; alternativ Hotkey -> Default-Prompt "Improve this passage"; Stream startet, Diff-Hunks erscheinen inline; Accept/Reject pro Hunk via Inline-Button oder Cmd+Opt+Y/N; Accept-all via Cmd+Return, Reject-all via Cmd+Backspace
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-| Attribut | Wert |
-|---|---|
-| Type | Floating-Menu-Eintrag plus Hotkey |
-| Identifier | Floating-Menu-Eintrag "Rewrite"; Hotkey-Variante konfigurierbar in Obsidian-Hotkeys-Settings unter "Vault Operator: Rewrite Selection" |
-| Where | Editor-Floating-Menu auf jeder Markdown-Selection; Hotkey global im Markdown-Editor |
-| How | Selection setzen, Floating-Menu erscheint -> "Rewrite" klicken, optional Freitext-Prompt eingeben, Enter; alternativ Hotkey -> Default-Prompt "Improve this passage"; Stream startet, Diff-Hunks erscheinen inline; Accept/Reject pro Hunk via Inline-Button oder Cmd+Opt+Y/N; Accept-all via Cmd+Return, Reject-all via Cmd+Backspace |
 
 ### Functional checklist
 

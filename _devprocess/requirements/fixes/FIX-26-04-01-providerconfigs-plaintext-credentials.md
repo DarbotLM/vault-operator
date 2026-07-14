@@ -11,6 +11,10 @@ created: 2026-05-16
 
 # FIX-26-04-01: AUDIT-027 H-1 -- providerConfigs[] + legacy_active_models_backup credentials persisted in plaintext
 
+## Reasoned exception
+
+55 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 After the EPIC-26 migration ran on a user's setup, `data.json` carried plaintext API keys and AWS credentials in the new `providerConfigs[]` array and in the `legacy_active_models_backup` snapshot. The `_encrypted: true` flag at the top of the settings object was misleading: the encryption pass walked only `activeModels[]`, `embeddingModels[]`, and the per-token plugin-level fields (Copilot, ChatGPT-OAuth, Kilo, Cloudflare, MCP-Server). The new arrays were never added to the switchboard.

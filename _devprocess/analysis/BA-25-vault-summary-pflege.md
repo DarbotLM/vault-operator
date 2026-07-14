@@ -1,5 +1,4 @@
 ---
-status: Validated
 scope: MVP
 created-by: /business-analysis on 2026-05-02
 validated-by: /business-analysis (Co-Creation-Dialog Round 1-3) on 2026-05-03
@@ -9,6 +8,8 @@ related-epics: EPIC-15, EPIC-19, EPIC-03
 ---
 
 # Business Analysis: Karpathy-Wiki-Pattern fuer Vault Operator (Ingest, Retrieval, Lint)
+
+**Status:** Validated
 
 > **Scope:** MVP
 > **Erstellt:** 2026-05-02

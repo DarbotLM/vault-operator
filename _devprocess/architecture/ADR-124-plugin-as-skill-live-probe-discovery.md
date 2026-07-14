@@ -2,7 +2,6 @@
 id: ADR-124
 title: Plugin-as-Skill Live-Probe Discovery statt periodischem Polling
 date: 2026-05-20
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: [ASR-29-03, ASR-29-04, ASR-29-05, ASR-29-06, ASR-29-07]
 feature-refs: [FEAT-29-02, FEAT-29-03]
 related-adrs: [ADR-14, ADR-75, ADR-116]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-124: Plugin-as-Skill Live-Probe Discovery statt periodischem Polling
+
+## Reasoned exception
+
+118 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

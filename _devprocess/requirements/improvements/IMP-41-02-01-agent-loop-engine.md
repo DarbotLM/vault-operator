@@ -1,5 +1,9 @@
 # IMP-41-02-01: AgentLoopEngine-Extraktion mit expliziter State-Machine
 
+## Reasoned exception
+
+46 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-02-01
 > **Epic**: EPIC-41
 > **Welle**: 2 (P1)

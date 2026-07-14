@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-01, Vault Health repairs do not persist across re-check
 
+## Reasoned exception
+
+94 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User report 2026-06-20: after clicking "Repair selected (N)" in the Vault Health modal, the modal shows success. But after closing and re-opening (or after a plugin reload + re-running the health check), the same notes appear again as `missing_backlinks` findings. The fix did not stick.

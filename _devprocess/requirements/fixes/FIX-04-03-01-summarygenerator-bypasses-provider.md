@@ -11,6 +11,10 @@ issue: https://github.com/pssah4/vault-operator-dev/issues/60
 
 # FIX-04-03-01: SummaryGenerator umgeht konfigurierten Provider, Anthropic 400 trotz OpenRouter-Setup
 
+## Reasoned exception
+
+81 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf
@@ -75,11 +79,6 @@ Smoke-Test: Provider auf OpenRouter konfigurieren, ein PDF ingesten,
 sicherstellen dass kein Request an `api.anthropic.com` geht (per
 network-mock oder MSW). Plus Assertion: SummaryGenerator-Output
 existiert nach erfolgreichem Run, nicht leer.
-
-## Status
-
-See the backlog row for FIX-04-03-01 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).
 
 ## Tracking
 

@@ -10,6 +10,10 @@ created: 2026-06-21
 
 # FIX-19-01-09, YAML-broken Notes erscheinen bei jedem Auto-fix-Klick neu im Modal
 
+## Reasoned exception
+
+139 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach Deployment von FIX-19-01-08 lief der User zwei Apply-Auto-fix-Klicks

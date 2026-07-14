@@ -1,5 +1,9 @@
 # FIX-32-03-03: ExtractionQueue failureCount + parkedItems Backoff
 
+## Reasoned exception
+
+36 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P3 (Transient extraction errors fluten heute den Retry-Loop ohne Backoff)
 **Datei:** ExtractionQueue + SingleCallProcessor (typed EmptyExtractionError)
 **Feature-Bezug:** EPIC-32, FEAT-32-03 (Welle 3 Robustheit)

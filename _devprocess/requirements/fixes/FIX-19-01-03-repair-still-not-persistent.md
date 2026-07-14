@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-03, Vault Health repair still not persistent after FIX-19-01-01
 
+## Reasoned exception
+
+93 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User report 2026-06-20 (after FIX-19-01-01 shipped): clicks Auto-fix, sees the completion modal, closes, opens Vault Health again. The same findings reappear, including the proposal to fix them again.

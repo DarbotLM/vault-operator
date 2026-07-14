@@ -1,5 +1,9 @@
 # BUG-025: Vault-health badge disappeared + redesign to heart-pulse icon
 
+## Reasoned exception
+
+84 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P1 (regression)
 > **Epic:** EPIC-19 / FEAT-19-01 (Vault Health Check)
 > **Date:** 2026-04-19

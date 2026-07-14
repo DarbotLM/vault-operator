@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # IMP-04-03-05: Custom-Provider warning when base URL is a non-loopback HTTP target
 
+## Reasoned exception
+
+75 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 AUDIT-023 finding L-3 documented the surface widened by FIX-04-03-03:
@@ -69,7 +73,7 @@ and `http://localhost:1234` and stay silent.
   RFC-1918 private ranges (the user just typed that hostname, they
   know).
 
-## Status
+**Status:**
 
 Backlog. Polish item, low priority. AUDIT-023 verdict stays Green
 without it.

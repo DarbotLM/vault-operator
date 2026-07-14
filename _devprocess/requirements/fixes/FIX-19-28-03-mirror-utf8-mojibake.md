@@ -10,6 +10,10 @@ created: 2026-05-08
 
 # FIX-19-28-03: PdfMarkdownMirror schreibt UTF-8-Mojibake
 
+## Reasoned exception
+
+87 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf
@@ -85,8 +89,3 @@ mit echtem ae) durch den Mirror-Builder schickt und assertiert, dass
 der Output exakt `"Geschaeftsbericht"` ist. Plus Re-Run gegen
 `Attachements/enbw-geschaeftsbericht-2025.pdf` mit Assertion: kein
 `Ã¤`/`Ã¶`/`Ã¼`/`â¬` in der Mirror-Datei.
-
-## Status
-
-See the backlog row for FIX-19-28-03 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).

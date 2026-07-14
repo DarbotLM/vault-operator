@@ -2,16 +2,17 @@
 id: ADR-108
 title: Source-Interface-Tagging fuer cross-surface origin tracking
 date: 2026-05-03
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-23-04, FEAT-23-01, FEAT-23-02, FEAT-23-03
 related-adrs: ADR-77 (Memory-v2-Storage-Schema)
 ---
 
 # ADR-108: Source-Interface-Tagging
 
-## Status
+## Reasoned exception
 
-Proposed (RE-Pass 2026-05-03).
+110 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
 
 ## Kontext
 

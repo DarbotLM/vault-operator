@@ -2,9 +2,7 @@
 id: ADR-134
 title: Bedrock-Gateway-Auth-Mode (Custom-Header statt SigV4 hinter Enterprise-APIM)
 date: 2026-06-15
-status: Accepted
 released-on: 2026-06-15 (v2.14.5)
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: []
 feature-refs: [FEAT-26-07]
 related-adrs: [ADR-122, AUDIT-037]
@@ -13,6 +11,9 @@ superseded-by: null
 ---
 
 # ADR-134: Bedrock-Gateway-Auth-Mode (Custom-Header statt SigV4 hinter Enterprise-APIM)
+
+**Status:** Accepted
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

@@ -1,5 +1,9 @@
 # FIX-04-03-12: Claude-5-Generation fehlt in den Sampling/Thinking-Capability-Checks
 
+## Reasoned exception
+
+59 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-04-03-12
 > **Feature**: FEAT-04-03
 > **Epic**: EPIC-04

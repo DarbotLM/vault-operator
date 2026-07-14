@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-05, silence with-context orphans + add user-defined exclude prefixes
 
+## Reasoned exception
+
+78 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User feedback after the first live Auto-fix run (2026-06-20): 172 notes were moved to `Inbox/Orphans/`. Direct vault-inspection found:

@@ -1,5 +1,9 @@
 # ADR-12: Context Condensing Strategy (Keep-First-Last)
 
+## Reasoned exception
+
+85 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-02-24
 **Entscheider:** Sebastian Hanke
 

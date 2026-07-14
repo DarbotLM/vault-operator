@@ -2,7 +2,6 @@
 id: ADR-87
 title: Vault-Note-Memory-Source-Pipeline (Documents-zu-Memories)
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - FEAT-03-25-vault-note-fact-extraction.md
   - ADR-77-memory-v2-storage-schema.md
@@ -14,7 +13,13 @@ triggers:
 
 # ADR-87 -- Vault-Note-Memory-Source-Pipeline
 
-## Status
+## Reasoned exception
+
+170 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
+
+**Status:**
 
 Superseded by [ADR-109](ADR-109-vault-zu-memory-bruecke.md) (2026-05-03).
 

@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-01-12-02: AttachmentHandler -- gleicher Dateiname tauscht Vault-Inhalt stumm aus
 
+## Reasoned exception
+
+59 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused): User zieht `report.pdf` (Inhalt A) in den Chat -- AttachmentHandler parst, legt Vault-Datei `Attachements/report.pdf` an, Chat zeigt parsed Text + Attachment-Chip. Spaeter (gleicher oder neuer Chat) zieht User einen anderen `report.pdf` (Inhalt B) rein. AttachmentHandler erkennt den Filename-Konflikt -- legt aber den **neuen** Inhalt nicht ab und gibt den **bestehenden** Pfad zurueck. Der zugehoerige parsed Text von Inhalt B wird trotzdem ins Chat geschrieben, und das vault_path-Attribut im attached_document-XML verweist auf `Attachements/report.pdf`.

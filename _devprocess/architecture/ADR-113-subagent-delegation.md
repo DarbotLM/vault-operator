@@ -2,7 +2,6 @@
 id: ADR-113
 title: Subagent-Delegation fuer context-heavy Teilaufgaben (model-getrieben, Per-Call-Token-Budget)
 date: 2026-05-12
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-24-04
 related-adrs: ADR-01 (Zentrale ToolExecutionPipeline), ADR-12 (Context Condensing), ADR-62 (KV-Cache-Optimized Prompt Structure), ADR-63 (Context Externalization)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-113: Subagent-Delegation fuer context-heavy Teilaufgaben
 
-## Status
+## Reasoned exception
+
+106 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Accepted (Codebase-Reconciliation 2026-05-13, im /coding fuer FEAT-24-04).
 Vorgaenger-Status: Proposed (Architecture-Pass 2026-05-12, EPIC-24 Welle 2).

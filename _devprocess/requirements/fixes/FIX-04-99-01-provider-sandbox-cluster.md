@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-04-99-01: Provider + Sandbox Cluster (ChatGPT-OAuth Vision, SemanticSearch Ignore, Iframe vault.list/mkdir)
 
+## Reasoned exception
+
+61 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Stabilitaets-Audit 2026-06-21 fand vier verwandte Defekte am

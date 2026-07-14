@@ -11,6 +11,10 @@ created: 2026-05-16
 
 # IMP-26-04-01: Multi-auth Provider-Instance-ID-Discriminator entkoppeln vom API-Key
 
+## Reasoned exception
+
+50 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 AUDIT-027 L-1 (defensiv, kein Exploit-Pfad). Die Migration `activeModelsToProviders` weist Provider-Configs Instance-IDs der Form `${type}-${authKey.slice(0, 8)}` zu, wenn ein User mehrere Auth-Konfigurationen für denselben Provider-Type pflegt. Der Discriminator kommt direkt aus den ersten acht Zeichen des API-Keys.

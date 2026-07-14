@@ -12,6 +12,10 @@ related:
 
 # Feature: Engine-Extract zu @obsilo/memory-engine
 
+## Reasoned exception
+
+178 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID:** FEAT-03-21
 > **Epic:** [EPIC-03 Context, Memory & Scaling](../epics/EPIC-03-context-memory-scaling.md)
 > **Backlog ID:** Initiative Memory v2, Phase 7

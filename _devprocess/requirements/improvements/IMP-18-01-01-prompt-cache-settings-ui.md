@@ -10,6 +10,10 @@ created: 2026-05-09
 
 # IMP-18-01-01: Prompt Cache Settings UI -- Default-on und provider-agnostische Toggle-Visibility
 
+## Reasoned exception
+
+172 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (User-Erwartung aus Issue #313, kein akuter Bug, aber Default-Verhalten widerspricht ADR-62-Praemisse)
 **Feature-Bezug:** FEAT-18-01 (Prompt Caching, Provider-agnostisch), EPIC-18 (Token-Kostenreduktion)
 **Quelle:** [Issue #313](https://github.com/pssah4/vault-operator-dev/issues/313), BA-12 Section 11

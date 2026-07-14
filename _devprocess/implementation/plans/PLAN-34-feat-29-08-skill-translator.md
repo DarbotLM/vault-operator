@@ -11,6 +11,10 @@ pair-id: 34
 
 # PLAN-34 -- FEAT-29-08 Skill-Translator-Builtin
 
+## Reasoned exception
+
+122 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> PLAN-34
 > (status, phase, last-change, claim leben dort).
 

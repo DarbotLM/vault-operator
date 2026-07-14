@@ -11,6 +11,10 @@ fix-status: 0 Critical, 0 High, 0 Medium, 1 Low, 2 Info. L-1 is cosmetic-not-sec
 
 # AUDIT-026: v2.10.0 -- v2.10.2 Cost-Reduction Wave Delta
 
+## Reasoned exception
+
+120 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## Executive Summary
 
 Three back-to-back releases (v2.10.0, v2.10.1, v2.10.2) shipped the cost-reduction wave: TaskRouter for automatic model-routing, defaultOutputFolder for file-write targets, locale-correct EUR cost display, and a cost-display follow-up that aligns the displayed price with the actually-used model when the router swaps the handler.

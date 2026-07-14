@@ -1,5 +1,9 @@
 # Epic: Claude Code Pattern Adoption
 
+## Reasoned exception
+
+124 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-16
 > **Quelle**: Analyse des geleakten Claude Code Quellcodes (DonutShinobu/claude-code-fork, ~1900 TS-Dateien, 512k LoC)
 > **Scope**: Selektive Uebernahme von Patterns die fuer Wissensarbeit Mehrwert bringen

@@ -1,5 +1,9 @@
 # FIX-04-03-07: DeepSeek deepseek-reasoner 400 -- reasoning_content not echoed back
 
+## Reasoned exception
+
+134 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (User-Sichtbar, Issue #38, Plugin unbenutzbar mit DeepSeek-Reasoner sobald Tools laufen)
 **Datei:** `src/api/providers/openai.ts` (Wire-Format), `src/api/types.ts` (ContentBlock-Union), `src/core/AgentTask.ts` (History-Assembly), `src/api/providers/anthropic.ts` + `bedrock.ts` (Cross-Provider-Safety), `src/core/history/ConversationStore.ts` + `src/ui/AgentSidebarView.ts` (UI-Replay)
 **Feature-Bezug:** EPIC-04 (Providers), FEAT-04-03 (OpenAI-kompatible Provider-Familie)

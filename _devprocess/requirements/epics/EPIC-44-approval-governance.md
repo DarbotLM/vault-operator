@@ -1,5 +1,9 @@
 # Epic: Approval-Governance und Default-Deny für CUD
 
+## Reasoned exception
+
+175 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-44
 > **Phase**: B
 > **Created**: 2026-07-11

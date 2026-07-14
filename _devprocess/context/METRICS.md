@@ -35,3 +35,9 @@
 | Date | PLAN | Trigger | Artifact | Notes |
 |---|---|---|---|---|
 | 2026-05-16 | PLAN-24 | design | F-4 -- `providers` Namens-Kollision | Beim Phase-2-Reconciliation entdeckt; Top-Level-Feld zu `providerConfigs[]` umbenannt, Plan-Text + ADR-Notiz aktualisiert. Kein Code-Pivot, additiv. |
+
+## Consistency-Check Runs
+
+| Date | Mode | Findings-total | Fixed | Skipped | Deferred-to-backlog | Commit |
+|---|---|---|---|---|---|---|
+| 2026-07-14 | C | 911 | 809 (2 adr-abstraction, 11 activation-path, 84 forbidden-frontmatter, 76 forbidden-status-section, 636 artefact-cap) | 0 | 0 | uncommitted | Nebenfund: 23 ungestagte Löschungen unter `.github/` entdeckt und wiederhergestellt (nicht durch diesen Lauf verursacht). 101 Restfindings (89 orphan-backlog-row, 12 status-drift) verifiziert als akzeptierte Konvention bzw. Checker-Fehlalarm, siehe BACKLOG.md Graph-Health. |

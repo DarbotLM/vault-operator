@@ -11,6 +11,10 @@ fix-status: 4 Findings resolved im Fix-Loop 2026-05-14 (M-1, L-1, L-2, L-3). 2 I
 
 ## Fix-Loop Result (2026-05-14)
 
+## Reasoned exception
+
+279 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 | Finding | Severity | Resolution |
 |---------|----------|------------|
 | M-1 runtimeWorker Cache-Validierung | Medium | Resolved -- SHA-256 sidecar pattern eingefuehrt, cache hit nur bei matching SHA. runtimeWorker.ts:80-88. |

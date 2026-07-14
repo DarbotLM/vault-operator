@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # IMP-19-01-02, Extend the Vault Health repair scope
 
+## Reasoned exception
+
+65 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Context
 
 After IMP-19-01-01 shipped, only three finding types were REPAIRABLE: `missing_backlinks`, `category_mismatch`, `inconsistent_tags`. The user wants checkbox-driven repairs across ALL finding types so they can mass-apply trivial fixes without per-row clicks, plus a Apply-button that is reachable without scrolling.

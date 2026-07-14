@@ -1,5 +1,9 @@
 # FIX-26-99-03: First-Run-Wizard "Add model" schreibt Legacy-activeModels[] und triggert den Migrations-Hinweis
 
+## Reasoned exception
+
+46 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-26-99-03
 > **Epic**: EPIC-26
 > **Feature**: FEAT-26-04 (Migration und Backwards-Compat)

@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # Feature: Vault-Knowledge-Integration im Lookup (RAG-Pipeline)
 
+## Reasoned exception
+
+240 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-33-09
 > (status, phase, claim, last-change live there).
 
@@ -154,14 +158,14 @@ Das ist eine kompetitive Differenzierung: Smart Connections macht Vault-Lookup o
 
 ---
 
+## Activation Path
+
+- Type: Settings-Toggle + Implizite Aktivierung
+- Identifier: Settings-Pfad `Inline AI > Lookup > Use Vault knowledge` (default an)
+- Where: wirkt im Lookup-Action-Pfad aus FEAT-33-02, in jedem Editor-Kontext (Markdown-View, Daily-Note, Canvas-Card-Edit)
+- How: Ist FEAT-33-02 Lookup ausgeloest und der Toggle an, laeuft die RAG-Pipeline vor dem LLM-Call. Ist der Toggle aus oder die Vault-Search liefert keinen Treffer ueber Schwelle, faellt die Pipeline still auf den reinen LLM-Pfad zurueck. Beta-Phase: 50/50-A/B-Cohort-Split fuer H-07-Validierung, danach Cohort-Hook deaktiviert.
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type:** Settings-Toggle + Implizite Aktivierung
-- **Identifier:** Settings-Pfad `Inline AI > Lookup > Use Vault knowledge` (default an)
-- **Where:** wirkt im Lookup-Action-Pfad aus FEAT-33-02, in jedem Editor-Kontext (Markdown-View, Daily-Note, Canvas-Card-Edit)
-- **How:** Ist FEAT-33-02 Lookup ausgeloest und der Toggle an, laeuft die RAG-Pipeline vor dem LLM-Call. Ist der Toggle aus oder die Vault-Search liefert keinen Treffer ueber Schwelle, faellt die Pipeline still auf den reinen LLM-Pfad zurueck. Beta-Phase: 50/50-A/B-Cohort-Split fuer H-07-Validierung, danach Cohort-Hook deaktiviert.
 
 ### Functional
 

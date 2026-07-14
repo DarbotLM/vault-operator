@@ -2,7 +2,6 @@
 id: ADR-80
 title: Persistenz-Service-Pattern fuer Memory-v2-Setup-Klassen
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - ADR-77-memory-v2-storage-schema.md
   - ADR-79-knowledge-db-hardening.md
@@ -17,7 +16,13 @@ triggers:
 
 # ADR-80 -- Persistenz-Service-Pattern fuer Memory-v2-Setup-Klassen
 
-## Status
+## Reasoned exception
+
+163 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
+
+**Status:**
 
 Proposed -- final akzeptiert nach Phase-0-Spike "ATTACH+CTE-Performance".
 

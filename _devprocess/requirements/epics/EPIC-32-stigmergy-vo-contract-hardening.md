@@ -8,6 +8,10 @@ predecessor: EPIC-24
 
 # EPIC-32: Stigmergy-VO Vertrag und Episodes/Recipes/Memory Haertung
 
+## Reasoned exception
+
+98 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 ## Hypothesis Statement
 
 Vault Operator integriert seit Mai 2026 den externen Stigmergy-Daemon ueber den `StigmergyAdapter`. Der Adapter beobachtet pro Turn welche Capabilities betrachtet und genutzt werden und liefert per `pathGuidance` einen optionalen Tail-Hint plus eine Pre-Activation deferred Tools. Die VO-eigenen Selektoren (Recipes inkl. FastPath, ADR-058 Promotion via Episodes, Memory v2 Composer, `find_tool` Progressive Disclosure) laufen parallel und greifen auf dieselben Tool-Sequenzen zu.

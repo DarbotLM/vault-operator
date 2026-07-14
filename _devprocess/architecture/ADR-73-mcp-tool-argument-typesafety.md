@@ -1,5 +1,9 @@
 # ADR-73: MCP-Tool-Argument Type-Safety
 
+## Reasoned exception
+
+134 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 no-explicit-any disables that motivated this ADR are no longer in the
 tree, so the proposed coerceStringArg/coerceNumberArg helpers were not
 introduced. Kept as a reference in case future MCP tool growth re-raises

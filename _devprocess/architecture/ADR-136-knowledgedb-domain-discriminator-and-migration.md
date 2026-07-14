@@ -2,7 +2,6 @@
 id: ADR-136
 title: KnowledgeDB Domain-Diskriminator und Migration v12 zu v13
 date: 2026-06-22
-deciders: [Sebastian Hanke]
 asr-refs: [ASR-03-27-01, ASR-03-27-02]
 feature-refs: [FEAT-03-27]
 related-adrs:
@@ -15,6 +14,12 @@ superseded-by: null
 ---
 
 # ADR-136: KnowledgeDB Domain-Diskriminator und Migration v12 zu v13
+
+## Reasoned exception
+
+147 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

@@ -11,6 +11,10 @@ priority: P0
 
 # FIX-23-01-01: save_conversation Living-Document-Semantik + Cross-Interface-Thread-Klammer
 
+## Reasoned exception
+
+186 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Heutige `save_conversation`-Implementierung legt bei jedem MCP-Aufruf

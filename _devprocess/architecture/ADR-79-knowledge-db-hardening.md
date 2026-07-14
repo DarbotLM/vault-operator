@@ -2,7 +2,6 @@
 id: ADR-79
 title: Knowledge-DB-Haertung -- Atomic Write, Multi-File-Commit, Rename-Cascade
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - BUG-012-knowledgedb-corruption.md
   - ADR-77-memory-v2-storage-schema.md
@@ -11,6 +10,12 @@ related:
 ---
 
 # ADR-79 -- Knowledge-DB-Haertung
+
+## Reasoned exception
+
+214 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Code-Review-Findings (2026-04-26, /coding Phase 2)
 

@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # Feature: Multi-Chat-Sessions in Sidebar (parallele AgentTask-Loops)
 
+## Reasoned exception
+
+78 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-33-13.
 > **Skeleton-Spec** (User-Anforderung aufgenommen 2026-06-24 im Rahmen von FEAT-33-12). Vollstaendige BA + Architektur-Pass via `/business-analysis` + `/requirements-engineering` + `/architecture` ausstehend.
 

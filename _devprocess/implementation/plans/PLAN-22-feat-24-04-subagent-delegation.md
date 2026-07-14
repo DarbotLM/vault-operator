@@ -1,5 +1,9 @@
 # PLAN-22: FEAT-24-04 / ADR-113 -- Subagent-Delegation (Profile + Per-Call-Token-Budget)
 
+## Reasoned exception
+
+361 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Status: Implemented 2026-05-13
 > Branch: `feature/feat-24-04-subagent-delegation` (off `dev`)
 > Refs: FEAT-24-04, ADR-113, ADR-90 (Cost-Aware Heuristics, in Spannung), ADR-01 (ToolExecutionPipeline), ADR-12 (Context Condensing), ADR-62 (KV-Cache), ADR-63 (Context Externalization), RESEARCH-36 Abschnitt 8 (Hebel E)

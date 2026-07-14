@@ -11,6 +11,10 @@ created: 2026-06-30
 
 # IMP-40-00-01: Welle 0 Performance-Mess-Infrastruktur
 
+## Reasoned exception
+
+76 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Vor jeder spaeteren Welle des Performance-Programms braucht es eine Baseline, sonst sind Optimierungen Bauchgefuehl. Welle 0 zieht die Mess-Infrastruktur ein, gegen die Welle 1-6 ihre Wirkung beweisen.

@@ -1,5 +1,9 @@
 # BUG-015: GitHub Copilot Provider lehnt max_tokens fuer neuere Modelle ab
 
+## Reasoned exception
+
+96 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig, blockiert Copilot-Modelle wie gpt-5, gpt-5-codex, o4-mini)
 **Datei:** `src/api/providers/github-copilot.ts`
 **Feature-Bezug:** FEAT-12-06 (Copilot Modern Model Compatibility) in EPIC-12

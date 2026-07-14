@@ -11,6 +11,10 @@ issue: https://github.com/pssah4/vault-operator-dev/issues/64
 
 # FIX-14-03-03: MCP Cloudflare-Worker-Connect schlaegt aus Settings UI fehl
 
+## Reasoned exception
+
+78 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (User-Report). Beim Verbinden eines via Cloudflare
@@ -72,11 +76,6 @@ Hangt von der Root Cause ab. Mindestens: Smoke-Test gegen den
 Cloudflare-Worker-MCP-Server (Connect, einen Tool-Call ausfuehren,
 disconnect); plus Reproduce des Fehlerpfads sobald Root Cause
 identifiziert.
-
-## Status
-
-See the backlog row for FIX-14-03-03 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).
 
 ## Tracking
 

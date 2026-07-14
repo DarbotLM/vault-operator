@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-02, broken_links false-positive for existing notes
 
+## Reasoned exception
+
+83 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User report 2026-06-20: the Vault Health modal claims `[[X]]` is referenced from N notes but does not exist in the vault. Same description renders `[[X]]` as a clickable wikilink that Obsidian resolves and opens. The note clearly exists.

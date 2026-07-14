@@ -13,6 +13,10 @@ depends-on: [FEAT-26-03]
 
 # FEAT-26-07: Bedrock-kompatibler API-Gateway-Auth-Modus
 
+## Reasoned exception
+
+72 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Enterprise-Setups stellen den AWS-Bedrock-Runtime-ConverseStream-Endpoint nicht direkt frei, sondern reichen ihn ueber ein eigenes API-Management-Gateway durch (z.B. EnBW `gateway.integration-apihub.enbw-az.cloud/genai/cowork/bedrock`). Das Gateway leitet das `/model/{model-id}/converse-stream`-Wire-Format 1:1 weiter, ersetzt aber AWS-SigV4-Signing durch einen Header-basierten Subscription-Key (typisch `Ocp-Apim-Subscription-Key`).

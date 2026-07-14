@@ -2,7 +2,6 @@
 id: ADR-130
 title: Stigmergy als externer Recall-Layer in VO
 date: 2026-06-07
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: []
 feature-refs: [FEAT-32-01, FEAT-32-02, FEAT-32-03]
 related-adrs: [ADR-061, ADR-062, ADR-018, ADR-058]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-130: Stigmergy als externer Recall-Layer in VO
+
+## Reasoned exception
+
+80 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

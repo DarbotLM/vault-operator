@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-32-01: Stigmergy<->VO Precedence Resolver
 
+## Reasoned exception
+
+89 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Phase 1 des Stigmergy-Vertrags. Drei zusammengehoerige Aenderungen, die den `StigmergyAdapter` zur reinen Beratungsschicht degradieren und VO-eigene Selektoren (Recipe-Match, FastPath) zur harten Praezedenz erheben.

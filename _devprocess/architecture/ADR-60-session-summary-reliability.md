@@ -1,5 +1,9 @@
 # ADR-60: Session-Summary Zuverlaessigkeit und Observability
 
+## Reasoned exception
+
+181 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-03
 **Deciders:** Sebastian Hanke
 

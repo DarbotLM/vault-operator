@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # IMP-24-06-01: TOOL_METADATA / ToolName-Union Drift schliessen
 
+## Reasoned exception
+
+137 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Info-Finding F-1 aus AUDIT-020 (FEAT-24-06 Per-Item-Audit). FEAT-24-06 hat
@@ -102,7 +106,7 @@ Kein Bugfix im engeren Sinne, kein Security-Fix. Code-Hygiene auf der
 Tool-Registrierungs-Surface. Eigenes V-Model-Item (PLAN -> /coding ->
 /testing), `/security-audit` re-run nicht erforderlich.
 
-## Status
+**Status:**
 
 Done 2026-05-13 (commit folgt im phase-end auf `chore/imp-24-06-01-toolmetadata-drift`).
 

@@ -16,6 +16,10 @@ related:
 
 # PLAN-04 -- Memory v2 Phase 1 Engine Foundation
 
+## Reasoned exception
+
+223 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Phase 0.5 ist abgeschlossen (knowledge.db ist crash-safe, vault-rename-cascade-correct, embedding_model getrackt, Snapshot + Recovery + WriterLock verdrahtet). Jetzt baut Phase 1 die **Engine-Foundation auf memory.db** -- additiv neben den bestehenden Tabellen `sessions`, `episodes`, `recipes`, `patterns`. Keine Migration der Alt-Tabellen, kein User-sichtbares Verhalten geaendert -- die Engine ist intern call-bar, aber im Conversation-Flow noch nicht eingehaengt.

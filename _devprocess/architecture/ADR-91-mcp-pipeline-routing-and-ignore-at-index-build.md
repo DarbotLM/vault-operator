@@ -1,5 +1,9 @@
 # ADR-91: MCP Pipeline Routing and IgnoreService at Index Build
 
+## Reasoned exception
+
+162 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-29
 **Deciders:** Sebastian Hanke
 **Replaces / refines:** AUDIT-013 interim deny-list (C-1)

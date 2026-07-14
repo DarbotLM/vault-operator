@@ -1,5 +1,9 @@
 # FIX-42-01-03: reciprocalProperties-Default noch deutsch
 
+## Reasoned exception
+
+39 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > Status/Phase im BACKLOG. Epic: EPIC-42. Priorität P3 (Candidates).
 > Gefunden in der /testing-Gap-Analyse 2026-07-03.
 

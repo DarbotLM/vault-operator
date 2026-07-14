@@ -1,5 +1,9 @@
 # IMP-19-31-01: User-konfigurierbare Note-Templates fuer Ingest-Skills
 
+## Reasoned exception
+
+82 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Live-Test 2026-05-07: agent generiert Frontmatter ad-hoc, ignoriert User-Konventionen)
 **Feature-Bezug:** FEAT-19-31 (Skill-Suite), EPIC-19
 **Verwandt:** FEAT-19-27 (Auto-Trigger via Frontmatter-Property)

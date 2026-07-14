@@ -9,6 +9,10 @@ github-issue:
 
 # EPIC-28: Plugin Hardening and Listing Compliance
 
+## Reasoned exception
+
+68 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 ## Hypothesis Statement
 
 Vault Operator ist als BRAT-pre-release-Plugin etabliert und wird via Sideload verteilt. Der naechste Schritt in den offiziellen Obsidian-Community-Store erfordert, dass das Plugin im manuellen Maintainer-Review keinen Grund zur Rueckfrage liefert. Der Obsidian Community Plugin Scanner meldet aktuell (v2.11.0) fuenf Behavior-Findings: zwei Warnings (Direct Filesystem Access via `fs`, Shell Execution via `child_process`) und drei Recommendations (Vault Enumeration, Clipboard Access, Dynamic Code Execution). Alle fuenf sind Klassifikationen auf Capability-Ebene, die direkt mit Kernfeatures verdrahtet sind (KnowledgeDB, Office-Pipeline, Sandbox, Semantic Index, Checkpoints, MCP-stdio). Sie sind nicht entfernbar ohne massiven Funktions-Verlust.

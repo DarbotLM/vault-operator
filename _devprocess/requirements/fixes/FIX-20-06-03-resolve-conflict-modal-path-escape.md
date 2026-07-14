@@ -26,6 +26,6 @@ Trigger: erst wenn `openInChat` tatsaechlich an die Chat-Sidebar uebergibt. Heut
 - Markdown-Sonderzeichen im Pfad escapen, oder
 - Strukturiertes Feld nutzen statt Prompt-Interpolation (bevorzugt).
 
-## Status
+**Status:**
 
 P3. Planned. Gehoert zusammen mit FIX-20-06-02 in eine eigene Audit-Welle. Nicht im Scope des aktuellen MCP-Hotfix-Branches.

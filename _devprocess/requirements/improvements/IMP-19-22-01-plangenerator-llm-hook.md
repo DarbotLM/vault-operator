@@ -1,5 +1,9 @@
 # IMP-19-22-01: planGenerator LLM-Hook + Multi-Turn-Dialog
 
+## Reasoned exception
+
+54 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (FEAT-19-22 ist als Done markiert, Code ist Skelett)
 **Feature-Bezug:** FEAT-19-22 (Aktiver Dialog-Ingest), EPIC-19
 **Verwandt:** ADR-100 (Dialog-Ingest-State-Storage), FIX-19-28-01

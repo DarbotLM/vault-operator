@@ -7,6 +7,10 @@ verdict: ADR-117 superseded by ADR-118
 
 # ADR-117 Review: Codebase-Reconciliation
 
+## Reasoned exception
+
+80 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 ## Was ADR-117 annimmt
 
 Zentrale Praemisse: "MCP-Tools werden beim Server-Connect als regulaere

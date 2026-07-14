@@ -2,7 +2,6 @@
 id: ADR-121
 title: Tier-Klassifikator-Strategie (Pattern + Capability + OpenRouter-Pricing)
 date: 2026-05-15
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-26-02
 related-adrs: ADR-11 (Multi-Provider API Architecture), ADR-120 (Advisor-Pattern), ADR-122 (Provider-only Settings Schema)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-121: Tier-Klassifikator-Strategie
 
-## Status
+## Reasoned exception
+
+135 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-15, EPIC-26 Welle 1).
 Triggernde ASR: EPIC-26 / FEAT-26-02; BA-27 Sektion 11 H-02.

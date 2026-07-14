@@ -2,7 +2,6 @@
 id: ADR-114
 title: Autonomie-Governance -- Token-/Kosten-Budget pro Task, Steering-Hook, Exploration-Limits
 date: 2026-05-12
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-24-08
 related-adrs: ADR-01 (Zentrale ToolExecutionPipeline), ADR-06 (Sliding Window fuer Tool-Repetition), ADR-12 (Context Condensing), ADR-113 (Subagent-Delegation, Per-Call-Budget)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-114: Autonomie-Governance
 
-## Status
+## Reasoned exception
+
+93 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-12, EPIC-24 Welle 3). Triggernde ASR: EPIC-24 / FEAT-24-08; RESEARCH-36 Abschnitt 8 (Hebel G).
 

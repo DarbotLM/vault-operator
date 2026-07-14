@@ -12,6 +12,10 @@ created: 2026-06-22
 
 # Feature: Tracing-Layer-Trennung in der KnowledgeDB
 
+## Reasoned exception
+
+216 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-03-27
 > (status, phase, claim, last-change live there).
 

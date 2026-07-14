@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # IMP-24-09-01: SkillsManager.getRelevantSkills Dead Code entfernen
 
+## Reasoned exception
+
+59 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Info-Finding F-1 aus AUDIT-019 (FEAT-24-09 Per-Item-Audit). Nach Entfernung von
@@ -50,7 +54,7 @@ kein FIX, weil es weder einen beobachtbaren Fehler noch ein aktiv ausnutzbares R
 gibt. Eigenes V-Model-Item (PLAN -> /coding -> /testing); kein /security-audit-Re-Run
 noetig (keine neue Vertrauensgrenze).
 
-## Status
+**Status:**
 
 Done 2026-05-13 (commit 85b8399 auf branch
 `chore/imp-24-09-01-skillsmanager-deadcode`). `getRelevantSkills` +

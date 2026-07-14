@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-04-03-02: Temperature-Parameter-Inkompatibilitaet mit Claude Opus 4.7 + GPT-5.5
 
+## Reasoned exception
+
+89 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Issue [#34](https://github.com/pssah4/vault-operator/issues/34) (gemeldet von
@@ -80,7 +84,7 @@ wenn `false`:
 - Older models (4.6, sonnet, haiku, gpt-4o, gpt-4.1) bleiben true
 - Unknown local models (llama, qwen) bleiben true (sicherer Default)
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1490 Tests gruen (+5), tsc clean, build+deploy gruen,
 lint clean fuer touched files (nur pre-existing warnings in

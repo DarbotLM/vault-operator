@@ -1,5 +1,9 @@
 # Feature: Ingest- und Synthese-Skill-Suite
 
+## Reasoned exception
+
+118 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-19-31
 > **Epic**: EPIC-19 - Knowledge Maintenance
 > **Source**: BA-25 Section 11 + GitHub Issue #11 + ADR-103-Amendment 2026-05-07

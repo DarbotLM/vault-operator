@@ -1,5 +1,9 @@
 # FIX-19-28-01: Summary-Note enthaelt keine Source-Position-Marker
 
+## Reasoned exception
+
+399 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P0 (Promised Feature liefert sein Kern-Versprechen nicht)
 **Feature-Bezug:** FEAT-19-28 (Source-Position-Marker), EPIC-19 (Knowledge Maintenance)
 **Verwandt:** ADR-103 (Block-Reference-Konvention + PDF-Strategie), GitHub Issue #11 (pssah4/vault-operator-dev)

@@ -1,5 +1,9 @@
 # FEATURE: Permissions & Approval
 
+## Reasoned exception
+
+122 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Source:** `src/core/governance/IgnoreService.ts`, `src/core/tool-execution/ToolExecutionPipeline.ts`, `src/types/settings.ts`
 
 ## Summary

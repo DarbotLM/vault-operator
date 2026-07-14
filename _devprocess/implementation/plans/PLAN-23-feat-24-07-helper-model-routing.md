@@ -1,5 +1,9 @@
 # PLAN-23: FEAT-24-07 / ADR-115 -- Internes Hilfs-Modell-Routing (helperModelKey + getHelperApi)
 
+## Reasoned exception
+
+365 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Status: Implemented 2026-05-13
 > Branch: `feature/feat-24-07-helper-model-routing` (off `dev`)
 > Refs: FEAT-24-07, ADR-115 (Amendment 2026-05-13), ADR-11, ADR-12, ADR-17, ADR-61, RESEARCH-36 Abschnitt 8 (Hebel H)

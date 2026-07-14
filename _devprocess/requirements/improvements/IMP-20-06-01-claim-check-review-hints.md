@@ -10,6 +10,10 @@ created: 2026-06-19
 
 # IMP-20-06-01: Claim Check + Review Hints (FEAT-20-06 Stage 4+5 Implementation)
 
+## Reasoned exception
+
+134 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2
 **Feature-Bezug:** FEAT-20-06 (Knowledge Freshness), EPIC-20 (Graph Intelligence)
 

@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-26: EPIC-26 Welle 3 -- Chat-Model-Dropdown + Mode-Switcher-Removal + Prompt-Slim
 
+## Reasoned exception
+
+117 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Scope dieses Plans
 
 Welle 3 schließt EPIC-26 ab:

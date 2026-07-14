@@ -10,6 +10,10 @@ created: 2026-05-10
 
 # FIX-19-28-06: Tote Page-Refs werden nicht erkannt und bleiben in der Note
 
+## Reasoned exception
+
+212 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Provenance-Versprechen wird in Praxis gebrochen)
 **Feature-Bezug:** FEAT-19-28 (Source-Position-Marker), EPIC-19 (Knowledge Maintenance)
 **Verwandt:** ADR-103 (Block-Reference-Konvention), FIX-19-28-01 (gleicher Themen-Komplex)

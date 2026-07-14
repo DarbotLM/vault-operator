@@ -1,5 +1,9 @@
 # PLAN-21: FEAT-24-06 / ADR-118 -- MCP-Listing-Cap + read_mcp_tool + Built-in deferred-Review
 
+## Reasoned exception
+
+329 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Status: Implemented 2026-05-13
 > Branch: `feature/feat-24-06-lazy-loading-tool-schemas` (off `dev`)
 > Refs: FEAT-24-06, ADR-118, ADR-117 (superseded), ADR-08, ADR-53, ADR-62, ADR-116, FEATURE-1600, RESEARCH-36 Abschnitt 8 (Hebel B)

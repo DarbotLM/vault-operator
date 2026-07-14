@@ -10,6 +10,10 @@ pair-id: sebastian-opus-4.7
 
 # PLAN-10: BA-25 Phase 1 Foundation
 
+## Reasoned exception
+
+247 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Erste Phase der BA-25-Initiative (Karpathy-Wiki-Pattern). Foundation-Layer fuer alle weiteren Phasen 2-5. Schema-Migration knowledge.db v9 -> v10 mit 6 neuen Tabellen plus Settings-Schema-Erweiterung plus Auto-Summary-Generierung beim Indexing.

@@ -1,5 +1,9 @@
 # FIX-12: KnowledgeDB Korruption durch nicht-atomare Writes + Cloud Sync
 
+## Reasoned exception
+
+95 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig)
 **Datei:** `src/core/knowledge/KnowledgeDB.ts`
 **Feature:** SQLite Knowledge Layer (ADR-50, FEAT-15-00)

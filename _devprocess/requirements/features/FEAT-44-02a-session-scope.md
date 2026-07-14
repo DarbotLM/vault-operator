@@ -1,5 +1,9 @@
 # FEAT-44-02a: Session-Scope für Approval-Grants
 
+## Reasoned exception
+
+101 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Status/Phase im BACKLOG (Zeile FEAT-44-02, Teil-Lieferung). Epic: EPIC-44.
 > Basis: ADR-153, FEAT-44-21 (Run-Scope), FIX-44-39 (aufgelöste Grant-Schlüssel).
 > Offen bleibt aus FEAT-44-02: Batch-/Scope-Approval für Mehrdatei-Operationen (Welle F).

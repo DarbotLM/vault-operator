@@ -12,6 +12,10 @@ depends-on: [FEAT-23-04]
 
 # FEAT-23-03: History-Sidebar Source-Tabs + Read-Only-View
 
+## Reasoned exception
+
+89 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Die Vault Operator-Sidebar History-Panel bekommt am oberen Rand Tabs zum

@@ -11,9 +11,9 @@ created: 2026-06-30
 
 # IMP-40-01-01: Welle 1 Quick-Wins Turn-Pfad und Idle
 
-## Status
+## Reasoned exception
 
-15 Items umgesetzt, alle Build-green.
+60 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
 
 ## Umgesetzte Items
 

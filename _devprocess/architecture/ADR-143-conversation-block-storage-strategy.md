@@ -2,7 +2,6 @@
 id: ADR-143
 title: Conversation-Block-Storage-Strategie fuer Inline-Chat
 date: 2026-06-22
-deciders: [Sebastian Hanke, Architecture Agent (Claude Opus 4.7)]
 asr-refs: [ASR-EPIC-33-03]
 feature-refs: [FEAT-33-05]
 related-adrs: [ADR-77]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-143: Conversation-Block-Storage-Strategie fuer Inline-Chat
+
+## Reasoned exception
+
+162 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke, Architecture Agent (Claude Opus 4.7)
 
 ## Context
 

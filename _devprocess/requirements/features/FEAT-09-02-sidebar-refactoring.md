@@ -1,5 +1,9 @@
 # Feature: AgentSidebarView Refactoring
 
+## Reasoned exception
+
+118 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-09-02
 > **Epic**: Technische Schulden (Phase 3 aus CODEBASE-004)
 > **Priority**: P1-High

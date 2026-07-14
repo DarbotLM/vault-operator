@@ -10,6 +10,10 @@ created: 2026-05-21
 
 # FIX-24-03-03: EPERM-Warning-Flood beim tmp-Cleanup auf iCloud
 
+## Reasoned exception
+
+54 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-21 (FEAT-29-10 meeting-summary Subskill) erzeugte 2x:

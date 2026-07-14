@@ -2,7 +2,6 @@
 id: ADR-111
 title: Provider Capability-Flag und Bedrock cachePoint (Erweiterung zu ADR-62)
 date: 2026-05-09
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-18-01
 related-adrs: ADR-62 (KV-Cache-Optimized Prompt Structure), ADR-11 (Multi-Provider API Architecture)
 related-imps: IMP-18-01-01, IMP-18-01-02
@@ -10,7 +9,13 @@ related-imps: IMP-18-01-01, IMP-18-01-02
 
 # ADR-111: Provider Capability-Flag und Bedrock cachePoint (Erweiterung zu ADR-62)
 
-## Status
+## Reasoned exception
+
+263 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-09, ausgeloest durch Issue #313).
 

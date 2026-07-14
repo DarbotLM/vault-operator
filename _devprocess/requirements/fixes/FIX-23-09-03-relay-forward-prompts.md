@@ -9,6 +9,10 @@ created: 2026-06-20
 
 # FIX-23-09-03: RelayClient forwards prompts + version-negotiated initialize
 
+## Reasoned exception
+
+55 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach FIX-23-09-01 ist der neutrale `vault-operator-context`-Prompt fuer Claude-Desktop-User ueber `prompts/list` waehlbar. Claude.ai-Connector-User gehen aber ueber den Cloudflare-Worker-Relay (ADR-55, `src/mcp/RelayClient.ts` + `relay/src/index.ts`), und dieser leitete urspruenglich nur `initialize`, `tools/list`, `tools/call` und `resources/list` an den Backend weiter. `prompts/list` und `prompts/get` fielen in den Default-Branch und antworteten mit leerem `{}`.

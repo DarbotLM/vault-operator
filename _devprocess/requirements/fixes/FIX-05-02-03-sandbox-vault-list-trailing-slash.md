@@ -1,5 +1,9 @@
 # BUG-028: SandboxBridge vault paths with trailing slash return null
 
+## Reasoned exception
+
+77 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P1 (agent regularly produces these paths; triggers BUG-027)
 > **Epic:** EPIC-05 (Sandbox)
 > **Date:** 2026-04-19

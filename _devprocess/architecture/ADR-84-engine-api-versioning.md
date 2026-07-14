@@ -2,7 +2,6 @@
 id: ADR-84
 title: Engine-Public-API-Versionierung -- semver + DB-Schema-Version + Deprecation-Cycles
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - FEAT-03-21-engine-extract.md
   - ADR-77-memory-v2-storage-schema.md
@@ -14,9 +13,11 @@ triggers:
 
 # ADR-84 -- Engine-Public-API-Versionierung
 
-## Status
+## Reasoned exception
 
-Proposed.
+128 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

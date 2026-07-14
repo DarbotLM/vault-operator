@@ -1,5 +1,9 @@
 # ADR-45: pptx-automizer Template Pipeline (Abloesung CSS-SVG Engine)
 
+## Reasoned exception
+
+208 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Superseded by:** ADR-46 (Composition-Abstraktion entfernt) → ADR-47 (Schema-Constrained)
 **Deprecated:** 2026-03-22
 **Datum:** 2026-03-20

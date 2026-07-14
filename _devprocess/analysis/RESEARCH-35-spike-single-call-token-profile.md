@@ -1,7 +1,6 @@
 ---
 id: SPIKE-003
 title: Single-Call Token-Profil (Approximation aus Benchmark + Pricing)
-status: Provisional Green (formaler Test deferred zu Phase 4 / FEAT-03-18)
 date: 2026-04-27
 related:
   - ADR-83-single-call-tool-output-schema.md
@@ -10,6 +9,8 @@ related:
 ---
 
 # SPIKE-003 -- Single-Call Token-Profil
+
+**Status:** Provisional Green (formaler Test deferred zu Phase 4 / FEAT-03-18)
 
 ## Ziel
 

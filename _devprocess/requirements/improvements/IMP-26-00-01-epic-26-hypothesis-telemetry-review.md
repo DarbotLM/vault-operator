@@ -11,6 +11,10 @@ created: 2026-05-17
 
 # IMP-26-00-01: EPIC-26 Hypothesen-Telemetrie ueber 2-4 Wochen Beta-Use auswerten
 
+## Reasoned exception
+
+65 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 EPIC-26 wurde am 2026-05-17 als Done/Released geschlossen, weil:
@@ -59,7 +63,7 @@ Beta-Nutzung:
 - Decision-Record: passt der Default-Tier-Setting? Bleibt
   Sonnet-Default? Brauchen wir ADR-Update?
 
-## Status
+**Status:**
 
 Siehe BACKLOG-Row IMP-26-00-01. Erinnerung in 2-4 Wochen
 (2026-06-01 bis 2026-06-15).

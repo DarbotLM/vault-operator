@@ -1,5 +1,9 @@
 # Epic: GitHub Copilot LLM Provider Integration
 
+## Reasoned exception
+
+74 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-12
 > **Business Alignment**: _devprocess/analysis/BA-07-github-copilot-provider.md
 > **Scope**: MVP

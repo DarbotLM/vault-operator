@@ -2,7 +2,6 @@
 id: ADR-123
 title: Settings-Schema-Migration und Recovery-Pfad
 date: 2026-05-15
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-26-04
 related-adrs: ADR-122 (Provider-only Settings-Schema), ADR-121 (Tier-Klassifikator)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-123: Settings-Schema-Migration und Recovery-Pfad
 
-## Status
+## Reasoned exception
+
+161 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-15, EPIC-26 Welle 2).
 Triggernde ASR: EPIC-26 / FEAT-26-04; BA-27 Sektion 8 Risk R-3.

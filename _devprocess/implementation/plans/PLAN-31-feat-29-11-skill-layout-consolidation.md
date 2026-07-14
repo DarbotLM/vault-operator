@@ -11,6 +11,10 @@ pair-id: epic-29-welle-4-b
 
 # PLAN-31 -- Skill-Layout-Konsolidierung + 4 weitere Aenderungen
 
+## Reasoned exception
+
+126 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Aus dem Live-Test von FEAT-29-06 (2026-05-20) sind 5 User-Findings entstanden, die nicht in den urspruenglichen Wellen-4-Plan passten und thematisch zusammenhaengen:

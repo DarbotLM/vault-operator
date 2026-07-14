@@ -15,6 +15,10 @@ pair-id: sebastian-opus-4.7
 
 # PLAN-16: IMP-18-01-01 Prompt Cache Settings UI
 
+## Reasoned exception
+
+139 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## 1. Kontext
 
 ADR-111 (Proposed) entscheidet eine statische Capability-Tabelle als

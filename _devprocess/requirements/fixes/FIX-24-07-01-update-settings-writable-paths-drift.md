@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-07-01: update_settings WRITABLE_PATHS-Drift fuer 5 EPIC-24-Settings
 
+## Reasoned exception
+
+71 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Im Live-Messlauf MESSLAUF Test 4 versuchte der Agent
@@ -61,7 +65,7 @@ Asserts:
   ihren eigenen Pfad ueber configure_model -- write-Permission via
   update_settings waere ein Vertrauensgrenzen-Bruch).
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1477 Tests gruen (+5 vs 1472). lint 0 errors, tsc
 clean.

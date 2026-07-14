@@ -10,6 +10,10 @@ resolved: 2026-06-17
 
 # FIX-29-08-02: skill-translator Mapping-Tabelle + Abbruch-Hand-off
 
+## Reasoned exception
+
+66 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2 (Folge-Welle nach FIX-29-08-01, kein Blocker, aber UX-relevant)
 **Datei(en):** `bundled-skills/skill-translator/references/mapping.json` (erweitert), `bundled-skills/skill-translator/SKILL.md` (Schritt 3 Abbruch-UX), `bundled-skills/skill-translator/scripts/__tests__/dry-run.test.js` (Coverage-Test)
 **Feature-Bezug:** FEAT-29-08, EPIC-29, depends-on FIX-29-08-01

@@ -2,7 +2,6 @@
 id: ADR-133
 title: Episode-Recording im finally-Block plus indexEpisode-Success-Gate
 date: 2026-06-07
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: []
 feature-refs: [FEAT-32-02]
 related-adrs: [ADR-018, ADR-130, ADR-132, ADR-061]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-133: Episode-Recording im finally-Block plus indexEpisode-Success-Gate
+
+## Reasoned exception
+
+159 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

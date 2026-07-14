@@ -2,7 +2,6 @@
 id: ADR-125
 title: Execution Visibility fuer Plugin-Commands via Notice-Capture
 date: 2026-05-20
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: [ASR-29-08, ASR-29-09]
 feature-refs: [FEAT-29-04]
 related-adrs: [ADR-01]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-125: Execution Visibility fuer Plugin-Commands via Notice-Capture
+
+## Reasoned exception
+
+107 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

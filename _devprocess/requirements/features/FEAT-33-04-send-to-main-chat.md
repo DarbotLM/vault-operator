@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-04: Send-to-Main-Chat-Action oeffnet Sidebar bei Bedarf
 
+## Reasoned exception
+
+205 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Diese Action nimmt die aktuelle Editor-Selection und uebergibt sie als Vor-Kontext an den Main-Chat der Vault-Operator-Sidebar. Ist die Sidebar geschlossen, oeffnet die Action sie automatisch ueber die Obsidian-Workspace-API und plaziert die Selection als ersten User-Input-Block in einem frisch gestarteten Chat-Thread. Ist sie bereits offen, fuegt die Action die Selection als Initial-Prompt-Inhalt in das Chat-Input-Feld des aktiven Threads ein. Damit entfaellt der manuelle Vier-Schritt-Pfad (Sidebar oeffnen, Modell waehlen, Text kopieren, Prompt formulieren), den die Persona heute pro AI-Interaktion durchlaeuft.
@@ -135,15 +139,14 @@ Wir wissen, dass wir erfolgreich sind, wenn:
 - Soll der Notfall-Pfad "Clipboard als Fallback" eine User-Notice ausgeben oder still sein?
 - Wie unterscheidet die UI visuell den injizierten Vor-Kontext vom freien User-Input im Chat-Input? Markdown-Quote-Praefix `>` ist ein Vorschlag.
 
+## Activation Path
+
+- Type: Compound (Floating-Menu plus Hotkey plus Command-Palette)
+- Identifier: Floating-Menu-Eintrag "Send to chat" (Action-ID `send-to-main-chat`); Hotkey Cmd+L (macOS) / Ctrl+L (Windows/Linux), rebindbar; Command-Palette "Vault Operator: Send selection to chat"
+- Where: Inline-Floating-Menu über Selection (FEAT-33-01), global im Editor-Kontext, Obsidian Command-Palette
+- How: User markiert Text; Click auf "Send to chat" im Floating-Menu ODER Hotkey ODER Command-Palette triggert `sendSelectionToMainChat()`; die Selection wird als Kontext-Chip in den Sidebar-Chat übergeben, ohne Modell-Call zum Trigger-Zeitpunkt
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-| Type | Identifier | Where | How |
-|------|------------|-------|-----|
-| Floating-Menu | Eintrag "Send to chat" | Inline-Floating-Menu ueber Selection (FEAT-33-01) | Click triggert `sendSelectionToMainChat()` |
-| Hotkey | Cmd+L (macOS), Ctrl+L (Windows/Linux) | Global im Editor-Kontext | Obsidian-Command registriert mit `hotkeys`-Default; User kann ueberschreiben |
-| Command-Palette | "Vault Operator: Send selection to chat" | Obsidian Command-Palette | Sucht Selection im aktiven Editor, triggert gleiche Funktion |
 
 ### Functional checklist
 

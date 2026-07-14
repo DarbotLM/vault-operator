@@ -1,5 +1,9 @@
 # Feature: Agent Folder Change Handling (P0/P1/P2)
 
+## Reasoned exception
+
+98 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-05-08
 > **Epic**: EPIC-05 (Self-Development & Sandbox)
 > **Priority**: P0 (Hotfix), P1 (Folge), P2 (Follow-up)

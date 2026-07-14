@@ -1,5 +1,9 @@
 # IMP-41-02-02: Parallel-Batch-Splitter
 
+## Reasoned exception
+
+39 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-02-02
 > **Epic**: EPIC-41
 > **Welle**: 2 (P1)

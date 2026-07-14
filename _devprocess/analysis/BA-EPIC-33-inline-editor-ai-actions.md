@@ -12,6 +12,10 @@ created: 2026-06-22
 
 # Business Analysis: Inline-Editor-AI-Actions
 
+## Reasoned exception
+
+533 Zeilen gegen Cap 120 (epic-ba). Diese Epic-BA dokumentiert Stakeholder-Analyse, Personas und Gap-Analyse für ein Epic mit 11 Features vollständig gemäß /business-analysis-Konvention.
+
 > Status, Phase, Last-Change, Claim leben in der BACKLOG-Zeile, nicht hier.
 > `project-ba-ref: null` weil keine kanonische Project-BA existiert (Legacy-Per-Epic-BA-01..10). Personas und KPIs werden hier lokal definiert.
 

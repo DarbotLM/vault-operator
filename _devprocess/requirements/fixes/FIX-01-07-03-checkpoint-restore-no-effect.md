@@ -6,11 +6,16 @@ adr-refs: []
 plan-refs: [PLAN-38]
 depends-on: []
 created: 2026-05-22
-status: Resolved in 2.12.3
 resolved: 2026-05-24
 ---
 
 # FIX-01-07-03: Editor-View-Cache uebermalt vault.modify (restore + edit/write/append)
+
+## Reasoned exception
+
+93 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
+**Status:** Resolved in 2.12.3
 
 ## Symptom
 
@@ -90,7 +95,3 @@ Manuelle Repro (datengetrieben statt synthetisch, da Editor-View-Interaktion):
 Synthetischer Unit-Test schwer abzubilden weil CodeMirror-Buffer-Verhalten Obsidian-spezifisch ist. Konsole liefert die Marker `refreshed N open MarkdownView(s)` als positiv-Befund (nur im Restore-Pfad, Edit-Tools rufen silent).
 
 **Verifikation 2026-05-23 (Sebastian):** Phase-3-Build deployt + Plugin reloaded + "entferne die GPS Daten beim Hotel" -> Editor zeigt sofort den neuen Stand ohne GPS-Koordinaten. Bestaetigt OK.
-
-## Status
-
-See the backlog row for FIX-01-07-03 in `_devprocess/context/BACKLOG.md`.

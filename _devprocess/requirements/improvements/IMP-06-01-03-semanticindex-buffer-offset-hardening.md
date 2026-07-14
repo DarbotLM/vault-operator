@@ -10,6 +10,10 @@ created: 2026-07-07
 
 # IMP-06-01-03: SemanticIndexService übergibt buffer.buffer ohne byteOffset/byteLength (Hardening)
 
+## Reasoned exception
+
+41 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Finding aus dem adversarialen Review zu FIX-01-12-03 (2026-07-07, Severity Low,

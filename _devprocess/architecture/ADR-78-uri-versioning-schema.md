@@ -2,7 +2,6 @@
 id: ADR-78
 title: URI-Schema fuer Memory-Knoten und Versionierungs-Strategie
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - ADR-77-memory-v2-storage-schema.md
   - ADR-79-knowledge-db-hardening.md
@@ -10,6 +9,12 @@ related:
 ---
 
 # ADR-78 -- URI-Schema fuer Memory-Knoten
+
+## Reasoned exception
+
+178 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

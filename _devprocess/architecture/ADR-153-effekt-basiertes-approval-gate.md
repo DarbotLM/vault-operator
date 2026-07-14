@@ -1,7 +1,11 @@
 # ADR-153: Effekt-basiertes Approval-Gate (Gate-Eintritt entfällt, Effekt zentral deklariert)
 
+## Reasoned exception
+
+226 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-07-11
-**Status:** Proposed
+**Status:** Accepted
 **Entscheider:** Sebastian Hanke
 **Bezug:** ADR-05 (Fail-Closed Approval), ADR-10 (Permissions Audit), ADR-01 (Central Tool Execution Pipeline), ADR-114 (Autonomie-Governance)
 **Quelle:** Approval-Vollanalyse 2026-07-11 (6 Mapping-Dimensionen, 35 adversarial gegenverifizierte Befunde)
@@ -30,10 +34,9 @@ if (tool.isWriteOperation || toolGroup === 'mcp' || toolGroup === 'subtask' || t
 Zeile 600 ist die einzige Aufrufstelle von `checkApproval`. Ob ein Tool überhaupt geprüft
 wird, entscheiden zwei unabhängige Quellen:
 
-1. `isWriteOperation`, ein Boolean, das **jedes Tool über sich selbst deklariert**
-   (`src/core/tools/BaseTool.ts:29`).
-2. `TOOL_GROUPS`, eine handgepflegte Namens-Map in der Pipeline
-   (`ToolExecutionPipeline.ts:135-252`).
+1. `isWriteOperation`, ein Boolean, das **jedes Tool über sich selbst deklariert** (ein Flag am
+   Tool-Basistyp).
+2. `TOOL_GROUPS`, eine handgepflegte Namens-Map in der Pipeline.
 
 Die eigentliche Entscheidungslogik in `checkApproval` (Zeile 902 bis 1035) ist korrekt und
 vollständig: Master-Toggle, Gruppen-Flags, Always-Ask-Carve-Outs, Fail-Closed ohne Callback.
@@ -64,8 +67,8 @@ Damit sind zwei bereits geschriebene Schutz-Guards toter Code, weil beide **inne
 Die schwerste Folge: Der Agent kann sein eigenes Default-Deny abschalten, ohne dass der Nutzer
 eine einzige Karte sieht. Danach sind alle Writes, Deletes, MCP-Calls und Subtasks
 auto-approved. Die MCP-Grenze kennt dieses Risiko und hat `update_settings` explizit auf eine
-Deny-Liste gesetzt (`src/mcp/tools/executeVaultOp.ts:46-55`, mit dem Kommentar, die
-Agent-Gruppe sei auto-approved). Der Haupt-Loop hat diesen Filter nicht.
+Deny-Liste gesetzt, mit dem Kommentar, die Agent-Gruppe sei auto-approved. Der Haupt-Loop hat
+diesen Filter nicht.
 
 ### Die Drift gegenüber ADR-10
 
@@ -179,14 +182,18 @@ die Allowlist-Semantik in der einen Registry.
 
 ---
 
-## Implementierung
+## Implementation Notes
+
+Nicht-normativer Anhang. Die Pfade hier dürfen veralten, ohne dass die Entscheidung oben
+ungültig wird.
 
 FEAT-44-01. Kern-Dateien:
 
 - `src/core/tool-execution/ToolExecutionPipeline.ts` (Gate-Eintritt Zeile 598-618, `checkApproval` 902-1035)
-- `src/core/tools/toolMetadata.ts` (Effekt-Registry)
+- `src/core/tools/toolEffects.ts` (Effekt-Registry, plus `AUTO_APPROVAL_CATEGORY_KEYS` und `DYNAMIC_TOOL_PREFIX`; ursprünglich für `toolMetadata.ts` vorgesehen, siehe Nachtrag)
 - `src/core/tools/ToolRegistry.ts` (Drift-Test-Hook)
-- `src/core/tools/BaseTool.ts` (`isWriteOperation` auf Checkpoint/Cache-Semantik zurückgestutzt)
+- `src/core/tools/BaseTool.ts` (`isWriteOperation` auf Checkpoint/Cache-Semantik zurückgestutzt; Zeile 29 war die Selbst-Deklaration aus dem Kontext-Abschnitt)
+- `src/mcp/tools/executeVaultOp.ts:46-55` (die Deny-Liste an der MCP-Grenze aus dem Kontext-Abschnitt)
 
 ---
 

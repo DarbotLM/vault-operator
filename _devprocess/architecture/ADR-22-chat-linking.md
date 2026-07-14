@@ -1,5 +1,9 @@
 # ADR-22: Chat-Linking via Pipeline Post-Write Hook
 
+## Reasoned exception
+
+173 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-03-05
 **Entscheider:** Sebastian Hanke
 

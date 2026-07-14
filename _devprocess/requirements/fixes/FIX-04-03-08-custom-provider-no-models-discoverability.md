@@ -1,5 +1,9 @@
 # FIX-04-03-08: Custom-Provider ohne /v1/models -- manuelle Model-ID-Eingabe nicht entdeckbar
 
+## Reasoned exception
+
+86 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P3 (UX-Polish, Issue #40, Plugin funktional voll bedienbar, nur Discoverability fehlt)
 **Datei:** `src/i18n/locales/en.ts` (drei i18n-Strings im ModelConfigModal-Pfad)
 **Feature-Bezug:** EPIC-04 (Providers), FEAT-04-03 (OpenAI-kompatible Provider-Familie)

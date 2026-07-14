@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-07: Summarize-Action mit Sub-Menu fuer Laenge
 
+## Reasoned exception
+
+144 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Die Summarize-Action fasst markierten Text im Editor zusammen und zeigt das Ergebnis als Preview-Block direkt unterhalb der Selection. Der User waehlt im Floating-Menu unter "Summarize" eine Ziel-Laenge (Kurz, Mittel, Lang) und entscheidet nach dem Lesen, ob die Zusammenfassung die Selection ersetzt, darunter eingefuegt wird oder verworfen bleibt. Die Selection selbst bleibt waehrend des gesamten Vorgangs unveraendert.
@@ -80,16 +84,14 @@ We believe Power-User-Wissensarbeiter haben taeglich 3 bis 8 Selections, die sie
 - Wie verhaelt sich die Preview, wenn der User waehrend des Streaming an anderer Stelle im Dokument tippt? (Sperrung der Selection-Position vs. Mitziehen)
 - Soll die Cost-Warnung pro Session per "Nicht mehr fragen" deaktivierbar sein?
 
+## Activation Path
+
+- Type: Floating-Menu plus Command-Palette
+- Identifier: Floating-Menu-Eintrag "Summarize" (Sub-Menu Kurz/Mittel/Lang), Command-ID `vault-operator:summarize-selection`
+- Where: Auf jeder Selection im Markdown-Editor (Edit-Mode und Source-Mode)
+- How: Selection markieren -> Floating-Menu erscheint (aus FEAT-33-01) -> "Summarize" anklicken -> Sub-Menu oeffnet sich -> Laenge waehlen -> Preview-Block erscheint unter Selection mit drei Buttons "Replace selection", "Insert below", "Discard". Alternativ ueber Command-Palette "Vault Operator: Summarize selection" (nutzt defaultSummaryLength).
+
 ## Definition of Done
-
-**Activation Path (mandatory):**
-
-| Field | Value |
-|---|---|
-| Type | Floating-Menu plus Command-Palette |
-| Identifier | Floating-Menu-Eintrag "Summarize" (Sub-Menu Kurz/Mittel/Lang), Command-ID `vault-operator:summarize-selection` |
-| Where | Auf jeder Selection im Markdown-Editor (Edit-Mode und Source-Mode) |
-| How | Selection markieren -> Floating-Menu erscheint (aus FEAT-33-01) -> "Summarize" anklicken -> Sub-Menu oeffnet sich -> Laenge waehlen -> Preview-Block erscheint unter Selection mit drei Buttons "Replace selection", "Insert below", "Discard". Alternativ ueber Command-Palette "Vault Operator: Summarize selection" (nutzt defaultSummaryLength). |
 
 **Functional checklist:**
 

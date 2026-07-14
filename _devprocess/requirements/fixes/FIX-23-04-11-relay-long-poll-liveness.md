@@ -1,5 +1,9 @@
 # FIX-23-04-11: Relay-Latenz sprengt Perplexitys 15s-Timeout, stale pluginConnected parkt Requests 30s
 
+## Reasoned exception
+
+68 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-23-04-11
 > **Epic**: EPIC-23
 > **Feature**: FEAT-23-04

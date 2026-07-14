@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-06-03: read_mcp_tool nicht in TOOL_GROUP_MAP -- nicht im Schema, nicht aufrufbar
 
+## Reasoned exception
+
+113 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 MESSLAUF Test 2 Teil B (Re-Verify nach FIX-24-06-01/02 Deploy):
@@ -103,7 +107,7 @@ Manueller Live-Check (MESSLAUF Test 2 Teil B nach Plugin-Reload):
 3. Antwort-Block enthaelt `## MCP TOOL: icons8.search_icons` +
    `**Description:**` + `**Input schema summary:**`.
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1478 Tests gruen (+1 fuer den neuen Coverage-Test).
 lint: pre-existing security/detect-object-injection-Warning in

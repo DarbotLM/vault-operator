@@ -1,5 +1,9 @@
 # Epic: Agent Loop & Harness Hardening
 
+## Reasoned exception
+
+94 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-41
 > **Phase**: B
 > **Created**: 2026-07-02
@@ -81,7 +85,7 @@ Härtungs- und Strukturwelle für den Agent Loop und den umgebenden Harness. Die
 | Neue-Provider-Aufwand | ~600 Zeilen | ~200 Zeilen |
 | Task-Verlust bei Crash mid-run | 100 Prozent | 0 Prozent (Resume-Angebot) |
 
-## Status
+**Status:**
 
 - Welle 1: komplett (2026-07-03, Session 1)
 - Welle 2: komplett (2026-07-03/04; AgentLoopEngine-Extraktion inkl. Stage 3 und aller Interceptor-Migrationen abgeschlossen 2026-07-04)

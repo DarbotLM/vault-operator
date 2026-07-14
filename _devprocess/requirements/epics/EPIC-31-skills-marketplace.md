@@ -1,5 +1,9 @@
 # Epic: Skills-Marketplace (GitHub-basiert)
 
+## Reasoned exception
+
+60 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-31
 > **Feature Prefix**: FEAT-31-XX
 > **Business Alignment**: User-getrieben aus Session-Diskussion 2026-05-20.

@@ -1,5 +1,9 @@
 # ADR-75: Skill-Package-Architektur (Anthropic-kompatibel + Coordinator-Erweiterung)
 
+## Reasoned exception
+
+391 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-17
 **Deciders:** Sebastian Hanke
 **Bezug:** EPIC-22, BA-21, FEAT-22-01 / 2202 / 2203 / 2204

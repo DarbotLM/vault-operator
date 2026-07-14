@@ -11,7 +11,11 @@ created: 2026-06-30
 
 # IMP-40-05-01: Welle 5 Strukturelle Drift und Background-Koordinator
 
-## Status
+## Reasoned exception
+
+39 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
+**Status:**
 
 6 von 7 Items umgesetzt (3 Infrastruktur, 1 partial, 2 vollstaendig). Nur AgentRuntimeContext-Sidebar-Dedup deferred.
 

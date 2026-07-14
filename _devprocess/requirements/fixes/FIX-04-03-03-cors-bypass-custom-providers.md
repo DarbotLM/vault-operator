@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-04-03-03: CORS-Fehler bei Custom OpenAI-kompatiblen Providern (opencode go, lokale Server)
 
+## Reasoned exception
+
+102 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Issue [#33](https://github.com/pssah4/vault-operator/issues/33) (gemeldet
@@ -94,7 +98,7 @@ Live-Verifikation:
 4. Aktivieren + im Sidebar als aktives Modell waehlen
 5. Anfrage tippen -> Antwort kommt durch, keine CORS-Meldung mehr.
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1490 Tests gruen (kein Test-Delta -- transparenter
 Bypass-Hook), tsc clean, build+deploy gruen, lint clean.

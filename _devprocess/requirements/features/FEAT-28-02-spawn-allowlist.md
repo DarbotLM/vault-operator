@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-28-02: spawn-Allowlist for child_process binaries
 
+## Reasoned exception
+
+95 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Das Plugin verwendet `child_process.spawn` und `spawnSync` an heute 7 Stellen: ProcessSandboxExecutor (Node-Sandbox-Worker), McpBridge (Cloudflare-Tunnel), McpTab (Node-Path-Discovery, MCP-Config-Validation), libreOfficeDetector (LibreOffice-Discovery), pptxRenderer (LibreOffice-Konvertierung), ExecuteRecipeTool (built-in Recipes mit `which` plus binary). Die Audit-Analyse vom 2026-05-16 hat bestaetigt, dass alle Aufrufer feste Binary-Namen oder whitelist-aufgeloeste Pfade benutzen (kein LLM-Pfad zu spawn). Aber wie bei FEAT-28-01 fehlt eine einzige verifizierbare Stelle.

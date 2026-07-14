@@ -1,5 +1,9 @@
 # ADRs: PAS-1 – Local Skills
 
+## Reasoned exception
+
+338 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 Dieses Dokument enthält alle Architekturentscheidungen für PAS-1.
 Entscheidungen die erst in PAS-2 oder PAS-3 relevant werden, sind dort dokumentiert.
 

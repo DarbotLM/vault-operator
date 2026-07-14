@@ -15,6 +15,10 @@ related:
 
 # PLAN-08 -- Memory v2 Phase 4.5 Agent-Self Layer
 
+## Reasoned exception
+
+330 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Im Live-Test 2026-04-28 wurde die Self-Awareness-Luecke des Agents

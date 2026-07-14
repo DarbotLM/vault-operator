@@ -11,6 +11,10 @@ created: 2026-05-16
 
 # FIX-28-00-02: GitCheckpointService -- isomorphic-git haengt mit safeFs-Wrapper
 
+## Reasoned exception
+
+103 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach EPIC-28 (Commit `9ddec1a0`) blockt der Plugin-Startup beim Reload

@@ -1,5 +1,9 @@
 # IMP-19-19-01: Stufe-2 Klick startet Web-Pass direkt
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2
 **Feature-Bezug:** FEAT-19-19 (Stufe-2 Activity-Trigger plus Web-Search-Update-Pass), EPIC-19
 

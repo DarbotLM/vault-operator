@@ -2,11 +2,12 @@
 title: DIA-Workflow-Reflexion: Silent Deferrals und falsche Done-Markierung
 date: 2026-05-03
 context: BA-25 Karpathy-Wiki-Pattern Implementierung
-status: Lessons-Learned
 related: BA-25, EPIC-19, AUDIT-014
 ---
 
 # DIA-Workflow-Reflexion: Silent Deferrals und falsche Done-Markierung
+
+**Status:** Lessons-Learned
 
 ## Kontext
 

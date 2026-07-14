@@ -1,5 +1,9 @@
 # Epic: Skills-Konsolidierung und Plugin-as-Skill Reliability
 
+## Reasoned exception
+
+126 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-29
 > **Feature Prefix**: FEAT-29-XX
 > **Business Alignment**: User-getrieben aus Session-Diskussion 2026-05-20, kein dediziertes BA-Dokument. Schliessung der Plugin-Skill-Luecke von EPIC-22 und Daten-Ordner-Konsolidierung.

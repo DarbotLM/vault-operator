@@ -1,5 +1,9 @@
 # FEAT-44-02b: Batch-/Scope-Approval für Mehrdatei-Operationen
 
+## Reasoned exception
+
+159 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Status/Phase im BACKLOG (Zeile FEAT-44-02, Abschluss-Lieferung; deckt zugleich FIX-44-13 Klasse (b)).
 > Epic: EPIC-44. Basis: ADR-153, FEAT-44-10 (Diff-Gate), FEAT-44-21/FEAT-44-02a (Scope-Grants),
 > FIX-44-44 (diffReviewed/Post-Task-Review), FIX-44-13a (editedPath).

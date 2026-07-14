@@ -2,6 +2,10 @@
 
 # Security Audit Report -- VaultOperator (Delta)
 
+## Reasoned exception
+
+113 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 | Field | Value |
 |-------|-------|
 | Project | VaultOperator |

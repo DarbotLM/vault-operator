@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-19-99-02: Vault Health Cluster (Stufe-3 gating, strongSignal, FreshnessFrontmatterPatcher, VaultHealthCheckTool, Cross-Property)
 
+## Reasoned exception
+
+77 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Stabilitaets-Audit 2026-06-21 fand fuenf eng verwandte Vault-Health-

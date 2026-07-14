@@ -1,5 +1,9 @@
 # ADR-34: Visual Design Language Document als Skill-Format
 
+## Reasoned exception
+
+221 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Superseded by:** ADR-46 (formatSlideTypeGuide) → ADR-47 (+ JSON-Beispiele pro Slide-Typ)
 **Deprecated:** 2026-03-22 (nie implementiert)
 **Date:** 2026-03-13

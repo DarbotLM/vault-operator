@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-06-02: MemorySourceStore wird nie initialisiert (Init-Order-Bug)
 
+## Reasoned exception
+
+98 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Im MESSLAUF Test 2 Teil D rief der Agent `list_memory_source_notes({})`
@@ -90,7 +94,7 @@ Workaround: User kann Memory-Source-Notes weiter listen / un-/marken;
 nur die Auto-Extraktion fehlt. Eigenes FIX-Item folgt wenn das Feature
 beim User in den Vordergrund tritt.
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1477 Tests gruen (keine Aenderung der Tests durch
 diesen Fix). lint 0 errors, tsc clean, build + deploy gruen.

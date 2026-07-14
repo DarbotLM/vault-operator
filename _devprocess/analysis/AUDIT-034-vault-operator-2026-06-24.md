@@ -10,6 +10,10 @@ prior-audit: AUDIT-EPIC-33-2026-06-23
 
 # AUDIT-034 vault-operator full-codebase security review
 
+## Reasoned exception
+
+153 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## Audit summary
 
 ```
@@ -108,7 +112,7 @@ the workflow output at
 `/private/tmp/claude-501/-Users-sebastianhanke-projects-obsidian-agent/331c958e-1873-46d6-bf71-8322d764cf26/tasks/wgxuqsji5.output`
 and in the workflow run journal.
 
-## Status
+**Status:**
 
 | ID | Status |
 |---|---|

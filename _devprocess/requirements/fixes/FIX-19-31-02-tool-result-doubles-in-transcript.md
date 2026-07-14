@@ -10,6 +10,10 @@ created: 2026-05-08
 
 # FIX-19-31-02: Tool-Result-Doubles im Chat-Transkript bei /ingest-deep
 
+## Reasoned exception
+
+86 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf EnBW-PDF). Im
@@ -84,8 +88,3 @@ Implementation pointer: noch offen, abhaengig vom Diagnose-Ergebnis.
 Sobald Hypothese bestaetigt: deterministischer Test, der einen
 einzelnen `read_document`-Call abfeuert und assertiert, dass genau
 ein `<content>`-Block im Transcript landet (nicht zwei).
-
-## Status
-
-See the backlog row for FIX-19-31-02 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).

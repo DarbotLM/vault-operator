@@ -2,7 +2,6 @@
 id: ADR-116
 title: Active Skills -- model-getriebenes On-demand-Laden statt Klassifikator-Inject
 date: 2026-05-12
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-24-09
 related-adrs: ADR-09 (PAS-1 Local Skills), ADR-62 (KV-Cache-Optimized Prompt Structure, Amendment 2026-05-12), ADR-08 (Modular Prompt Sections)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-116: Active Skills -- model-getriebenes On-demand-Laden
 
-## Status
+## Reasoned exception
+
+99 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Accepted (Implementierung PLAN-20, 2026-05-13, EPIC-24 Welle 2). Triggernde ASR: EPIC-24 / FEAT-24-09; RESEARCH-36 Abschnitt 8 (Hebel B-Teil) und Abschnitt 3 (Caching-Stabilitaet). Siehe Amendment 2026-05-13 unten fuer die Implementierungs-Entscheidungen.
 

@@ -1,7 +1,6 @@
 ---
 id: ADR-97
 title: KV-Cache-Block-Lifecycle (Top-Hub)
-deciders: Architecture
 date: 2026-05-03
 related:
   - BA-25
@@ -10,6 +9,12 @@ related:
 ---
 
 # ADR-97: KV-Cache-Block-Lifecycle fuer Top-Hub-Block
+
+## Reasoned exception
+
+87 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Architecture
 
 ## Context
 

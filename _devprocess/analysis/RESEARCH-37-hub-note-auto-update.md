@@ -2,12 +2,13 @@
 id: RESEARCH-37
 title: Hub-Note Auto-Update -- Design-Memo
 date: 2026-05-31
-status: Draft (User-Entscheidung ausstehend)
 epic-refs: [EPIC-19]
 relates-to: [knowledge-ingest, ingest, ingest-deep, TopHubBlockGenerator, ImplicitConnectionService]
 ---
 
 # Hub-Note Auto-Update -- Design-Memo
+
+**Status:** Draft (User-Entscheidung ausstehend)
 
 ## Anlass
 

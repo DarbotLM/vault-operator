@@ -1,7 +1,6 @@
 ---
 id: SPIKE-001
 title: Cross-DB-Performance via JS-Layer-BFS (Sebastians reale 207MB knowledge.db)
-status: Green (mit Korrektur des ADR-80-Pfades)
 date: 2026-04-26
 related:
   - ADR-80-persistence-service-pattern.md
@@ -9,6 +8,8 @@ related:
 ---
 
 # SPIKE-001 -- Cross-DB-Performance
+
+**Status:** Green (mit Korrektur des ADR-80-Pfades)
 
 ## Ziel
 
@@ -61,6 +62,6 @@ Test-Run: `/tmp/spike-cross-db-jsbfs.mjs`. Skript bleibt im /tmp-Verzeichnis fue
 
 Bei Wachstum von 10k auf 100k Vectors: kb-Open-Zeit waechst linear (~1s vs 100ms). Cross-DB-JOIN waechst sub-linear durch Indizes. RAM-Footprint waechst linear (~7GB bei 100k Vectors). C3-Trigger: wenn knowledge.db ueber 1GB waechst, Performance-Profile re-validieren.
 
-## Status
+**Status:**
 
 **GREEN** -- ADR-80 Hauptidee bestaetigt (Cross-DB-Queries performant), nur Implementierungspfad geaendert (JS-Layer statt ATTACH).

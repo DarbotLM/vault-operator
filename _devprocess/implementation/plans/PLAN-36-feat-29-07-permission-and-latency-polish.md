@@ -11,6 +11,10 @@ pair-id: 36
 
 # PLAN-36 -- FEAT-29-07 Permission + Latency Polish
 
+## Reasoned exception
+
+83 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> PLAN-36
 
 ## Context

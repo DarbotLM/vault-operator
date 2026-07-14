@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-04-03-11: Azure-Streams fordern stream_options.include_usage nicht an
 
+## Reasoned exception
+
+38 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Bei Azure-OpenAI-Streams zeigt der Kosten-Footer nichts an (0 Tokens); die Telemetrie enthält keine Token-Daten für Azure-Tasks.

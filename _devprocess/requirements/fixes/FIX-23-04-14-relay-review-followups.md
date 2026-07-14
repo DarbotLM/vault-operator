@@ -1,5 +1,9 @@
 # FIX-23-04-14: Review-Follow-ups Relay-Long-Poll (Quota-Dauer, /health-Auth-Gate, CORS-Scope, Poll-Loop-Generation)
 
+## Reasoned exception
+
+67 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-23-04-14
 > **Epic**: EPIC-23
 > **Feature**: FEAT-23-04

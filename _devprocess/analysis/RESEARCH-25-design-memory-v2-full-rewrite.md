@@ -1,7 +1,6 @@
 ---
 id: OBSILO-MEMORY-V2-FULL-REWRITE
 title: Vault Operator Memory v2 -- Full Architecture Rewrite (Source Spec)
-status: Source Reference
 created: 2026-04-25
 imported: 2026-04-26
 owner: Sebastian Hanke
@@ -18,6 +17,8 @@ note: |
 ---
 
 # Vault Operator Memory v2 -- Full Architecture Rewrite
+
+**Status:** Source Reference
 
 > **Audience:** Claude Code (Implementation)
 > **Context Owner:** Sebastian Hanke

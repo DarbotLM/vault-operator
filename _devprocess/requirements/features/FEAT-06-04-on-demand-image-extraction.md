@@ -1,5 +1,9 @@
 # Feature: On-Demand Bild-Extraktion
 
+## Reasoned exception
+
+151 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-06-04
 > **Epic**: EPIC-06 - Files-to-Chat
 > **Priority**: P1-High

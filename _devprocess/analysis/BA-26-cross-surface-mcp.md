@@ -3,12 +3,13 @@ id: BA-26
 title: Cross-Surface AI Workflow via Vault Operator Remote MCP
 date: 2026-05-03
 scope: PoC
-status: Validated (PoC implemented, see Section 12 Implementation Mapping)
 related-bas: BA-24 (Unified Chat Memory v2)
 related-epics: EPIC-23 (Cross-Surface AI Workflow)
 ---
 
 # BA-26: Cross-Surface AI Workflow via Vault Operator Remote MCP
+
+**Status:** Validated (PoC implemented, see Section 12 Implementation Mapping)
 
 ## 1. Executive Summary
 

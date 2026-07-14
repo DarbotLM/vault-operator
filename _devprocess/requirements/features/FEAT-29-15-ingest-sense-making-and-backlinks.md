@@ -12,6 +12,10 @@ created: 2026-05-21
 
 # Feature: /ingest und /ingest-deep -- Sense-Making-Output mit Graph-Backlinks
 
+## Reasoned exception
+
+110 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-29-15
 > (status, phase, claim, last-change leben dort).
 

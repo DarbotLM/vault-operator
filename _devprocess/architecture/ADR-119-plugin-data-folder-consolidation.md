@@ -2,7 +2,6 @@
 id: ADR-119
 title: Plugin-Daten-Ordner-Konsolidierung auf einen kanonischen Pfad
 date: 2026-05-20
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: [ASR-29-01, ASR-29-02]
 feature-refs: [FEAT-29-01]
 related-adrs: [ADR-72]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-119: Plugin-Daten-Ordner-Konsolidierung auf einen kanonischen Pfad
+
+## Reasoned exception
+
+193 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

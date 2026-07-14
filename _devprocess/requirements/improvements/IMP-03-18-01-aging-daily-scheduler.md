@@ -10,6 +10,10 @@ created: 2026-05-03
 
 # IMP-03-18-01: AgingService Daily-Scheduler
 
+## Reasoned exception
+
+56 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Problem
 
 `AgingService.runAgingCycle()` ist in

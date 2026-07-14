@@ -12,6 +12,10 @@ depends-on: [FEAT-26-02, FEAT-26-03]
 
 # FEAT-26-04: Migration und Backwards-Compat
 
+## Reasoned exception
+
+93 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Beim ersten Plugin-Start nach Upgrade auf die EPIC-26-Version migriert das Plugin automatisch die bestehende `activeModels[]`-Konfiguration auf das neue Provider-Schema (`providers: ProviderConfig[]` mit `tierMapping`).

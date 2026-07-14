@@ -12,6 +12,10 @@ related:
 
 # Feature: Inference-Pass fuer Derives
 
+## Reasoned exception
+
+210 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID:** FEAT-03-24
 > **Epic:** [EPIC-03 Context, Memory & Scaling](../epics/EPIC-03-context-memory-scaling.md)
 > **Backlog ID:** Initiative Memory v2, E5-Empfehlung aus Supermemory-Differenzierungs-Diskussion 2026-04-26

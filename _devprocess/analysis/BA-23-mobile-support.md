@@ -1,7 +1,6 @@
 ---
 name: BA-23 Mobile Support
 description: Business Analysis fuer Mobile-Companion-Mode von Vault Operator. Zettelkasten-konforme Capture-und-Pre-Wire-Unterstuetzung auf iOS/Android mit Desktop-synchronisiertem Read-only-Index.
-status: Draft
 scope: MVP
 created: 2026-04-23
 created-by: /business-analysis
@@ -9,6 +8,8 @@ epic: EPIC-23 (proposed)
 ---
 
 # Business Analysis: Mobile Support fuer Vault Operator
+
+**Status:** Draft
 
 > **Scope:** MVP
 > **Created:** 2026-04-23

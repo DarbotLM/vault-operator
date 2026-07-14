@@ -1,5 +1,9 @@
 # IMP-41-02-03: Token-Bucket-RateLimiter pro Provider/Modell
 
+## Reasoned exception
+
+44 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-02-03
 > **Epic**: EPIC-41
 > **Welle**: 2 (P1)

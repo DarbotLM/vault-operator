@@ -1,5 +1,9 @@
 # FIX-11: ChatLink stampt ungueltiges Frontmatter (YAMLParseError)
 
+## Reasoned exception
+
+57 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig)
 **Datei:** `src/ui/AgentSidebarView.ts` (flushPendingChatLinks / finalizeConversation)
 **Feature:** Chat-Linking (ADR-22)

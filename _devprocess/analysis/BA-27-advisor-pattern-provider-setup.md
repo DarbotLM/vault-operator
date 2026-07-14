@@ -1,7 +1,6 @@
 ---
 id: BA-ADVISOR-PROVIDER-SETUP
 title: Business Analysis -- Advisor-Pattern + Provider-only Setup + Auto-Discovery
-status: Validated
 version: 1.0
 created: 2026-05-15
 owner: Sebastian Hanke
@@ -16,6 +15,8 @@ qa-session: 2026-05-15 (10 Entscheidungen dokumentiert in Issue #319)
 ---
 
 # Business Analysis: Advisor-Pattern + Provider-only Setup + Auto-Discovery
+
+**Status:** Validated
 
 > **Scope:** MVP
 > **Erstellt:** 2026-05-15

@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-42: EPIC-33 Inline-Editor-AI-Actions Implementation Plan
 
+## Reasoned exception
+
+278 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Backlog-Row: BACKLOG.md PLAN-42. Status/Phase/Commits dort. Source-Inputs: plan-context-epic-33.md, EPIC-33-Spec, 11 FEAT-Specs, 7 ADRs, BA, Research-Notiz.
 
 ## 1. Scope und Wellen-Schnitt

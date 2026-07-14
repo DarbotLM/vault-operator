@@ -10,6 +10,10 @@ created: 2026-06-22
 
 # FIX-03-27-08: searchWithAdjacency mit pathPrefix-Filter testen
 
+## Reasoned exception
+
+46 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FIX-03-27-08
 > (status, phase, claim, last-change live there).
 

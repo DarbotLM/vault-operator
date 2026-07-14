@@ -1,5 +1,9 @@
 # FEATURE: Agent Skill Mastery
 
+## Reasoned exception
+
+217 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Status**: Implemented
 **Priority**: High
 **Dependencies**: FEAT-02-04-local-skills (PAS-1), FEAT-03-04-memory-personalization, FEAT-03-01-semantic-index

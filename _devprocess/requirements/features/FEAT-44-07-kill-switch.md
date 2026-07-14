@@ -5,9 +5,9 @@
 
 ## Anforderung
 
-Es gab keinen Rueckweg aus einer permissiven Konfiguration ausser dem manuellen
-Zurueckdrehen jedes einzelnen Toggles, und keinen Modus, der unabhaengig von der
-Konfiguration jede Aktion fragen laesst. Zwei Teile:
+Es gab keinen Rückweg aus einer permissiven Konfiguration außer dem manuellen
+Zurückdrehen jedes einzelnen Toggles, und keinen Modus, der unabhängig von der
+Konfiguration jede Aktion fragen lässt. Zwei Teile:
 
 ### Teil (a): "Reset to default-deny" im Permissions-Tab
 
@@ -17,33 +17,33 @@ Ein Button, der nach einem Confirm-Modal:
    dieselbe Maschinerie wie `apply_preset`; Master aus, jede Kategorie aus),
 2. alle Session-Grants leert (`plugin.sessionApprovedGrants.clear()`),
 3. alle Run-Grants widerruft: die Run-Sets leben per Task in den Pipelines, der
-   Settings-Tab erreicht sie nicht direkt. Loesung: In-Memory-Epoch-Zaehler
+   Settings-Tab erreicht sie nicht direkt. Lösung: In-Memory-Epoch-Zähler
    `plugin.approvalRevocationEpoch`; jede Pipeline merkt sich den bei der letzten
-   Pruefung gesehenen Stand und leert ihr (geteiltes) Run-Set lazy beim naechsten
-   `checkApproval`, wenn der Zaehler gewandert ist.
+   Prüfung gesehenen Stand und leert ihr (geteiltes) Run-Set lazy beim nächsten
+   `checkApproval`, wenn der Zähler gewandert ist.
 
 ### Teil (b): "Always ask (paranoid mode)"
 
-Ein Laufzeit-Override: solange aktiv, fragt `checkApproval` fuer JEDEN Effekt ausser
-`read`/`ui`, unabhaengig von Config, Presets und Run-/Session-Grants. Der Check laeuft
-als ERSTES in `checkApproval` (direkt nach der Effekt-Aufloesung; unbekannte Tools
+Ein Laufzeit-Override: solange aktiv, fragt `checkApproval` für JEDEN Effekt außer
+`read`/`ui`, unabhängig von Config, Presets und Run-/Session-Grants. Der Check läuft
+als ERSTES in `checkApproval` (direkt nach der Effekt-Auflösung; unbekannte Tools
 fragen ohnehin fail-closed).
 
 **Persistenz-Entscheidung:** persistiert als einfaches Top-Level-Setting
-`paranoidMode: boolean` (Default `false`), NICHT in `autoApproval`. Begruendung:
+`paranoidMode: boolean` (Default `false`), NICHT in `autoApproval`. Begründung:
 
-- Ueberlebt den Reload. Ein Schutzschalter, der beim Neustart still abfaellt, waere
+- Überlebt den Reload. Ein Schutzschalter, der beim Neustart still abfällt, wäre
   eine Falle; genau das Szenario (misstrauischer Nutzer inspiziert einen fremden
-  Skill ueber mehrere Sessions) braucht Persistenz.
-- Ausserhalb von `autoApproval`, damit der Drift-Vertrag
-  (`autoApprovalConfigDrift.test.ts`) unberuehrt bleibt: der Override ist bewusst
+  Skill über mehrere Sessions) braucht Persistenz.
+- Außerhalb von `autoApproval`, damit der Drift-Vertrag
+  (`autoApprovalConfigDrift.test.ts`) unberührt bleibt: der Override ist bewusst
   KEINE Kategorie (kein EFFECT_POLICY-Key, kein Preset-Feld), sondern eine Klammer
   um alle Kategorien.
 
 **UI-Ehrlichkeit:** solange Paranoid aktiv ist, blendet die Approval-Karte die Buttons
 "Allow for this run" / "Allow this session" / "Always allow" aus und das Edit-Review
-bietet keine Scope-Buttons an; ein Button, dessen Grant nicht wirkt, waere eine Luege
-(gleiche Regel wie bei effectToPermKey/alwaysAsk). Zusaetzlich ignoriert `askOrDeny`
+bietet keine Scope-Buttons an; ein Button, dessen Grant nicht wirkt, wäre eine Lüge
+(gleiche Regel wie bei effectToPermKey/alwaysAsk). Zusätzlich ignoriert `askOrDeny`
 Grant-Flags defensiv, falls sie doch ankommen.
 
 ## Akzeptanzkriterien
@@ -53,7 +53,7 @@ Grant-Flags defensiv, falls sie doch ankommen.
 - Paranoid an: `rememberForRun`/`rememberForSession` schreiben keine Grants.
 - Reset-Button: `autoApproval` entspricht exakt `PRESETS.restrictive`, Session-Set leer,
   bestehende Run-Grants wirken nicht mehr (Epoch-Widerruf), Confirm-Modal davor.
-- Drift-Test unveraendert gruen (paranoidMode ist kein Kategorie-Key).
+- Drift-Test unverändert grün (paranoidMode ist kein Kategorie-Key).
 - i18n en + 8 Packs.
 
 ## Key Files

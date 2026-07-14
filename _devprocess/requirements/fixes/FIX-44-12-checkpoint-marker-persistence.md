@@ -21,9 +21,18 @@ Checkpoint-Marker im Chat verlieren nach einem Reload ihre Action-Buttons (Diff,
 3. **Expired-Rendering:** `renderExpiredCheckpointMarker` zeigt Icon + Label (Dateien, Zeit) aus den persistierten Daten, gedimmt (`checkpoint-marker-expired`), ohne Action-Buttons, mit i18n-Tooltip (`ui.checkpoint.snapshotExpired`) statt den Marker stillschweigend wegzulassen.
 4. **Tote Pfade:** die Kommentare der "tote Marker-Spans aus toolStepsHtml"-Hypothese korrigiert; der `.checkpoint-marker`-Strip bleibt als Schutz gegen Doppel-Render bei wiederholtem Rehydrieren.
 
+### Review-Nachbesserung (2026-07-14)
+
+Das adversariale Review fand eine Regression im Mixed-Task-Fall: endete ein Turn ohne Assistant-Text (Agent schreibt Dateien und stellt direkt eine Frage), wurde `turnCheckpoints` am askQuestion-Turnwechsel trotzdem unconditional zurückgesetzt, die Marker also nie persistiert. Hatte irgendeine ANDERE Message desselben Tasks Marker persistiert, schloss `persistedTasks` den Task vom Legacy-Anker aus: die Marker des textlosen Turns erschienen nach Reload NIRGENDS, obwohl das Shadow-Repo die Commits noch hatte (vor dem Fix zeigte der Legacy-Pfad sie an der letzten Bubble). Zwei Gegenmaßnahmen:
+
+1. **Persist-Seite:** der Reset von `turnCheckpoints` liegt jetzt im `if (accumulatedText)`-Block; ohne Text reiten die Marker zum nächsten `uiMessages.push` mit (Reload rendert sie dann an der nächsten Bubble statt gar nicht).
+2. **Read-Seite (Orphan-Fallback):** `planCheckpointMarkerRehydration` hängt Repo-Checkpoints eines persistierenden Tasks, die KEIN persistierter Marker referenziert, LIVE an die letzte Bubble des Tasks. Deckt auch den onComplete-Fall ohne Text und bereits gespeicherte Konversationen ab; nutzt nur die ohnehin gecachten Loads.
+
+Nebenbei (Review-Fund): `renderExpiredCheckpointMarker` und `renderCheckpointMarker` formatierten die Zeit mit hartkodiertem `'de-DE'`; beide nutzen jetzt die locale-neutrale Form `toLocaleTimeString([], ...)` wie alle übrigen Timestamps der Datei (EPIC-42, 9-Locale-UI).
+
 ## Grenzen (bewusst)
 
-- Turns ohne Assistant-Text pushen keine UiMessage (Bestandsverhalten); deren Marker sind weiterhin nur über den Legacy-Pfad rekonstruierbar, solange das Shadow-Repo sie kennt.
+- Marker eines textlosen Turns persistieren erst mit dem nächsten Push und rendern nach Reload an dieser (nächsten) Bubble; endet der Task komplett ohne Text, greift nur der Orphan-Fallback (letzte Bubble, solange das Shadow-Repo die Commits kennt).
 - Expired-Marker bieten keine Aktionen an: der Snapshot ist wirklich weg (Git-Objekte nach Ref-Prune unerreichbar), ein deaktivierter Button wäre die ehrliche Darstellung, ein aktiver eine Lüge.
 
 ## Akzeptanzkriterien
@@ -35,7 +44,7 @@ Checkpoint-Marker im Chat verlieren nach einem Reload ihre Action-Buttons (Diff,
 
 ## Tests
 
-`src/ui/__tests__/checkpointMarkerRehydration.test.ts` (TDD): Serialisierung, Live-Plan, Expired bei Prune/Fehler, Legacy-Anker, Loader-Caching, Messages ohne taskId.
+`src/ui/__tests__/checkpointMarkerRehydration.test.ts` (TDD): Serialisierung, Live-Plan, Expired bei Prune/Fehler, Legacy-Anker, Loader-Caching, Messages ohne taskId; seit 2026-07-14 zusätzlich der Orphan-Fallback (Mixed-Task, Anhängen nach persistierten Markern, kein Doppel-Load, Koexistenz mit Expired).
 
 ## Key Files
 

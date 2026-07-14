@@ -5984,3 +5984,29 @@ Anschließend Delta-Audit 2 über 3a1ee0ba..bdcc6352 (Review-Bot-Pass + Fix-Merg
 - **Verifikation:** Suite 4209 (4208 passed + 1 expected fail), Build + Deploy nach Nexus.
 
 **Release-Recommendation: GREEN** für den 3.2.2-Release-Zug (Version-Bump-Commit e758f7ca liegt bereits auf dev).
+
+---
+
+## security-audit (2026-07-14) -- EPIC-44 Approval-Governance Delta
+
+triage: AUDIT-VaultOperator-2026-07-14
+triage_kind: periodic-full
+scope: Delta seit 2026-07-08 (143 Commits, 184 src-Dateien, Schwerpunkt EPIC-44)
+
+**Phase:** Full-Codebase-Audit + Fix-Loop komplett. Report: `_devprocess/analysis/AUDIT-VaultOperator-2026-07-14.md` (Summary-Block dort, hier nicht wiederholt).
+
+**Kernbefund:** Governance-Asymmetrie im neuen Approval-System. Die Sandbox schützte die Config-Zone (configDir + Agent-Secrets) vollständig read+write, der Tool-Pipeline- und der MCP-Pfad nicht. Zwei unabhängige Audit-Agenten konvergierten auf dieselbe Wurzel. Der Fix zentralisiert die Deny-Zone in `IgnoreService.isIgnored` (case-insensitiv, read+write), sodass validatePaths, validateMcpVaultPath und die Sandbox sie erben.
+
+**Zwei adversariale Re-Audit-Runden gegen den eigenen Fix -- beide fanden echte Rest-Lücken:**
+- Runde 1 fand BYP-1 (HIGH): `PATH_INPUT_KEYS` war unvollständig, 8 Tools (ingest_*, create_*) führten Pfade unter source_path/output_path/source_uri und umgingen die Governance -> direkter ignore/protected-Bypass + latentes H-1/H-2-Re-Opening. Gefixt + `pathInputKeysCompleteness.test.ts` als Drift-Klammer.
+- Runde 2 fand BYP-5/6/7 (LOW-MEDIUM, NICHT configDir-eskalierbar): ingest_deep-Sink-Fehl-Registrierung, resolveOutputPath-TOCTOU, fehlender Pre-Write-Checkpoint. Gefixt (tool-lokale Guards + resolved-Path-Check + writeTargetPath-Erweiterung).
+
+**Unresolved P0/P1:** keine. Alle High (H-1/H-2/H-3, BYP-1) resolved und getestet. Die configDir/agent-secret Deny-Zone ist vollständig zu.
+
+**Architektur-Concern (SEC-20260714-BYP8, P2, L effort, Backlog):** Die Pfad-Governance sitzt im Pipeline-Pfad (validatePaths), nicht am Write-Sink. Ein Tool, das seinen Zielpfad aus einem nicht-pfadartig benannten Feld baut (wie ingest_deep aus `cluster`), entgeht dem namensbasierten Completeness-Test strukturell. Die nachhaltige Lösung ist ein isIgnored/isProtected-Guard an den zentralen Write-Sinks (writeBinaryToVault, OutputModeGenerator.vault.create). Kandidat für eine spätere `/architecture`-Runde. Nicht release-blockierend: die kritische configDir/Credential-Zone ist unabhängig davon vollständig geschützt; offen sind nur user-ignore-Zonen bei künftigen Tools.
+
+**Deferred (Backlog, nicht agent-erreichbar/Precondition-lastig):** SEC-20260714-L5 (Background-Jobs umgehen Pipeline), BYP-3 (Symlink ohne realpath). Bekannt-akzeptiert: SEC-20260705-L1 (Relay-Token-in-URL für externe AI-Clients).
+
+**Verifikation:** Volle Suite 4722 passed + 1 expected fail (451 Files), +9 Regressionstests, tsc clean. SCA: 0 von 325 npm-Findings runtime-exploitable (empirisch gegen die Build-Artefakte). Kein Branch-Wechsel (Audit read-only auf dev wegen der laufenden Doku-Änderungen im Working Tree).
+
+**Release-Recommendation: GREEN** für die release-kritischen Findings (configDir/Credential-Governance vollständig). Die Sink-basierte Härtung (BYP-8) ist ein Follow-up, kein Blocker. Empfehlung vor Release: /review-bot (User-getriggert, folgt).

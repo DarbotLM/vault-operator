@@ -66,3 +66,10 @@ FEAT-45-03: Responses-API-Support für den openai-Provider (Streaming, Tools, Re
 ## Tests (TDD, RED verifiziert: 18/18 failed vor Implementierung)
 
 `src/api/providers/__tests__/effort-tools-unsupported.test.ts` (18 Cases): Klassifikation (Live-Message, 4 Wortlaut-Varianten, Message-Fallback ohne Status, 3 Negativ-Abgrenzungen inkl. output-cap-Shadowing), Policy (one-shot, fail beim zweiten Mal, unabhängig vom output-cap-Budget), Store (learn+persist+inject, Boot-Reload, Caps+Flags side-by-side, Tamper-Rejection), Builder ('none' bei Flag+Tools, User-Effort ohne Tools, Regression unflagged, byte-identisch ohne User-Effort), End-to-End-Kette (klassifizierter 400 -> corrective retry -> learn -> Folge-Request baut mit 'none').
+
+## Nachtrag 2026-07-14: Zweiter Feldbefund, Fix unvollständig
+
+Problem: Der korrektive Retry lief, aber der zweite Request scheiterte identisch.
+Root Cause: Die Unterdrückung war an effortValid gekoppelt, griff also nur bei explizit gewähltem User-Effort. Ohne gewählten Effort senden wir kein Feld, der Server wendet für Reasoning-Modelle seinen eigenen non-none Default an und lehnt mit derselben Meldung ab.
+Kette: kein User-Effort -> effortValid=false -> suppressEffortForTools=false -> Retry-Request feldlos wie zuvor -> Server-Default-Effort -> identischer 400 -> Retry-Budget verbraucht -> Task-Abbruch.
+Fix: suppressEffortForTools von effortValid entkoppelt; bei gesetztem Flag und vorhandenen Tools wird IMMER das explizite 'none' gesendet, unabhängig vom User-Effort. Tests angepasst (der alte "byte-identical ohne User-Effort"-Test kodierte die falsche Annahme) plus zwei neue Regressions-Tests für ungeflaggte Modelle und den tool-losen Fall.

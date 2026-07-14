@@ -34,7 +34,11 @@ Batch zählt wie null. Der Batch geht als VIERTER Parameter an `onApprovalRequir
 
 - `ApprovalResult.approvedPaths` = nicht geskippte Entry-Pfade. Wird gegen die gezeigten
   Entries saniert und ohne gezeigten Batch komplett verworfen (eine Karte kann kein
-  Subset erfinden). Volle Zustimmung = Feld fehlt (voller geplanter Scope).
+  Subset erfinden). Volle Zustimmung vom Gate = Feld fehlt; die Pipeline füllt es dann
+  (FIX-44-56) mit der VOLLEN geplanten Entry-Menge auf: der Scope ist zur Gate-Zeit
+  gepinnt, ein Tool, das seine Ziele zur execute-Zeit neu selektiert, kann keine Dateien
+  schreiben, die die Karte nie gezeigt hat (State-Drift bei offener Karte: Nutzer-Edits,
+  Metadata-Cache-Refresh, paralleler Task seit EPIC-41).
 - `finalContent` wird bei Batch-Approvals verworfen: das Batch-Gate ist read-only, ein
   Einzeldatei-Write via safeNoteWrite würde execute überspringen und den Rest des
   Batches still fallen lassen.
@@ -42,6 +46,17 @@ Batch zählt wie null. Der Batch geht als VIERTER Parameter an `onApprovalRequir
   (`scopeOnly !== true`). Scope-Karten zählen NICHT als diff-reviewed; das
   Post-Task-Review bleibt dort die Diff-Fläche (onUnreviewedWrite feuert).
 - Subset-Transport: `ToolExecutionContext.approvedBatchPaths: ReadonlySet<string>`.
+
+**Diff-Batch-Cap (FIX-44-54).** Die Obergrenze für reviewbare Diff-Batches
+(`MAX_BATCH_DIFF_ENTRIES = 100`) lebt als Contract-Konstante in `editPreview.ts` und wird
+von der PIPELINE durchgesetzt: ein Diff-Batch über dem Cap wird VOR dem Callback zu
+scopeOnly degradiert (Pfade bleiben, before/after werden geleert). Damit ist, was das
+Gate anbietet, identisch mit dem, was die Pipeline für `diffReviewed` wertet. Vorher lag
+der Cap nur in der UI: die Sidebar degradierte still zur Scope-Karte, die Pipeline
+stempelte die Approval trotzdem als diff-reviewed und unterdrückte das Post-Task-Review
+für Writes, die niemand gesehen hatte (latent, weil restore_checkpoint bei 50 selbst
+degradiert; der nächste Batch-Producer hätte die Lücke real gemacht). Der UI-Check
+bleibt als Defence-in-depth und importiert dieselbe Konstante.
 
 **UI (`AgentSidebarView`, `EditReviewPanel/Modal`).**
 
@@ -78,9 +93,27 @@ Dateien keine Snapshot-Inhalte mehr (Scope-Liste statt Diffs); die Karten-Liste 
   wäre schlechter als die Namens-Karte. previewBatch liefert null.
 - ingest_deep auf PDF mit `pdfStrategy=markdown-mirror`: der Mirror-Dateiname entsteht
   zur Laufzeit; null.
-- vault_health_check honoriert kein approvedBatchPaths-Subset: die Scope-Karte ist
-  all-or-nothing, ein Subset erreicht das Tool nie. Sollte die Karte später Checkboxen
-  bekommen, brauchen die drei Fix-Methoden einen targetFilter-Parameter.
+- ingest_document/ingest_deep ignorieren die volle approvedBatchPaths-Menge (all-or-nothing,
+  kein Re-Select zur execute-Zeit im relevanten Umfang); der verbleibende State-Drift dort
+  ist die dokumentierte Klasse-(c)-Grenze.
+
+**Scope-Pinning vault_health_check (FIX-44-56, ersetzt die frühere Grenze).** Die drei
+Fix-Methoden (`fixMissingBacklinks`, `cleanupInvalidBacklinks`, `fixCategoryMismatches`)
+haben jetzt den in der Spec antizipierten optionalen `targetFilter: ReadonlySet<string>`.
+Das Tool reicht `context.approvedBatchPaths` (seit FIX-44-56 auch bei voller Zustimmung
+die geplante Menge) als Filter durch: Ziele außerhalb des approbierten Plans werden
+übersprungen, ebenso ein Ziel, dessen Branch-Entscheidung zur execute-Zeit auf eine
+NICHT geplante `<Name>-Backlinks.base`-Anlage gedriftet ist. Die Reparatur schreibt
+beweisbar nur, was die Karte gezeigt hat. Das Repair-Modal (eigene Consent-Fläche) ruft
+ohne Filter auf und behält die volle Selektion.
+
+**Scope-Grant-Exemption (FIX-44-55).** Die Repair-Actions (`fix_backlinks`, `cleanup`,
+`fix_categories`) sind input-konditional von Run-/Session-Grants ausgenommen (analog
+plugin-api read/write): ein gebankter vault-change-Grant (z. B. aus einer
+Ordner-Anlage) approvte die Massen-Reparatur vorher in checkApproval, previewBatch lief
+nie und die Scope-Karte erschien nie. Jetzt fragt jede Massen-Reparatur mit eigener
+Scope-Karte nach; das read-only `check` bleibt grant-gedeckt. Blast-Radius-Parität mit
+restore_checkpoint/extract_zip (SCOPE_GRANT_EXEMPT_TOOLS).
 
 ## Akzeptanzkriterien (alle per Test gepinnt)
 
@@ -98,6 +131,17 @@ Dateien keine Snapshot-Inhalte mehr (Scope-Liste statt Diffs); die Karten-Liste 
   unveränderten Inhalt (EditReviewPanel.test.ts).
 - decideBatchApproval-Mapping (batchApprovalDecision.test.ts).
 - i18n: 11 neue Keys in en + 8 Packs, Paritäts- und Stil-Gates grün.
+- FIX-44-54: Diff-Batch über dem Cap erreicht den Callback als scopeOnly (Inhalte geleert),
+  zählt NICHT als diff-reviewed (onUnreviewedWrite feuert); Batch AM Cap behält Diffs und
+  zählt (batchApproval.test.ts).
+- FIX-44-55: Run- und Session-Grant für vault-change decken `check`, aber keine der drei
+  Repair-Actions (runScopedApproval.test.ts, sessionScopedApproval.test.ts,
+  batchApproval.test.ts).
+- FIX-44-56: volle Batch-Zustimmung liefert die GANZE geplante Menge als
+  approvedBatchPaths (batchApproval.test.ts); targetFilter pinnt die drei Fix-Methoden
+  gegen State-Drift inkl. ungeplanter Base-Anlage, ohne Filter volle Selektion
+  (VaultHealthService.planRepair.test.ts); execute reicht approvedBatchPaths als Filter
+  durch (vaultHealthPreviewGate.test.ts).
 
 ## Key Files
 

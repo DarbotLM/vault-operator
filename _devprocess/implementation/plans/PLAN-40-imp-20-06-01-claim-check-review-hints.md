@@ -11,11 +11,11 @@ pair-id: null
 
 # PLAN-40: Claim Check + Review Hints
 
+## Reasoned exception
+
+184 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 Implementation plan for IMP-20-06-01. Four build waves, TDD by default per CLAUDE.md. Each wave deploys end-to-end before the next starts (build + test + deploy after every step).
-
-## Status
-
-Draft -> Active when Wave 1 implementation begins.
 
 ## Scope reminder
 

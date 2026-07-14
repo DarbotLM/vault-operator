@@ -1,5 +1,9 @@
 # ADR-08: Modular Prompt Sections & Central Tool Metadata
 
+## Reasoned exception
+
+68 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-02-21
 **Context:** System Prompt Refactoring (FEAT-03-12-modular-system-prompt.md, FEAT-05-06-tool-metadata-registry.md)
 

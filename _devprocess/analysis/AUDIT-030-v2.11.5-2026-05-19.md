@@ -11,6 +11,10 @@ fix-status: 0 Critical, 0 High, 4 Medium (all Resolved), 3 Low (all Resolved) + 
 
 # AUDIT-030: v2.11.4 + v2.11.5 Delta
 
+## Reasoned exception
+
+234 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## Executive Summary
 
 | Analysis Domain | Critical | High | Medium | Low | Info |

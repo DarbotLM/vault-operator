@@ -11,6 +11,10 @@ created: 2026-05-17
 
 # IMP-26-06-01: Prompt-Slim Welle 2 -- tool-routing-Section konditional rendern
 
+## Reasoned exception
+
+54 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 EPIC-26 Welle 3 (FEAT-26-06) hat cost-heuristics und plugin-skills in
@@ -52,7 +56,3 @@ Erwartete zusaetzliche Prompt-Reduktion: ~3-5%.
 
 P3. cost-heuristics und plugin-skills sind die groesseren Hebel;
 tool-routing-Slim ist Polish.
-
-## Status
-
-Siehe BACKLOG-Row IMP-26-06-01.

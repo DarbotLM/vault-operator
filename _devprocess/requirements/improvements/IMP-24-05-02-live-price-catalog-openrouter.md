@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # IMP-24-05-02: Live-Preiskatalog über OpenRouter als Best-Guess für alle Modelle
 
+## Reasoned exception
+
+40 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Description
 
 Die Kostenanzeige bezieht Modellpreise künftig primär aus dem öffentlichen OpenRouter-Katalog (`/v1/models`, ohne API-Key abrufbar) statt nur aus der statischen PRICING-Tabelle. Die Tabelle bleibt als Offline- und Fallback-Quelle bestehen.

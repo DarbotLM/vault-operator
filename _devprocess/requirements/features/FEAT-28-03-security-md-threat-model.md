@@ -12,6 +12,10 @@ depends-on: [FEAT-28-01, FEAT-28-02]
 
 # FEAT-28-03: SECURITY.md threat model for plugin reviewer
 
+## Reasoned exception
+
+84 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Heute hat das Repository keine zentrale Security-Dokumentation, die ein Obsidian-Community-Maintainer in einem Review konsultieren koennte. Die Behavior-Findings des Scanners (Direct Filesystem Access, Shell Execution, Vault Enumeration, Clipboard Access, Dynamic Code Execution) sind durch Funktion gerechtfertigt, aber diese Rechtfertigung steht nirgends an einer einzigen Stelle. README hat seit v2.11.1 einen kurzen "Local capabilities"-Abschnitt, aber das ist Marketing-Sprache, kein Threat-Model.

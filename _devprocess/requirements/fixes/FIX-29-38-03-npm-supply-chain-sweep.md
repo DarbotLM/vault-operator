@@ -12,6 +12,10 @@ created: 2026-06-26
 
 # FIX-29-38-03: npm-audit Supply-Chain Sweep
 
+## Reasoned exception
+
+41 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 `npm audit` meldete 152 Advisories, davon 6 critical und 4 high.

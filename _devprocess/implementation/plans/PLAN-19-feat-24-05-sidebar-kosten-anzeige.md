@@ -13,6 +13,10 @@ pair-id: sebastian-opus-4-7
 
 # PLAN-19: FEAT-24-05 — Sidebar cost / token / cache-hit display
 
+## Reasoned exception
+
+66 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 <!-- Backlog row carries status/phase/SHAs: grep "PLAN-19" _devprocess/context/BACKLOG.md -->
 
 ## Context

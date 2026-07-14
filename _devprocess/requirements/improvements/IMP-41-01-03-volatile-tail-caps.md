@@ -1,5 +1,9 @@
 # IMP-41-01-03: Volatile-Tail-Caps für alle System-Prompt-Sektionen
 
+## Reasoned exception
+
+46 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-01-03
 > **Epic**: EPIC-41
 > **Welle**: 1 (P0)

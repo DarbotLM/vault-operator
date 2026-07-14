@@ -11,6 +11,10 @@ created: 2026-05-17
 
 # IMP-26-03-01: OAuth-Sign-In inline in ProvidersTab (replace legacy-ModelsTab redirect)
 
+## Reasoned exception
+
+56 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 EPIC-26 Welle 2 (PLAN-25) hat den ProvidersTab als Provider-zentrierte
@@ -54,7 +58,3 @@ Funktional aequivalent zum heutigen Pfad, aber Tab-Sprung entfaellt.
 - Keine Regression auf den Legacy-Pfad (User mit alten Configs
   funktionieren weiterhin).
 - Test: Manueller PKCE-Sign-In-Flow von Scratch.
-
-## Status
-
-Siehe BACKLOG-Row IMP-26-03-01.

@@ -1,5 +1,9 @@
 # FEATURE: Multi-Agent (new_task)
 
+## Reasoned exception
+
+84 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Source:** `src/core/tools/agent/NewTaskTool.ts`, `src/core/AgentTask.ts`
 
 ## Summary

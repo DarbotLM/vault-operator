@@ -10,6 +10,10 @@ created: 2026-05-03
 
 # IMP-03-18-02: DriftEventBus Subscriber in ExtractionQueue
 
+## Reasoned exception
+
+52 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Problem
 
 Der `DriftEventBus`

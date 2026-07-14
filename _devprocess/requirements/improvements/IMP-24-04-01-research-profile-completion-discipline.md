@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # IMP-24-04-01: research-Profile Completion-Disziplin -- Subagent liefert Meta statt Inhalt
 
+## Reasoned exception
+
+97 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 MESSLAUF Test 3 Aktion A (Live, 2026-05-13):
@@ -83,7 +87,7 @@ Plus optional ein konkretes Anti-Pattern Beispiel im Prompt:
   Antwort steht in der Subtask-Summary komplett da.
 - SC-3: Cost pro Run < $0.80 (vs aktuell $1.59 mit Doppel-Suche).
 
-## Status
+**Status:**
 
 Done 2026-05-13. roleDefinition in `subagent-profiles.ts` umformuliert
 (11 neue/aenderte Zeilen): explizite Forderung dass attempt_completion

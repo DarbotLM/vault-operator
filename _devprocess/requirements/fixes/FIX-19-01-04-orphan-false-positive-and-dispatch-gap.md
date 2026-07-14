@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-04, Three live-test defects after FIX-19-01-03
 
+## Reasoned exception
+
+73 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptoms (user repro 2026-06-20)
 
 1. **Orphan-move was semantically wrong.** Notes that had outgoing frontmatter edges (e.g. `Notes/Malte Lantin.md` with `Themen: [[Software Engineering ...]]`) got moved to `Inbox/Orphans/`. The user expected only truly isolated notes to land there.

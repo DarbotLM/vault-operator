@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-25: EPIC-26 Welle 2 -- Provider-only Settings UI + Migration
 
+## Reasoned exception
+
+153 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Scope dieses Plans
 
 Welle 2 baut auf der Welle-1-Engine (PLAN-24) auf und liefert das User-sichtbare Setup:

@@ -1,5 +1,9 @@
 # BUG-024: FastPath planner JSON parse fails -- recipe aborts mid-task
 
+## Reasoned exception
+
+62 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P2
 > **Epic:** EPIC-18 / ADR-61 (Fast Path Execution)
 > **Date:** 2026-04-19

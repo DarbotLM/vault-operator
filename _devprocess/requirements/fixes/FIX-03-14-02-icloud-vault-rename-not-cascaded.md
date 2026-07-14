@@ -17,6 +17,10 @@ related:
 
 # BUG-030 -- iCloud-Vault Rename nicht cascadiert
 
+## Reasoned exception
+
+189 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Problem
 
 Auf einem iCloud-resident Vault (Sebastians Setup:

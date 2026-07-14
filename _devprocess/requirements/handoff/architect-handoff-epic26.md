@@ -3,7 +3,6 @@ id: architect-handoff-epic26
 title: Architect Handoff -- EPIC-26
 date: 2026-05-15
 epic: EPIC-26
-status: Open
 related:
   - _devprocess/analysis/BA-27-advisor-pattern-provider-setup.md
   - _devprocess/requirements/epics/EPIC-26-advisor-pattern-provider-setup.md
@@ -17,6 +16,8 @@ github-issue: 319
 ---
 
 # Architect Handoff -- EPIC-26: Advisor-Pattern + Provider-only Setup + Auto-Discovery
+
+**Status:** Open
 
 ## Zusammenfassung für den Architekten
 

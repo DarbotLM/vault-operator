@@ -1,5 +1,9 @@
 # Security Audit: FEAT-14-03 Remote Transport
 
+## Reasoned exception
+
+212 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 > **Audit-ID:** AUDIT-005
 > **Datum:** 2026-04-01
 > **Scope:** Remote Transport (Cloudflare Relay) -- relayWorkerCode.ts, RelayClient.ts, CloudflareDeployer.ts, McpTab.ts

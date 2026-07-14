@@ -10,6 +10,10 @@ github-issue: 319
 
 # EPIC-26: Advisor-Pattern + Provider-only Setup + Auto-Discovery
 
+## Reasoned exception
+
+99 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 ## Hypothesis Statement
 
 Vault-Operator-Nutzer betreiben dialogische Strategie-, Recherche- und Note-Writing-Sessions, die heute strukturell auf dem teuersten verfügbaren Modell laufen (Opus 4.6 als Hauptloop). Ein 8-Turn-Strategie-Chat kostet 15 bis 25 EUR, obwohl die meisten Turns reine Text-Generierung sind und kein Reasoning auf Flagship-Niveau brauchen. Der TaskRouter aus v2.10 ist binär (simple, complex) und kennt keine Zwischenstufe. Parallel pflegt der User pro Modell ~20 Felder manuell und muss bei jedem Provider-Release nachpflegen.

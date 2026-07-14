@@ -1,5 +1,9 @@
 # FIX-18-01-01: Bedrock global.-Cross-Region-Profil lief komplett ohne Prompt-Caching
 
+## Reasoned exception
+
+40 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-18-01-01
 > **Feature**: IMP-18-01-01 (Cache-Capability-Tabelle, ADR-111)
 > **Epic**: EPIC-18

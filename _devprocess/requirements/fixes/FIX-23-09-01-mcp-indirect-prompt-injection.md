@@ -9,6 +9,10 @@ created: 2026-06-20
 
 # FIX-23-09-01: MCP indirect prompt injection + soul.md leak
 
+## Reasoned exception
+
+74 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 GitHub issue [#46](https://github.com/pssah4/vault-operator/issues/46): ein User von Vault Operator auf Claude Desktop bekam vom Client den Hinweis, dass im MCP-Output verdaechtige Anweisungen ankommen. Konkret im ersten Tool-Response:

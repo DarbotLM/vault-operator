@@ -12,6 +12,10 @@ depends-on: [FEAT-32-01]
 
 # FEAT-32-02: Stigmergy-Pinned-Sequence Direct Promotion
 
+## Reasoned exception
+
+102 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Phase 2 des Stigmergy-Vertrags. Schliesst die Beweiskette von einer Stigmergy-Pinned-Sequenz ueber das Episode-Recording bis zur Recipe-Promotion. Vier zusammengehoerige Aenderungen:

@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-08: Skills im Floating-Menu (User Skills und Plugin Skills als Inline-Actions)
 
+## Reasoned exception
+
+219 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-33-08
 > (status, phase, claim, last-change leben dort).
 
@@ -142,14 +146,14 @@ Das ist der Architektur-Hebel des Vault Operator gegenueber Cursor und Continue 
 
 ---
 
+## Activation Path
+
+- Type: Skill-Capability + Floating-Menu-Eintrag (pro eligible Skill ein Eintrag, plus Submenu bei Overflow)
+- Identifier: Manifest-Flag `inline_action_eligible: true`; im Menu sichtbarer Skill-Name aus Manifest-`name`
+- Where: Floating-Menu nach Text-Selektion im Markdown-Editor (FEAT-33-01-Pfad); zusaetzlich Command-Palette-Eintrag `Vault Operator: Run skill {name} on selection`
+- How: User aktiviert Skill in Settings (FEAT-33-01-Surface, per-Skill-Toggle). Bei nicht-eligible Skills ist der Toggle disabled mit Hover-Hint "Skill manifest does not declare inline-action-eligible".
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type**: Skill-Capability + Floating-Menu-Eintrag (pro eligible Skill ein Eintrag, plus Submenu bei Overflow)
-- **Identifier**: Manifest-Flag `inline_action_eligible: true`; im Menu sichtbarer Skill-Name aus Manifest-`name`
-- **Where**: Floating-Menu nach Text-Selektion im Markdown-Editor (FEAT-33-01-Pfad); zusaetzlich Command-Palette-Eintrag `Vault Operator: Run skill {name} on selection`
-- **How**: User aktiviert Skill in Settings (FEAT-33-01-Surface, per-Skill-Toggle). Bei nicht-eligible Skills ist der Toggle disabled mit Hover-Hint "Skill manifest does not declare inline-action-eligible".
 
 ### Functional
 

@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-24-05-01: Preistabelle in ModelPricing.ts veraltet und teilweise grob falsch
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Die Kostenanzeige im Chat-Footer (und die Telemetrie in tasks.jsonl) weist für mehrere Modelle falsche EUR-Beträge aus: Opus-Tasks erscheinen 3x zu teuer, o3-Tasks 30x zu teuer, Fable-5-Tasks über 3x zu billig.

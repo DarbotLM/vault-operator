@@ -1,5 +1,9 @@
 # BUG-023: Externalise cleanup fails with EPERM on iCloud-synced vaults
 
+## Reasoned exception
+
+66 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P2
 > **Epic:** EPIC-18 (Token-Kostenreduktion / ADR-63 Context Externalization)
 > **Date:** 2026-04-19

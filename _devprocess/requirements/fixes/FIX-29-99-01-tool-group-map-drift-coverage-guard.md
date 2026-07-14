@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-29-99-01: TOOL_GROUP_MAP drift strukturell schliessen
 
+## Reasoned exception
+
+81 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Stabilitaets-Audit 2026-06-21 hat acht Tools identifiziert, die im

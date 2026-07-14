@@ -11,6 +11,10 @@ pair-id: epic-29-welle-4-c
 
 # PLAN-32 -- Skill-Versionierung mit Snapshot und Restore
 
+## Reasoned exception
+
+149 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 FEAT-29-09 baut ein Sicherheitsnetz fuer Skill-Aenderungen. Heute kann der skill-creator iterieren, der User manuell editieren, oder ein zukuenftiger Skill-Translator (FEAT-29-08) konvertieren -- jede Aenderung uebersrhreibt die vorherige Version unwiderruflich. Das laesst User vorsichtig sein und blockt Experimentieren.

@@ -1,5 +1,9 @@
 # Epic: Website-Dokumentation & Roadmap
 
+## Reasoned exception
+
+65 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-17
 > **Business Alignment**: _devprocess/analysis/BA-10-website-documentation.md
 > **Scope**: MVP

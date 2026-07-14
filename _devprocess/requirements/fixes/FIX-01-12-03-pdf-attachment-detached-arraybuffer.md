@@ -10,6 +10,10 @@ created: 2026-07-07
 
 # FIX-01-12-03: PDF-Attachment auto-save wirft "Cannot perform Construct on a detached ArrayBuffer"
 
+## Reasoned exception
+
+82 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User-Report 2026-07-07: Beim Anhängen einer externen PDF im Chat erscheint die Notice

@@ -11,6 +11,10 @@ created: 2026-05-19
 
 # FIX-28-00-03: iCloud-Sync stalls Obsidian Mobile when the vault contains the plugin
 
+## Reasoned exception
+
+98 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User mounted an iCloud-backed Obsidian vault (`NexusOS` under

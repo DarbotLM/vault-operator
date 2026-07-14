@@ -10,6 +10,10 @@ created: 2026-05-03
 
 # FIX-03-23-01: FEAT-03-23 falsch auf Done -- Onboarding-Memory-Step + Coach-Marks fehlen
 
+## Reasoned exception
+
+62 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 FEAT-03-23 "Memory-UX, Onboarding und Settings-Migration" ist im

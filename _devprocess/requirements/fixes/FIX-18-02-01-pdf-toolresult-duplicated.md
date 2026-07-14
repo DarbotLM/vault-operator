@@ -11,6 +11,10 @@ issue: https://github.com/pssah4/vault-operator-dev/issues/62
 
 # FIX-18-02-01: PDF tool_result mehrfach im Hauptkontext, Context Externalization (ADR-63) greift bei PDF-Attachments nicht
 
+## Reasoned exception
+
+97 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf
@@ -91,11 +95,6 @@ ContextExternalizer-Pass enthaelt der Hauptkontext nur drei
 Externalize-Refs (z. B. `[externalised: tmp/.../pdf-xyz.bin]`),
 keine Inline-Bloecke. Plus separate Assertion: byte-identische
 Tool-Results sharen denselben Externalize-Pfad (Hash-Dedupe).
-
-## Status
-
-See the backlog row for FIX-18-02-01 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).
 
 ## Tracking
 

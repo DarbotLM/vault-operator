@@ -10,6 +10,10 @@ created: 2026-05-10
 
 # FIX-19-28-05: AttachmentHandler.clear() laeuft vor setAttachmentTexts (Lifecycle-Bug)
 
+## Reasoned exception
+
+181 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P0 (Skill-Design `/ingest-deep` ist solange unerfuellbar wie der Bug existiert; jeder Live-Test mit PDF-Attachment scheitert in Turn 1)
 **Feature-Bezug:** FEAT-19-28 (Source-Position-Marker), FEAT-19-31 (Skill-Suite), EPIC-19
 **Verwandt:** FIX-19-28-02 (gleiche Beobachtung, falsche Diagnose: ging von "Turn 2+" aus, real ist es Turn 1)

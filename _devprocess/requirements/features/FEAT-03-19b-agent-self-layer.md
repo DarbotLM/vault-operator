@@ -13,6 +13,10 @@ related:
 
 # Feature: Agent-Self Layer (Soul, Capabilities, Self-Awareness)
 
+## Reasoned exception
+
+151 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID:** FEAT-03-19b
 > **Epic:** [EPIC-03 Context, Memory & Scaling](../epics/EPIC-03-context-memory-scaling.md)
 > **Backlog ID:** Initiative Memory v2, Phase 4.5 (vor Phase 5)

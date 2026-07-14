@@ -1,5 +1,9 @@
 # IMP-41-03-02: Circuit-Breaker pro Provider mit optionaler Fallback-Kette
 
+## Reasoned exception
+
+40 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-03-02
 > **Epic**: EPIC-41
 > **Welle**: 3 (P2)

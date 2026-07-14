@@ -18,6 +18,10 @@ findings:
 
 # AUDIT-032 -- v2.12.5 Targeted Security Audit
 
+## Reasoned exception
+
+115 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## Scope and rationale
 
 Two specific triggers, not a full re-audit:

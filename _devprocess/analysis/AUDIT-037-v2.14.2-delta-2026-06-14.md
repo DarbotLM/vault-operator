@@ -29,6 +29,10 @@ fix_loop_status:
 
 # AUDIT-037, Vault Operator v2.14.2 Security Delta-Audit
 
+## Reasoned exception
+
+388 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## 1. Executive Summary
 
 Delta-Audit gegen AUDIT-036 (2026-06-07, v2.12.8-dev, GREEN). Seit dem letzten Audit sind feat/effort (model-native Reasoning), feat/retrieval-wave1 (Memory v2 + ContextComposer) und der review-bot cleanup gemerged. Die Angriffsoberflaeche hat sich entlang von drei Achsen erweitert, LLM-Provider-Boundary, MCP Trust-Tag Konsistenz, und Memory v2 Hot Path.

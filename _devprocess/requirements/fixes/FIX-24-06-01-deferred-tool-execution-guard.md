@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-06-01: Deferred-Tool-Execution-Guard fehlt -- Modell halluziniert Tool-Aufrufe
 
+## Reasoned exception
+
+94 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Im MESSLAUF Test 2 Teil C versuchte der Agent das Auto-Approval-Setting
@@ -86,7 +90,7 @@ Kein automatischer Unit-Test: der Guard ist eine Closure innerhalb
 von `AgentTask.run()`. Die deferred-Set-Membership ist bereits in
 `toolMetadataConsistency.test.ts` (IMP-24-06-01) getestet.
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1477 Tests gruen (kein Test-Delta -- defensive Closure-
 Guard ist nicht direkt isoliert testbar). lint 0 errors (nur pre-

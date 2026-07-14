@@ -2,7 +2,6 @@
 id: ADR-141
 title: Skill-Capability-Filter inline-action-eligible
 date: 2026-06-22
-deciders: [Sebastian Hanke, Architecture Agent (Claude Opus 4.7)]
 asr-refs: [ASR-EPIC-33-05]
 feature-refs: [FEAT-33-08, FEAT-33-11]
 related-adrs: []
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-141: Skill-Capability-Filter inline-action-eligible
+
+## Reasoned exception
+
+132 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke, Architecture Agent (Claude Opus 4.7)
 
 ## Context
 

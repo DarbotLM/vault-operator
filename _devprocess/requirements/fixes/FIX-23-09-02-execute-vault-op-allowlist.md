@@ -9,6 +9,10 @@ created: 2026-06-20
 
 # FIX-23-09-02: execute_vault_op deny-list expansion
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 In GitHub-Issue [#46](https://github.com/pssah4/vault-operator/issues/46) flaggte der MCP-Client zusaetzlich zu FIX-23-09-01 die Tool-Liste von `execute_vault_op`:

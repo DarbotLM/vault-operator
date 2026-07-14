@@ -1,5 +1,9 @@
 # BUG-016: Memory-Extractor und Context-Prefix-Generator retry-spammen bei permanenten Provider-Errors
 
+## Reasoned exception
+
+69 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2 (war Kandidat fuer Wave 1, verschoben; Wave 2 resolved)
 **Datei:** `src/core/memory/ExtractionQueue.ts`, `src/core/semantic/SemanticIndexService.ts`
 **Feature-Bezug:** EPIC-03 (Memory & Context), EPIC-15 (Knowledge Layer)

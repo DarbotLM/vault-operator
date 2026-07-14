@@ -10,6 +10,10 @@ created: 2026-05-03
 
 # FIX-03-25-01: FEAT-03-25 falsch auf Done -- VaultMemorySourceService fehlt komplett
 
+## Reasoned exception
+
+63 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 FEAT-03-25 "Vault-Note-zu-Fact-Extraction" stand im Backlog auf

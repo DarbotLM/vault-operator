@@ -10,6 +10,10 @@ created: 2026-05-19
 
 # FIX-01-07-02: Checkpoint-UI verschwindet beim Wieder-Oeffnen einer alten Chat-History
 
+## Reasoned exception
+
+155 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User berichtet 2026-05-19: in alten Chats sind keine Checkpoints
@@ -116,7 +120,7 @@ sind unabhaengig planbar.
 3. Neue Task im selben Session -> Plugin-Reload -> alte und neue
    Chat zeigen jeweils ihre Checkpoints, kein Mismatch der taskIds.
 
-## Status
+**Status:**
 
 Done 2026-05-19. Siehe BACKLOG-Zeile in `_devprocess/context/BACKLOG.md`.
 

@@ -12,6 +12,10 @@ depends-on: [FEAT-26-02]
 
 # FEAT-26-01: Advisor-Pattern Engine
 
+## Reasoned exception
+
+85 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Der Hauptloop des Agenten läuft per Default auf dem mid-Tier-Modell des aktiven Providers (typisch Sonnet 4.6). Wenn der Agent eine schwierige Synthese, Architektur-Vergleich oder kreative Eskalation benötigt, ruft er auf eigene Initiative das neue Built-In-Tool `consult_flagship` mit einem Pflicht-Schema (problem, relevant_context, failed_attempts, constraints). Das Tool spawnt einen Subagenten auf dem flagship-Tier-Modell mit hartem 3000-Token-Budget, gibt nur Text zurück und kostet einen einzelnen Flagship-Call statt einen Loop-weiten Modell-Wechsel.

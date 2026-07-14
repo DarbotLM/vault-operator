@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-17: FIX-19-28-05 Attachment-Lifecycle im Sidebar
 
+## Reasoned exception
+
+97 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 Dieser Plan setzt ADR-112 um. Reihenfolge: Tests RED -> Tool aendern -> Caller aendern -> Tests GREEN -> Build/Deploy -> Live-Test (Sebastian).
 
 ## Tasks

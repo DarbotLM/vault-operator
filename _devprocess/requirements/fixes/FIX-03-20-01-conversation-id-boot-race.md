@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-03-20-01: Send vor ConversationStore-Init -- Chat wird nie in die History gespeichert
 
+## Reasoned exception
+
+43 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Eine Konversation, deren erste Nachricht während des Plugin-Boots gesendet wurde, taucht nie in der Chat-History auf, obwohl die Response vollständig ankam. Alle Save-Aufrufe (onComplete, onClose, Auto-Save) laufen still ins Leere.

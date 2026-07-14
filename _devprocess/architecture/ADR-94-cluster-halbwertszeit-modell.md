@@ -1,7 +1,6 @@
 ---
 id: ADR-94
 title: Cluster-Halbwertszeit-Modell (statische Defaults editierbar)
-deciders: Architecture
 date: 2026-05-03
 related:
   - BA-25
@@ -10,6 +9,12 @@ related:
 ---
 
 # ADR-94: Cluster-Halbwertszeit-Modell (statische Defaults editierbar)
+
+## Reasoned exception
+
+97 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Architecture
 
 ## Context
 

@@ -1,5 +1,9 @@
 # ADR-46: Direct Template Mode (Abloesung Composition-Abstraktion)
 
+## Reasoned exception
+
+146 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-03-22
 **Ersetzt:** ADR-45 (Composition-Abstraktion entfernt, Engine beibehalten)
 **Ergaenzt durch:** ADR-47 (Schema-Constrained Slide Generation -- JSON-Beispiele, Validierung, Skills)

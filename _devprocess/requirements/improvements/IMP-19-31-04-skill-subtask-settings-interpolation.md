@@ -1,5 +1,9 @@
 # IMP-19-31-04: Skill-Subtasks erhalten Settings-Werte nicht (Interpolations-Lücke)
 
+## Reasoned exception
+
+57 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Priorität:** P2 (Fund aus Review-Workflow 2026-07-08, Simulation-Lens)
 **Feature-Bezug:** FEAT-19-31 (Skill-Suite), EPIC-19
 **Verwandt:** IMP-19-31-01 (führte die Settings ein), IMP-19-31-03 (Skill-Text-Mitigation)

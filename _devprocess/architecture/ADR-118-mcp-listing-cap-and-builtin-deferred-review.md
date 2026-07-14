@@ -2,7 +2,6 @@
 id: ADR-118
 title: MCP-Tool-Listing-Cap, read_mcp_tool, und Built-in deferred-Review
 date: 2026-05-13
-deciders: Sebastian + Coding-Agent
 related-features: FEAT-24-06
 related-adrs: ADR-08 (Modular Prompt Sections & Central Tool Metadata), ADR-53 (MCP Server Architecture), ADR-62 (KV-Cache-Optimized Prompt Structure, Amendment 2026-05-12), ADR-116 (Active Skills on-demand)
 related-imps: []
@@ -11,7 +10,13 @@ supersedes: ADR-117
 
 # ADR-118: MCP-Tool-Listing-Cap, read_mcp_tool, und Built-in deferred-Review
 
-## Status
+## Reasoned exception
+
+245 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Coding-Agent
+
+**Status:**
 
 Accepted (Codebase-Reconciliation-Pass 2026-05-13, im /coding fuer FEAT-24-06).
 Supersediert ADR-117. Vorgaenger-Review:

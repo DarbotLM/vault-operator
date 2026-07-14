@@ -1,5 +1,9 @@
 # BUG-018: Agent nutzt built-in `create_excalidraw` statt Excalidraw-Plugin (Plugin-Routing-Regression)
 
+## Reasoned exception
+
+82 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P0 (User-Kernfeature, Plugin-Discovery / VaultDNA)
 **Datei:** `src/core/tools/vault/CreateExcalidrawTool.ts` (Tool-Description),
 `src/core/skills/SkillRegistry.ts` (Plugin-Routing-Hinweise im System-Prompt)

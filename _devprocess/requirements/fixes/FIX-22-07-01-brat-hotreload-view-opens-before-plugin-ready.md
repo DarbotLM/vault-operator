@@ -1,5 +1,9 @@
 # BUG-026: Sidebar view crashes during BRAT hot-reload (opens before doLoad)
 
+## Reasoned exception
+
+96 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P0 (all sidebar UI broken after BRAT update)
 > **Epic:** EPIC-04 (Chat UX) / FEAT-22-08 (BRAT rebuild survive)
 > **Date:** 2026-04-19

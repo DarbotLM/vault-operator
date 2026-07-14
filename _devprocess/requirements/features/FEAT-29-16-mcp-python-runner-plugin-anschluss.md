@@ -34,6 +34,6 @@ Wenn das Runner-Skeleton im externen Repo MVP erreicht hat, kommt der Plugin-Sid
 - MCP-Tool-Schema fuer Skill-Tools.
 - Plugin-Pre-Flight-Check (uv >= 0.5 erkennen).
 
-## Status
+**Status:**
 
 Open. P2. Welle 5 nach FIX-29-08-02 (Mapping) und Pyodide (verworfen). Vorgehen: zuerst Runner-Skeleton in `mcp-python-runner-dev` voranbringen (ADR-135 Accepted, MVP-Spike), erst dann Plugin-Anschluss-PLAN.

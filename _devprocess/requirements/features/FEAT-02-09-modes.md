@@ -1,5 +1,9 @@
 # FEATURE: Modes
 
+## Reasoned exception
+
+133 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-02-09.
 > Code pointer: ARCHITECTURE.map concept `mode-service` and
 > `modes-builtin` (run `grep "mode" src/ARCHITECTURE.map`).

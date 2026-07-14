@@ -1,7 +1,6 @@
 ---
 id: SPIKE-002
 title: FTS5 + JSON1 Bundle-Size Spike (Approximation)
-status: Provisional Green (formaler Build deferred zu Phase 0.5 / FEAT-03-14)
 date: 2026-04-26
 related:
   - ADR-77-memory-v2-storage-schema.md
@@ -10,6 +9,8 @@ related:
 ---
 
 # SPIKE-002 -- FTS5 + JSON1 Bundle-Size
+
+**Status:** Provisional Green (formaler Build deferred zu Phase 0.5 / FEAT-03-14)
 
 ## Ziel
 

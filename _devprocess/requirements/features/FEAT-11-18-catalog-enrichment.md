@@ -1,5 +1,9 @@
 # FEAT-11-18: Catalog-Enrichment (special_role, group_id, vollstaendige Beispiele)
 
+## Reasoned exception
+
+158 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Epic:** EPIC-11 - Office Document Quality
 **Priority:** P1-High
 **Effort:** S (1-2 Tage)

@@ -2,7 +2,6 @@
 id: ADR-144
 title: Telemetrie-Hook fuer Inline-Actions
 date: 2026-06-22
-deciders: [Sebastian Hanke, Architecture Agent (Claude Opus 4.7)]
 asr-refs: []
 feature-refs: [FEAT-33-01, FEAT-33-03, FEAT-33-09, FEAT-33-10]
 related-adrs: [ADR-61, ADR-62]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-144: Telemetrie-Hook fuer Inline-Actions
+
+## Reasoned exception
+
+136 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke, Architecture Agent (Claude Opus 4.7)
 
 ## Context
 

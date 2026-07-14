@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-32-03: Memory v2 Robustheit + Skill-Discovery Timeout + Cache-Anchor
 
+## Reasoned exception
+
+92 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Phase 3 des Stigmergy-Vertrags. Schliesst die Robustheits-Findings aus dem Audit-Workflow, die zwar nicht direkt am Stigmergy-Vertrag haengen aber im gleichen Code-Pfad liegen und unabhaengig deploybar sind. Fuenf Aenderungen:

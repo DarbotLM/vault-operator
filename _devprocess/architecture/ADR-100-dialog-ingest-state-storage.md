@@ -1,7 +1,6 @@
 ---
 id: ADR-100
 title: Dialog-Ingest-State-Storage (ingest_session-Tabelle)
-deciders: Architecture
 date: 2026-05-03
 related:
   - BA-25
@@ -9,6 +8,12 @@ related:
 ---
 
 # ADR-100: Dialog-Ingest-State-Storage (ingest_session-Tabelle)
+
+## Reasoned exception
+
+98 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Architecture
 
 ## Context
 

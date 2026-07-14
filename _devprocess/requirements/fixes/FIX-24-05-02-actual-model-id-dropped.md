@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-24-05-02: actualModelId und routingMode im Sidebar-onUsage-Callback verworfen
 
+## Reasoned exception
+
+39 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Wenn der TaskRouter einen Task auf das Helper-Modell (z.B. Haiku) routet, zeigt der Kosten-Footer die Tokens zu den Raten des konfigurierten Main-Modells an (Faktor 3 bis 15 zu teuer). Die Telemetrie persistiert ebenfalls die falsche modelId.

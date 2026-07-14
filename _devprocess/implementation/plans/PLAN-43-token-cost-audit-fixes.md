@@ -11,6 +11,10 @@ status: Done
 
 # PLAN-43: Token-Kosten-Audit Fix-Welle
 
+## Reasoned exception
+
+62 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 Quelle: Kosten-Audit vom 2026-07-02 (Multi-Agent-Workflow, 14 Agents, alle
 Findings adversarial gegen Code und offizielle Preislisten verifiziert).
 Branch: `fix/token-cost-audit`. TDD-first (Bugfixes immer test-first).

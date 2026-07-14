@@ -12,6 +12,10 @@ depends-on: [FEAT-23-01]
 
 # FEAT-23-05: update_memory V1-Deprecation + Migrations-Helper
 
+## Reasoned exception
+
+97 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Das bestehende `update_memory`-MCP-Tool schreibt heute in

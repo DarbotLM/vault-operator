@@ -13,6 +13,10 @@ pair-id: sebastian-opus-4-7
 
 # PLAN-18: EPIC-24 Welle 1
 
+## Reasoned exception
+
+263 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 <!-- Backlog row carries status/phase/claim/SHAs: grep "PLAN-18" _devprocess/context/BACKLOG.md -->
 
 ## Kontext

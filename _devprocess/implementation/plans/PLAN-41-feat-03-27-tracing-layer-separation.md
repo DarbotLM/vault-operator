@@ -10,6 +10,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-41: FEAT-03-27 Tracing-Layer-Trennung in der KnowledgeDB
 
+## Reasoned exception
+
+205 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Backlog row in `_devprocess/context/BACKLOG.md` (Status, Phase, Commit-SHAs).
 > TDD-Mode aktiv (globale Default-Regel, CLAUDE.md Abschnitt D).
 

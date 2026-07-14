@@ -7,6 +7,10 @@ depends-on: [FEAT-00-21-001, FEAT-00-21-002, FEAT-00-21-003]
 
 # ADR-88: ChatGPT OAuth Provider Architecture
 
+## Reasoned exception
+
+231 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-28
 **Deciders:** Sebastian Hanke
 

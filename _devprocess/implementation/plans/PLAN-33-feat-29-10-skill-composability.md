@@ -11,6 +11,10 @@ pair-id: epic-29-welle-4-d
 
 # PLAN-33 -- Skill-Composability mit Context-Frame-Isolation
 
+## Reasoned exception
+
+134 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Bisher arbeiten Skills voneinander isoliert. Ein User-Workflow ("Wochenreport") muss alle Schritte in einer monolithischen SKILL.md packen oder der Agent springt zwischen Skills hin- und her ohne expliziten Trace. EPIC-22's Coordinator-Pattern hat das Konzept skizziert aber nicht systematisch verankert.

@@ -11,6 +11,10 @@ priority: P1
 
 # FIX-23-04-01: Perplexity MCP-Connect schlaegt mit "Unexpected content type" fehl
 
+## Reasoned exception
+
+95 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Sebastian versucht das Vault Operator Remote MCP in Perplexity einzubinden

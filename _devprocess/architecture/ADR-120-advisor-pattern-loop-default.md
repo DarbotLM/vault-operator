@@ -2,7 +2,6 @@
 id: ADR-120
 title: Advisor-Pattern als Loop-Default statt Multi-Tier-Routing
 date: 2026-05-15
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-26-01
 related-adrs: ADR-11 (Multi-Provider API Architecture), ADR-113 (Subagent-Delegation), ADR-115 (Helper-Modell-Routing)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-120: Advisor-Pattern als Loop-Default
 
-## Status
+## Reasoned exception
+
+133 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-15, EPIC-26 Welle 1).
 Triggernde ASR: EPIC-26 / FEAT-26-01; BA-27 Sektion 4.4 JTBD-1 und JTBD-2.

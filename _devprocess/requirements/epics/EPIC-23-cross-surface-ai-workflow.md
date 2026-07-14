@@ -7,6 +7,10 @@ related-bas: BA-26
 
 # EPIC-23: Cross-Surface AI Workflow
 
+## Reasoned exception
+
+86 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 ## Hypothesis Statement
 
 Sebastian arbeitet taeglich mit ChatGPT, Claude.ai, Claude Code und

@@ -1,5 +1,9 @@
 # FEATURE: Chat-Linking
 
+## Reasoned exception
+
+186 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Branch:** chat-linking (gemergt in dev)
 **ADR:** [ADR-22](../../architecture/ADR-22-chat-linking.md)
 

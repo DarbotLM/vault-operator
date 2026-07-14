@@ -2,7 +2,6 @@
 id: ADR-131
 title: VO-Selektor-Vorrang vor Stigmergy-Suggestion
 date: 2026-06-07
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: []
 feature-refs: [FEAT-32-01]
 related-adrs: [ADR-130, ADR-061, ADR-062]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-131: VO-Selektor-Vorrang vor Stigmergy-Suggestion
+
+## Reasoned exception
+
+118 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

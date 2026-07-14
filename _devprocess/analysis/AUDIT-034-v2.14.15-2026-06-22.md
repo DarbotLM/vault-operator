@@ -20,6 +20,10 @@ findings:
 
 # AUDIT-034 -- Vault Operator v2.14.15 Full Security Audit
 
+## Reasoned exception
+
+731 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 ## Scope and rationale
 
 This audit covers the delta from v2.12.6 (last targeted clean line in AUDIT-033, 2026-05-30) to v2.14.15 (current release on dev, 2026-06-21). The delta contains Retrieval Wave 1 (Opener-Excerpt, weighted RRF, batched reranker, graph verb labels), Memory v2 Phase 6 (HistoryDB + HistoryIndexer + search_history), EPIC-32 Stigmergy integration (StigmergyAdapter, precedenceResolver, Pinned-Sequence Direct Promotion), the plan_presentation + create_pptx pipeline maturity (Template + Adhoc modes), reasoning-effort steering across all default providers (Anthropic, OpenAI, Bedrock, OpenRouter, Codex OAuth, Kilo Gateway, GitHub Copilot), Bedrock extended thinking via budget_tokens, plus a string of FIX items including FIX-04-03-07 (ThinkingBlock passback), FIX-01-07-03 (Editor-View cache write coherence), and several provider corrections.

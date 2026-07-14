@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-28-01: safeFs Wrapper with path allowlist
 
+## Reasoned exception
+
+87 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Heute ist jeder direkte `fs.*`-Aufruf im Plugin verstreut auf 15+ Stellen (KnowledgeDB, SemanticIndex, WriterLock, SnapshotJob, MultiFileAtomicCommit, GitCheckpointService, Office-Renderer, GlobalFileService, MCP-Token, OAuth-Storage, Migrate-Folder, runtimeWorker, McpTab, McpBridge, ProcessSandboxExecutor). Die Pfade sind ueberall plugin-internal hart vorgegeben, aber es gibt keine zentrale Stelle, an der ein Maintainer das verifizieren kann. Ein Reviewer muesste jede der 15+ Call-Sites einzeln nachvollziehen.

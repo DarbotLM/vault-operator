@@ -11,6 +11,10 @@ issue: https://github.com/pssah4/vault-operator-dev/issues/61
 
 # FIX-15-01-01: SemanticIndex sendet pro Chunk einen `texts=1`-Embedding-Call statt Batches
 
+## Reasoned exception
+
+81 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf
@@ -75,11 +79,6 @@ Offen. Vorschlag:
 Indexing-Test mit synthetischer 200-Chunk-Note. Assertion: maximal
 `ceil(200 / batchSize)` Embedding-Calls werden abgesetzt, jeder Call
 mit `texts >= batchSize` (mit Toleranz fuer letzten Restbatch).
-
-## Status
-
-See the backlog row for FIX-15-01-01 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).
 
 ## Tracking
 

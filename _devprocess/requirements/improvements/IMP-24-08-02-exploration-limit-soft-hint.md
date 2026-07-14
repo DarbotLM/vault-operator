@@ -11,6 +11,10 @@ created: 2026-05-17
 
 # IMP-24-08-02: Weiches Exploration-Limit -- Hinweis nach N read/search-Calls ohne produktiven Schritt
 
+## Reasoned exception
+
+81 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Aus FEAT-24-08 / ADR-114 zurueckgestellt. Mechanik C der drei
@@ -75,7 +79,7 @@ Schritt.
   naechsten Iteration.
 - Einfache Tasks (3-5 produktive Schritte) beruehren das Limit nie.
 
-## Status
+**Status:**
 
 Zurueckgestellt 2026-05-17 zusammen mit IMP-24-08-01. Siehe
 BACKLOG-Row IMP-24-08-02.

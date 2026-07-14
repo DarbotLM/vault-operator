@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-13-02-01: Kilo Gateway verschluckt Tool-Calls bei finish_reason="stop"/"length"
 
+## Reasoned exception
+
+57 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused, 9 angles): KiloGateway-Provider streamt Tool-Calls korrekt in den Accumulator, beendet die Schleife aber ohne Post-Loop-Flush. Bei finish_reason="stop" oder "length" werden alle akkumulierten Tool-Calls stillschweigend verworfen. Der Agent sieht text-only Output und behandelt die Antwort als final, ohne das vom Modell beabsichtigte Tool je auszufuehren.

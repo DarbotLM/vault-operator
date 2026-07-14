@@ -11,6 +11,10 @@ pair-id: epic-29-welle-3
 
 # PLAN-29 -- Welle 3 (Discovery + Notice-Capture)
 
+## Reasoned exception
+
+135 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Bundled-Plan fuer Welle 3 weil die zwei Features eng zusammenhaengen: Discovery liefert die Plugin-Commands, Notice-Capture deckt deren tatsaechliche Ausfuehrung sichtbar. Beide nutzen denselben Code-Pfad (`execute_command`, `app.commands.executeCommandById`, `app.plugins`).

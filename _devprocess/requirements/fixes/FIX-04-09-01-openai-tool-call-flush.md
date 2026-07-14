@@ -1,5 +1,9 @@
 # BUG-013: OpenAI Provider verschluckt Tool-Calls bei finish_reason="stop"
 
+## Reasoned exception
+
+69 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig, blockiert OpenRouter-Modelle wie gpt-oss-120b)
 **Datei:** `src/api/providers/openai.ts` (Streaming-Loop)
 **Feature-Bezug:** FEAT-04-09 (OpenAI-kompatible Streaming Tool-Call Robustheit) in EPIC-04

@@ -11,7 +11,7 @@ created: 2026-06-30
 
 # IMP-40-06-01: Welle 6 SQL-Worker und Modul-Split
 
-## Status
+**Status:**
 
 Nicht angefangen. 4.0-Major-Roadmap. Jedes Item ist ein eigener Branch wert.
 

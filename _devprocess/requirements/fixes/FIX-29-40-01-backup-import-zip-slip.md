@@ -12,6 +12,10 @@ created: 2026-06-30
 
 # FIX-29-40-01: Backup-Import Zip-Slip in BackupTab.doImport
 
+## Reasoned exception
+
+38 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 AUDIT-040 H-1 (CWE-22 / OWASP A01). Ein praeparierter Backup-ZIP konnte ueber `fileEntry.path` (verbatim aus dem Manifest) `vault.adapter.writeBinary(fullPath, data)` mit beliebigem `fullPath` auf der Festplatte aufrufen. Schutzpattern `isDangerousPath` existierte in [SkillPackageImporter.ts](../../../src/core/skills/SkillPackageImporter.ts) bereits, war im Backup-Pfad aber nicht wiederverwendet.

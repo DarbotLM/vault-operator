@@ -18,6 +18,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-10: Optional Per-Action-Model-Pin (Power-User-Override)
 
+## Reasoned exception
+
+152 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Power-User koennen pro Inline-Action ein Modell pinnen, das den Settings-Snapshot aus dem Main-Chat fuer genau diese Action ueberschreibt. Default bleibt der Settings-Reuse aus FEAT-33-01: ohne Pin laeuft jede Action mit dem aktuell im Main-Chat aktiven Modell. Ein gepinnter Modell-Override gilt persistent, bis der Pin geloest wird. Reasoning-Parameter wie Thinking-Budget oder Effort-Stufe folgen dem gepinnten Modell, nicht dem Main-Chat-Setup.
@@ -85,14 +89,14 @@ We know we are successful when zwischen 10 und 30 Prozent der Beta-User mindeste
 2. Wie wird der Pin-Indikator im Floating-Menu visuell geloest, ohne den Action-Label-Platz zu sprengen? Badge, Icon, Tooltip?
 3. Soll Pin-Setzen einen Provider-Switch ausloesen koennen, wenn das gepinnte Modell zu einem anderen Provider gehoert als der Main-Chat-Default?
 
+## Activation Path
+
+- Type: Settings-Surface plus visueller Pin-Indikator im Floating-Menu
+- Identifier: "Pin model for this action"-Dropdown pro Action in Plugin-Settings, Pin-Badge im Floating-Menu
+- Where: Plugin-Settings-Tab unter dem FEAT-33-01-Inline-Actions-Bereich (Dropdown pro Action plus Reset-Option); Pin-Badge im Floating-Menu rechts neben dem Action-Label
+- How: Power-User oeffnet Plugin-Settings, scrollt zum Inline-Actions-Bereich, waehlt pro Action ein Modell aus dem Dropdown (Default-Option "Use main chat setting"). Beim naechsten Action-Trigger zeigt das Floating-Menu fuer gepinnte Actions einen Badge mit dem gepinnten Modell-Namen. Action laeuft mit Pin-Modell statt Main-Chat-Modell.
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type:** Settings-Surface plus visueller Pin-Indikator im Floating-Menu
-- **Identifier:** "Pin model for this action"-Dropdown pro Action in Plugin-Settings, Pin-Badge im Floating-Menu
-- **Where:** Plugin-Settings-Tab unter dem FEAT-33-01-Inline-Actions-Bereich (Dropdown pro Action plus Reset-Option); Pin-Badge im Floating-Menu rechts neben dem Action-Label
-- **How:** Power-User oeffnet Plugin-Settings, scrollt zum Inline-Actions-Bereich, waehlt pro Action ein Modell aus dem Dropdown (Default-Option "Use main chat setting"). Beim naechsten Action-Trigger zeigt das Floating-Menu fuer gepinnte Actions einen Badge mit dem gepinnten Modell-Namen. Action laeuft mit Pin-Modell statt Main-Chat-Modell.
 
 ### Functional checklist
 

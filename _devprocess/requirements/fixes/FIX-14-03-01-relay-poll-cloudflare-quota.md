@@ -12,6 +12,10 @@ commit: 3be9eca
 
 # FIX-14-03-01: Relay-Poll laeuft endlos in Backoff weil Cloudflare Worker mit HTTP 429 + Errorcode 1027 antwortet
 
+## Reasoned exception
+
+92 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach erfolgreichem `Connected to relay` beim Plugin-Start failt jeder
@@ -90,8 +94,3 @@ Smoke-Check `curl -I https://obsilo-relay.se-hanke.workers.dev/poll`
 mit gueltigem Bearer Token muss `200 OK` liefern, nicht `429`. Plus
 Plugin-Konsole muss nach erstem `Connected to relay` keine
 `Poll failed`-Warnings ueber 5 Minuten produzieren.
-
-## Status
-
-See the backlog row for FIX-14-03-01 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).

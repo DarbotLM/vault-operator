@@ -1,5 +1,9 @@
 # Epic: Chat-Linking (Provenienz & Nachvollziehbarkeit)
 
+## Reasoned exception
+
+73 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-07
 > **Phase**: F
 > **Business Alignment**: _devprocess/analysis/BA-01-chat-linking.md

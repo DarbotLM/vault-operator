@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-26-02-01: OpenRouter-Preise pro Token treffen auf Schwellen pro 1M Tokens
 
+## Reasoned exception
+
+44 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Die pricing-basierte Tier-Klassifikation (Stufe 2 des Tier-Klassifikators) liefert für reale OpenRouter-Daten praktisch immer 'fast', auch für teure Flagship-Modelle. Das autoTier und damit das tierMapping können falsch belegt werden, sobald die Pattern-Stufe nicht greift.

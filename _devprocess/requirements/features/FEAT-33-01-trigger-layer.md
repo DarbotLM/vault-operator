@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # Feature: Trigger-Layer (Floating-Menu + Hotkey + Command-Palette)
 
+## Reasoned exception
+
+252 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-33-01
 > (status, phase, claim, last-change live there).
 
@@ -157,18 +161,14 @@ Das triggerContext-Objekt buendelt die fuer alle EPIC-33-Actions benoetigten Ein
 
 ---
 
+## Activation Path
+
+- Type: Compound (Floating-Menu plus Hotkey plus Command-Palette)
+- Identifier: `vault-operator:open-inline-ai-menu` (Command-ID), Hotkey-Default `Cmd+K` (macOS) / `Ctrl+K` (Win/Linux), Floating-Menu auto-aktiviert bei Selection
+- Where: Aktiver Markdown-View, sowohl Source- als auch Live-Mode; Command-Palette unter "Vault Operator: Open inline AI menu"
+- How: User markiert Text im Editor; Floating-Menu erscheint am Cursor (sofern Settings `floatingMenuEnabled = true`), ODER User drueckt Hotkey, ODER User oeffnet Command-Palette und sucht "Vault Operator: Open inline AI menu"; Trigger-Resolver buendelt triggerContext-Objekt (Selection-Text, Editor-Mode, Cursor-Position, Note-Pfad, Settings-Snapshot); Action-Menu erscheint mit den konfigurierten EPIC-33-Actions; Auswahl einer Action dispatcht den triggerContext an den jeweiligen Action-Handler
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type:** Compound (Floating-Menu plus Hotkey plus Command-Palette)
-- **Identifier:** `vault-operator:open-inline-ai-menu` (Command-ID), Hotkey-Default `Cmd+K` (macOS) / `Ctrl+K` (Win/Linux), Floating-Menu auto-aktiviert bei Selection
-- **Where:** Aktiver Markdown-View, sowohl Source- als auch Live-Mode; Command-Palette unter "Vault Operator: Open inline AI menu"
-- **How:**
-  1. User markiert Text im Editor
-  2. Floating-Menu erscheint am Cursor (sofern Settings `floatingMenuEnabled = true`), ODER User drueckt Hotkey, ODER User oeffnet Command-Palette und sucht "Vault Operator: Open inline AI menu"
-  3. Trigger-Resolver buendelt triggerContext-Objekt (Selection-Text, Editor-Mode, Cursor-Position, Note-Pfad, Settings-Snapshot)
-  4. Action-Menu erscheint mit den konfigurierten EPIC-33-Actions; Auswahl einer Action dispatcht den triggerContext an den jeweiligen Action-Handler
 
 ### Functional
 

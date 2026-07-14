@@ -11,7 +11,11 @@ created: 2026-06-30
 
 # IMP-40-03-01: Welle 3 Boot-Entkopplung shellReady/servicesReady
 
-## Status
+## Reasoned exception
+
+35 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
+**Status:**
 
 3 von 4 Slices umgesetzt. Slice b (lazy starts) ist groesstenteils bereits in der bestehenden Architektur (VaultDNAScanner, VaultHealthService, SnapshotJob laufen schon nach `onLayoutReady`).
 

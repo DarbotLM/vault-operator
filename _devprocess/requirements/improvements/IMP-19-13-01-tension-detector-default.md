@@ -1,5 +1,9 @@
 # IMP-19-13-01: TensionDetector default-instanziiert im Produktpfad
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2
 **Feature-Bezug:** FEAT-19-13 (Tension-Detection beim Deep-Ingest), EPIC-19
 

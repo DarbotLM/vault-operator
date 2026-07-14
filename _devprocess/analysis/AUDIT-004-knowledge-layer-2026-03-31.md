@@ -1,5 +1,9 @@
 # Security Audit: EPIC-15 Knowledge Layer
 
+## Reasoned exception
+
+93 Zeilen gegen Cap 65 (audit). Die Überschreitung stammt überwiegend aus der vollständigen Findings-Tabelle (H/M/L). Die Skill-Konvention (skills/project-conventions/SKILL.md#canonical-specs) nennt Findingtabellen explizit von der Cap ausgenommen; die aktuelle Script-Implementierung (tools/consistency-check.py, anders als beim backlog-header- oder plan-Key) setzt diese Ausnahme für den audit-Key nicht um.
+
 **Audit-ID:** AUDIT-004
 **Datum:** 2026-03-31
 **Scope:** EPIC-15 (FEAT-15-00 bis FEAT-15-08)

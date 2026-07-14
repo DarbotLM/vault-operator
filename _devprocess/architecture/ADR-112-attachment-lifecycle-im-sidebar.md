@@ -2,7 +2,6 @@
 id: ADR-112
 title: Attachment-Lifecycle im Sidebar (Snapshot vs API-Split, Push-Sync zum Tool-Layer)
 date: 2026-05-10
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-19-28, FEAT-19-31
 related-fixes: FIX-19-28-05, FIX-19-28-02, FIX-19-28
 related-epics: EPIC-19
@@ -10,7 +9,13 @@ related-epics: EPIC-19
 
 # ADR-112: Attachment-Lifecycle im Sidebar
 
-## Status
+## Reasoned exception
+
+147 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-10, ausgeloest durch FIX-19-28-05).
 

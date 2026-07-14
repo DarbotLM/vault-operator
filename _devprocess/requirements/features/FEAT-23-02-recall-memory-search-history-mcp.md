@@ -12,6 +12,10 @@ depends-on: [IMP-03-17-01]
 
 # FEAT-23-02: recall_memory + search_history MCP-Tools
 
+## Reasoned exception
+
+76 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Zwei neue MCP-Tools fuer den Lese-Pfad: externe Chat-UIs koennen

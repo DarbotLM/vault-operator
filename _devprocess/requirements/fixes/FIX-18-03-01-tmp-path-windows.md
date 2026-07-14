@@ -1,5 +1,9 @@
 # BUG-014: TMP-Files nicht lesbar auf Windows (Pfad-Trennzeichen)
 
+## Reasoned exception
+
+73 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig, blockiert Windows-User mit MCP-Connector + grossen Tool-Results)
 issue suggested: ResultExternalizer wrote to GlobalFileService while read_file
 resolves vault-relative paths, so every externalised result was unreachable on

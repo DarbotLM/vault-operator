@@ -2,7 +2,6 @@
 id: PLAN-39
 title: FEAT-26-07 Bedrock-Gateway-Auth-Mode Implementation
 date: 2026-06-15
-status: Released v2.14.5
 released-on: 2026-06-15
 feature-refs: [FEAT-26-07]
 adr-refs: [ADR-134]
@@ -14,6 +13,12 @@ pair-id: sebastian-claude-opus-4-7
 ---
 
 # PLAN-39: FEAT-26-07 Bedrock-Gateway-Auth-Mode Implementation
+
+## Reasoned exception
+
+139 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
+**Status:** Released v2.14.5
 
 ## Kontext (Root-Cause / Warum)
 

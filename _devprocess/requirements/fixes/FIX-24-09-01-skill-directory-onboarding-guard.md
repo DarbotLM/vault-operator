@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-09-01: skill-directory wird durch ueberlappenden Onboarding-Guard versteckt
 
+## Reasoned exception
+
+112 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Im Live-Messlauf MESSLAUF-EPIC-24-2026-05-13 Test 1c antwortet das Modell:
@@ -95,7 +99,7 @@ Pure-Function-Test in `src/core/__tests__/onboarding-status.test.ts`:
 Manuelle Verifikation: Sebastian fuehrt MESSLAUF Test 1c nochmal aus
 nach dem Fix. Erwartung: Modell listet jetzt die 16 Skills.
 
-## Status
+**Status:**
 
 Done 2026-05-13 (commit folgt im phase-end auf
 `fix/fix-24-09-01-skills-onboarding-guard`).

@@ -11,6 +11,10 @@ pair-id: epic-29-welle-2
 
 # PLAN-28 -- FEAT-29-02 Plugin-Skill-Format-Migration
 
+## Reasoned exception
+
+147 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 EPIC-22 hat die User-Skills auf Anthropic-konformes Folder-Format umgestellt: `{root}/skills/{slug}/SKILL.md`. Plugin-Skills hingegen sind im alten File-Format `{root}/plugin-skills/{plugin-id}.skill.md`. Welle 2 schliesst die Luecke. Pfad-Ziel: `{root}/data/skills/plugin/{plugin-id}/SKILL.md` mit strikter Frontmatter (`name` + `description` only).

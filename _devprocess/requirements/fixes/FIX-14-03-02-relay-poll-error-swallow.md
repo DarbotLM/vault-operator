@@ -12,6 +12,10 @@ commit: d2d2bec
 
 # FIX-14-03-02: RelayClient verschluckt Poll-Fehler komplett, Diagnose nur ueber Browser-DevTools moeglich
 
+## Reasoned exception
+
+66 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Wenn der Cloudflare Worker einen Fehler liefert (HTTP 429, 5xx,
@@ -64,8 +68,3 @@ Cases inkl. Status+Body-Format, Token-Redaction, Body-Truncation
 auf 200 Zeichen, Fallback auf `err.message` und `err.name`. Vitest
 `npx vitest run src/mcp/__tests__/RelayClient.test.ts` muss alle 8
 Tests gruen liefern.
-
-## Status
-
-See the backlog row for FIX-14-03-02 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).

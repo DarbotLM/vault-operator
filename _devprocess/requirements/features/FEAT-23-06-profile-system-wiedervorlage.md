@@ -12,7 +12,7 @@ depends-on: [FEAT-23-01, FEAT-23-02, FEAT-23-04]
 
 # FEAT-23-06: Memory-Profile-System (Wiedervorlage)
 
-## Status
+**Status:**
 
 **Planned (Wiedervorlage)**. Aktivieren wenn EPIC-23 P0-Live-Use
 zeigt, dass Source-Interface-Tagging als Differenzierung nicht

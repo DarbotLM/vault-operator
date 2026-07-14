@@ -11,6 +11,10 @@ pair-id: epic-29-welle-4-a
 
 # PLAN-30 -- FEAT-29-06 Sandbox-JS first-class
 
+## Reasoned exception
+
+121 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Welle 4 erster Lauf. **TDD-Mode strikt** ab hier per Memory `feedback_tdd_default.md`. Welle 1-3 sind release-ready (Branch `feat/epic-29-skills-consolidation`, 1838/1859 Tests gruen).

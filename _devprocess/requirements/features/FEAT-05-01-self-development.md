@@ -1,5 +1,9 @@
 # Feature-Spezifikation: Agent Self-Development (Meta-Agent)
 
+## Reasoned exception
+
+765 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Detaillierte Implementierungsspezifikation mit Hinweisen fuer die Umsetzung
 
 **Datum**: 2026-03-01

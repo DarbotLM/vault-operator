@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # Feature: Inline-Chat-Action mit persistentem Conversation-Block
 
+## Reasoned exception
+
+242 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > Backlog row: `_devprocess/context/BACKLOG.md` -> FEAT-33-05
 > (status, phase, claim, last-change live there).
 
@@ -155,16 +159,14 @@ Die Funktion fuellt Need N-03 aus BA-EPIC-33: Konversation ueber markierten Inha
 
 ---
 
+## Activation Path
+
+- Type: Floating Menu + Command Palette + Hotkey
+- Identifier: `vault-operator:inline-chat-start`
+- Where: Floating-Menu-Eintrag "Chat about this" auf aktiver Selection in Markdown-Editor; Command Palette "Vault Operator: Start inline chat on selection"; Hotkey-Default rebindbar (Vorschlag: Cmd/Ctrl+Shift+L analog SOTA-Konsens "Cmd+L fuer Chat")
+- How: User markiert Text -> Trigger ausloesen -> Conversation-Block erscheint direkt unter Selection mit Input-Feld -> User tippt Frage -> Antwort streamt in den Block -> User kann Follow-up tippen oder Block schliessen; geschlossener Block bleibt als Markdown in der Note
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-| Field | Value |
-|-------|-------|
-| Type | Floating Menu + Command Palette + Hotkey |
-| Identifier | `vault-operator:inline-chat-start` |
-| Where | Floating-Menu-Eintrag "Chat about this" auf aktiver Selection in Markdown-Editor; Command Palette "Vault Operator: Start inline chat on selection"; Hotkey-Default rebindbar (Vorschlag: Cmd/Ctrl+Shift+L analog SOTA-Konsens "Cmd+L fuer Chat") |
-| How | User markiert Text -> Trigger ausloesen -> Conversation-Block erscheint direkt unter Selection mit Input-Feld -> User tippt Frage -> Antwort streamt in den Block -> User kann Follow-up tippen oder Block schliessen; geschlossener Block bleibt als Markdown in der Note |
 
 ### Functional
 

@@ -1,5 +1,9 @@
 # FIX-04-03-10: Thinking-Toggle wirkt nicht auf OpenAI-kompatible lokale Backends (custom/ollama/lmstudio)
 
+## Reasoned exception
+
+103 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (User-Sichtbar, Issue [#44](https://github.com/pssah4/vault-operator/issues/44), Toggle ohne Wirkung)
 **Datei:** `src/api/providers/openai.ts`
 **Feature-Bezug:** EPIC-04 (Providers), FEAT-04-03 (OpenAI-kompatible Provider-Familie)

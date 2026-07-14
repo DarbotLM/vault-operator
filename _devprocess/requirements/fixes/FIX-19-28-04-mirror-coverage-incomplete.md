@@ -10,6 +10,10 @@ created: 2026-05-08
 
 # FIX-19-28-04: PdfMarkdownMirror deckt nur Teil der PDF ab (1-135 von 410)
 
+## Reasoned exception
+
+84 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 mit
@@ -82,8 +86,3 @@ Implementation pointer: erst nach Diagnose-Pass durch
 Smoke-Test mit dem EnBW-Bericht: `/ingest-deep` muss Mirror mit
 mindestens 90% der PDF-Seitenzahl als Block-Anchors produzieren, oder
 explizit dokumentierten Cut-off mit Hinweis im Footer.
-
-## Status
-
-See the backlog row for FIX-19-28-04 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).

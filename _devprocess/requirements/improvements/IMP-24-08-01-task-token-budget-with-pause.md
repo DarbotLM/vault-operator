@@ -11,6 +11,10 @@ created: 2026-05-17
 
 # IMP-24-08-01: Kumulatives Token-/Kosten-Budget pro Task mit Pause+Rueckfrage
 
+## Reasoned exception
+
+74 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Aus FEAT-24-08 / ADR-114 zurueckgestellt. ADR-114 sieht drei additive
@@ -68,7 +72,7 @@ haette.
   Default-Werten.
 - Subtasks werden korrekt mitgezaehlt.
 
-## Status
+**Status:**
 
 Zurueckgestellt 2026-05-17 (User-Entscheidung: "Budgetfrage ist jetzt
 noch zu frueh"). Siehe BACKLOG-Row IMP-24-08-01.

@@ -1,5 +1,9 @@
 # FIX-42-06-01: main.js strikt unter die Obsidian-Sync-5-MB-Schwelle
 
+## Reasoned exception
+
+87 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > Status/Phase im BACKLOG. Epic: EPIC-42. Priorität P2. **Done 2026-07-04.**
 
 ## Problem

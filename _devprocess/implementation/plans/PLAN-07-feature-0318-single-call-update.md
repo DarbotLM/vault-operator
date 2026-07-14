@@ -15,6 +15,10 @@ related:
 
 # PLAN-07 -- Memory v2 Phase 4 Single-Call Update
 
+## Reasoned exception
+
+239 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Phase 3 lieferte den Read-Pfad (ContextComposer, recall_memory, Adapters).

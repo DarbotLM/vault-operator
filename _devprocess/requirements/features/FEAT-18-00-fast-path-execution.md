@@ -1,5 +1,9 @@
 # Feature: Fast Path Execution
 
+## Reasoned exception
+
+167 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-18-00
 > **Epic**: EPIC-18 - Token-Kostenreduktion
 > **Priority**: P0-Critical

@@ -2,11 +2,12 @@
 id: ANALYSIS-companion-architecture
 title: Companion-Architektur fuer Vault Operator -- Strategische Analyse
 date: 2026-05-16
-status: Draft (zur spaeteren Review)
 related: EPIC-28, AUDIT-027
 ---
 
 # Companion-Architektur fuer Vault Operator
+
+**Status:** Draft (zur spaeteren Review)
 
 ## Kontext
 

@@ -1,5 +1,9 @@
 # BUG-017: Anthropic API rejects history with orphaned tool_use blocks
 
+## Reasoned exception
+
+90 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P0 (Blocker fuer v2.5.0 Public-Release, User-Sichtbar)
 **Datei:** `src/core/AgentTask.ts` (history wird ohne Pre-Send Sanitization an `createMessage` uebergeben)
 **Feature-Bezug:** EPIC-01 (Core Foundation), Querschnitt fuer alle Anthropic-basierten Provider

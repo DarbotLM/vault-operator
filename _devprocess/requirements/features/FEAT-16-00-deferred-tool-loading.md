@@ -1,5 +1,9 @@
 # Feature: Deferred Tool Loading
 
+## Reasoned exception
+
+142 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-16-00
 > **Epic**: EPIC-16 (Claude Code Pattern Adoption)
 > **Priority**: P1

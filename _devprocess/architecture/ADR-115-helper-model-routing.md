@@ -2,7 +2,6 @@
 id: ADR-115
 title: Internes Hilfs-Modell-Routing fuer Agent-interne LLM-Calls
 date: 2026-05-12
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-24-07
 related-adrs: ADR-11 (Multi-Provider API Architecture), ADR-12 (Context Condensing), ADR-17 (Procedural Recipes), ADR-61 (Fast Path Execution)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-115: Internes Hilfs-Modell-Routing
 
-## Status
+## Reasoned exception
+
+167 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Accepted with Amendment (2026-05-15, EPIC-26 Welle 1, fuer FEAT-26-01).
 Vorgaenger-Status: Accepted (Codebase-Reconciliation 2026-05-13, im /coding fuer FEAT-24-07). Proposed (Architecture-Pass 2026-05-12, EPIC-24 Welle 3).

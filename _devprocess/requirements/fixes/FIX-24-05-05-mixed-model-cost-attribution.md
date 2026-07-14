@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-24-05-05: Summenbepreisung mischt Tokens verschiedener Modelle unter einer Modell-ID
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Sobald ein Task Tokens mehrerer Modelle verbraucht (Advisor auf Flagship, Research-Subagents auf Fast-Tier, TaskRouter-Eskalation Helper zu Main mitten im Loop, Condensing auf dem Helper-Modell), ist der EUR-Betrag im Footer und in tasks.jsonl falsch: die Gesamtsumme aller Tokens wird mit genau einer Modell-ID bepreist.

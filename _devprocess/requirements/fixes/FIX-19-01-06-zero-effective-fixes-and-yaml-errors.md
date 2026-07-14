@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-06, Repair reports success but writes zero links
 
+## Reasoned exception
+
+93 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 User-reported 2026-06-20 after FIX-19-01-05 shipped to dev: "es funktioniert immer noch nicht, die fixes werden entweder nicht korrekt umgesetzt oder nicht korrekt zurückgemeldet". Provided live console log.

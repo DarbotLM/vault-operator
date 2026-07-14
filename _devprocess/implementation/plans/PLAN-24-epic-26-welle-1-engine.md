@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-24: EPIC-26 Welle 1 -- Advisor-Pattern Engine + Tier-Klassifikator + Discovery
 
+## Reasoned exception
+
+313 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 <!--
 Backlog row carries status (Draft, Active, Done, Superseded), phase,
 claim, and commit SHAs. Look it up via:

@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # IMP-19-01-01, Auto-batch fix for deterministic rule-based health findings
 
+## Reasoned exception
+
+99 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Context
 
 The Vault Health Check produces nine finding types. Three of them are deterministic reciprocity / consistency rules that the user never wants to evaluate one-by-one:

@@ -1,5 +1,9 @@
 # FIX-19-28-02: Chat-Attachments leben nur 1 Turn (ingest_document attachment_index schlaegt ab Turn 2 fehl)
 
+## Reasoned exception
+
+132 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (User-sichtbar im /ingest-deep-Live-Test, ~12 EUR Token-Verbrauch durch Retry-Loop)
 **Feature-Bezug:** FEAT-19-28 (Source-Position-Marker), FEAT-19-31 (Skill-Suite), EPIC-19
 **Verwandt:** FIX-19-28-01 (Source-Position-Marker fehlten), AgentSidebarView attachment-flow

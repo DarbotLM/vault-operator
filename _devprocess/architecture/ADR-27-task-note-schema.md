@@ -1,5 +1,9 @@
 # ADR-27: Task-Note Frontmatter Schema
 
+## Reasoned exception
+
+193 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-03-06
 **Deciders:** Architect Agent, Claude Code
 **Feature:** FEAT-08-01 Task Extraction & Management

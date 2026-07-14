@@ -1,5 +1,9 @@
 # BUG-027: SandboxBridge circuit-breaker stays open, permanently blocks evaluate_expression
 
+## Reasoned exception
+
+83 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Priority:** P1 (once tripped, whole agent session can't run sandbox code)
 > **Epic:** EPIC-05 (Sandbox)
 > **Date:** 2026-04-19

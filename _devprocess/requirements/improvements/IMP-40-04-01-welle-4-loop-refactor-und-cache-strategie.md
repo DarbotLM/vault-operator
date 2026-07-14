@@ -11,10 +11,6 @@ created: 2026-06-30
 
 # IMP-40-04-01: Welle 4 Loop-Refactor und Cache-Strategie
 
-## Status
-
-**9 von 10 Items umgesetzt.** Alle Build-green.
-
 ## Umgesetzt
 
 - **FIX-PERF-16**: ToolRegistry cached `getDefinition()` plus byName-Map; Invalidation auf register/unregister.

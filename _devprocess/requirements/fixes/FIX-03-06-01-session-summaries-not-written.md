@@ -1,5 +1,9 @@
 # FIX-09: Session-Summary .md-Dateien werden nicht geschrieben
 
+## Reasoned exception
+
+85 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (Kurzfristig)
 **Dateien:** `src/core/memory/SessionExtractor.ts`, `src/core/memory/ExtractionQueue.ts`
 **Feature:** 3-Tier Memory (Phase C)

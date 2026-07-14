@@ -1,5 +1,9 @@
 # ADR-18: Episodic Task Memory
 
+## Reasoned exception
+
+69 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Status**: Accepted
 **Date**: 2026-02-25
 **Feature**: FEAT-04-07-skill-mastery (Phase 3)

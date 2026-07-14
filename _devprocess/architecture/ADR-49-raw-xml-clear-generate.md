@@ -1,5 +1,9 @@
 # ADR-49: Raw XML Clear + Generate (Abloesung modifyElement fuer Content)
 
+## Reasoned exception
+
+221 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-03-23
 **Ersetzt:** Teilweise ADR-47 (Schema-Constrained), ergaenzt ADR-46 (Direct Template Mode)
 **Kontext:** Nach 50+ gescheiterten Iterationen der Template-Content-Pipeline

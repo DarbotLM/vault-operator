@@ -1,5 +1,9 @@
 # ADR-64: Google Gemini als eigenstaendiger Provider
 
+## Reasoned exception
+
+135 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-06
 **Deciders:** Sebastian Hanke
 

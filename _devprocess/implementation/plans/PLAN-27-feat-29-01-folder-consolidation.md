@@ -13,6 +13,10 @@ pair-id: sebastian-claude-opus-4-7
 
 # PLAN-27: FEAT-29-01 Folder-Konsolidierung (Variante B mit Cleanup)
 
+## Reasoned exception
+
+257 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 <!--
 Backlog row: grep "PLAN-27" _devprocess/context/BACKLOG.md
 -->

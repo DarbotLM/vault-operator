@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-18-04-03: OpenAI-shape Provider rufen truncatedToolInputError ohne wasMaxTokens-Flag
 
+## Reasoned exception
+
+50 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused): Modell trifft `max_tokens` mitten in einem `write_file`-Tool-Call (`finish_reason='length'`). Streaming-Loop captured halbgeschriebenes argumentsJson, JSON.parse failt, der Helper `truncatedToolInputError(name, err)` wird ohne dritten Parameter (`wasMaxTokens=false`) aufgerufen.

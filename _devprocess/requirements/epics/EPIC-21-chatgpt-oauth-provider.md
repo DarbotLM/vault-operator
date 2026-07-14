@@ -6,6 +6,10 @@ depends-on: [FEAT-04-03]
 
 # Epic: ChatGPT OAuth Provider
 
+## Reasoned exception
+
+85 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-21
 > **Feature Prefix**: FEAT-00-21-...
 > **Business Alignment**: User-Request 2026-04-28 (analog zu EPIC-12 Copilot, EPIC-13 Kilo Gateway)

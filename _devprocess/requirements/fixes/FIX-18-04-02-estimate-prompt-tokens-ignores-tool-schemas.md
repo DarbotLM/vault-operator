@@ -10,6 +10,10 @@ created: 2026-05-31
 
 # FIX-18-04-02: estimatePromptTokens ignoriert Tool-Schemas, resolveOutputBudget unterschaetzt Input
 
+## Reasoned exception
+
+63 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Code-Review 2026-05-31 (xhigh focused): `estimatePromptTokens` summiert nur `systemPrompt.length` + Message-Content. **Tool-Schemas** (vault-operator: ca. 60 Tools, 20-30k Tokens JSON Schema) gehen nicht in die Schaetzung ein, werden aber von OpenAI/OpenRouter/Gemini-OpenAI als Input verbucht.

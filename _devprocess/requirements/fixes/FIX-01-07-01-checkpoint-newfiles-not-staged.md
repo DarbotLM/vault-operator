@@ -11,6 +11,10 @@ issue: https://github.com/pssah4/vault-operator-dev/issues/63
 
 # FIX-01-07-01: Checkpoint-Snapshot legt neue Dateien nicht ab, "No files staged" trotz `newFiles=1`
 
+## Reasoned exception
+
+99 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Live-Test 2026-05-08 (`/ingest-deep` auf
@@ -93,11 +97,6 @@ Pfad 1: Snapshot-Erstellung mit reinem `newFile`, anschliessend
 Assertion `staged.length == 1` und Log enthaelt eine konkrete
 Snapshot-ID, nicht `none`. Pfad 2: Rollback-Test, Datei muss nach
 Restore wieder im Vault liegen.
-
-## Status
-
-See the backlog row for FIX-01-07-01 in `_devprocess/context/BACKLOG.md`
-(status, phase, claim, commit SHA).
 
 ## Tracking
 

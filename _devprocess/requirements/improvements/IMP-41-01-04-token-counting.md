@@ -1,5 +1,9 @@
 # IMP-41-01-04: Token-Counting: count_tokens-API plus kalibrierte Heuristik
 
+## Reasoned exception
+
+48 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-01-04
 > **Epic**: EPIC-41
 > **Welle**: 1 (P0)

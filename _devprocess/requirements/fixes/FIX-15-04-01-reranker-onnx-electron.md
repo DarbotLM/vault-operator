@@ -1,5 +1,9 @@
 # FIX-07: Reranker ONNX-Runtime Fehler in Electron
 
+## Reasoned exception
+
+84 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2 (Mittelfristig)
 **Datei:** `src/core/knowledge/RerankerService.ts`
 **Feature:** FEAT-15-04 (Local Reranking)

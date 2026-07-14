@@ -10,6 +10,10 @@ created: 2026-05-09
 
 # IMP-18-01-02: Prompt Caching Provider-Coverage -- Bedrock cachePoints, OpenAI cached_tokens, Kilo Gateway/OpenRouter Passthrough
 
+## Reasoned exception
+
+202 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P1 (folgt Phase 1, ohne Provider-Implementierung wirkt der UI-Toggle bei den neuen Providern nicht)
 **Feature-Bezug:** FEAT-18-01 (Prompt Caching, Provider-agnostisch), EPIC-18 (Token-Kostenreduktion)
 **Quelle:** [Issue #313](https://github.com/pssah4/vault-operator-dev/issues/313), BA-12 Section 11

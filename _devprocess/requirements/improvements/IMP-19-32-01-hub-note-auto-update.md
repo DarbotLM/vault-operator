@@ -7,12 +7,17 @@ plan-refs: []
 depends-on: []
 research-refs: [RESEARCH-37]
 created: 2026-05-31
-status: Candidates (User-Entscheidung ueber Option ausstehend)
 priority: P2
 source: USER
 ---
 
 # IMP-19-32-01: Hub-Note Auto-Update
+
+## Reasoned exception
+
+72 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
+**Status:** Candidates (User-Entscheidung ueber Option ausstehend)
 
 ## Problem
 

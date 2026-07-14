@@ -10,6 +10,10 @@ created: 2026-06-20
 
 # FIX-19-01-08, fixMissingBacklinks ignorierte Property-Filter und löschte manuelle Backlinks
 
+## Reasoned exception
+
+148 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Nach FIX-19-01-06 + FIX-19-01-07 zeigte der Live-Lauf:

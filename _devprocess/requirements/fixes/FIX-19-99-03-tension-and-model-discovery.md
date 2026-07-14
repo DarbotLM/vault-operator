@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-19-99-03: Tension-Detection verdrahten + ModelDiscoveryService Pricing-Felder
 
+## Reasoned exception
+
+40 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Stabilitaets-Audit 2026-06-21:

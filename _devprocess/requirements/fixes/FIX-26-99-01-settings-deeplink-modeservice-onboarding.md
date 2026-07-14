@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-26-99-01: Settings-Deeplinks, ModeService-Exposure, OnboardingFlow auf providerConfigs[]
 
+## Reasoned exception
+
+52 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Stabilitaets-Audit 2026-06-21 fand drei UI-Defekte, die jeweils einen

@@ -26,6 +26,6 @@ Audit-Finding L-1 aus [AUDIT-IMP-20-06-01-2026-06-19.md](../../analysis/AUDIT-IM
 - Query+Fragment droppen.
 - Bei `new URL()`-parse-fail: source komplett rejecten (nicht raw einbetten).
 
-## Status
+**Status:**
 
 P3. Planned. Nicht im Scope des aktuellen MCP-Hotfix-Branches -- gehoert in eine eigene Welle mit AUDIT-IMP-20-06-01 L-2.

@@ -12,6 +12,10 @@ depends-on: []
 
 # FEAT-26-02: Tier-Klassifikator + Discovery-Service
 
+## Reasoned exception
+
+85 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Description
 
 Das Plugin ruft beim Start und auf User-Action die `/v1/models`-Endpunkte aller konfigurierten Provider auf (Mechanik existiert bereits in `src/ui/settings/testModelConnection.ts:355` als `fetchProviderModels()`, wird hier erweitert um Caching und Auto-Trigger). Die zurückgegebenen Modelle werden durch einen Klassifikator in drei Tiers eingeordnet: fast, mid, flagship.

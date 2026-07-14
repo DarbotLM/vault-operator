@@ -2,7 +2,6 @@
 id: ADR-117
 title: Lazy-Loading von Tool-Schemas -- Built-in und MCP
 date: 2026-05-12
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-24-06
 related-adrs: ADR-08 (Modular Prompt Sections & Central Tool Metadata), ADR-11 (Multi-Provider API Architecture), ADR-53 (MCP Server Architecture), ADR-62 (KV-Cache-Optimized Prompt Structure, Amendment 2026-05-12), ADR-116 (Active Skills on-demand)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-117: Lazy-Loading von Tool-Schemas (Built-in und MCP)
 
-## Status
+## Reasoned exception
+
+110 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 **Superseded by ADR-118** (2026-05-13, im /coding-Pivot fuer FEAT-24-06 erkannt).
 Begruendung in [_devprocess/analysis/ADR-117-review.md](../analysis/ADR-117-review.md):

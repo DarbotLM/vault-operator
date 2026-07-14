@@ -1,5 +1,9 @@
 # ADR-72: Konfigurierbarer Agent-Storage-Root
 
+## Reasoned exception
+
+109 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Date:** 2026-04-17
 **Deciders:** Sebastian Hanke
 **Bezug:** FEAT-05-07 (EPIC-05), Issue #26

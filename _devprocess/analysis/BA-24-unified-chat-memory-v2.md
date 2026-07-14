@@ -1,7 +1,6 @@
 ---
 id: BA-UNIFIED-CHAT-MEMORY-V2
 title: Business Analysis -- Unified Chat Memory (v2)
-status: Draft
 version: 2.0
 created: 2026-04-25
 owner: Sebastian Hanke
@@ -12,6 +11,8 @@ related:
 ---
 
 # Business Analysis: Unified Chat Memory (v2)
+
+**Status:** Draft
 
 > Aktualisiert nach Pfad-2-Entscheidung fuer Vault Operator Memory.
 > UCM ist nachgelagert: Bauphase startet erst nach Engine-Extraction in Vault Operator Memory v2 Phase 7.

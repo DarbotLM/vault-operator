@@ -11,6 +11,10 @@ created: 2026-06-21
 
 # FIX-06-01-01: parseDocument plugin-ref-drift -- PDF parsing globally broken
 
+## Reasoned exception
+
+58 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 [Issue #36](https://github.com/pssah4/vault-operator/issues/36): alle PDFs liefern den Placeholder `(PDF Parser is not installed...)` obwohl das `pdfjs-bundle.js` als Optional Asset installiert ist. Reichweite ist groesser als beim Issue beschrieben -- Stabilitaets-Audit 2026-06-21 hat bestaetigt: fuenf Call-Sites von `parseDocument` rufen ohne `plugin`-Argument auf. Der Placeholder wandert dadurch in den Vektor-Index (SemanticIndexService.embedFile), in den Markdown-Mirror (PdfMarkdownMirror), in den Ingest-Pfad (SourceReader -> IngestDocumentTool/IngestDeepTool) und in den Agent-Read-Pfad (ReadDocumentTool). Folge: PDF-Embeddings sind potenziell korrupt, PDF-Mirror-Notes enthalten Placeholder statt Inhalt, Agent sieht beim `read_document` immer "not installed".

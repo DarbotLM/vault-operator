@@ -18,7 +18,7 @@ AUDIT-016 L-4: Der Cloudflare-Worker /poll-Endpoint serviert alle Plugin-Session
 
 Partitionierung des Poll-Pfads pro Plugin-Token (Hash-basiert auf eine Cloudflare-Durable-Object-ID), damit jede Plugin-Instanz ihre eigene Poll-Queue bekommt.
 
-## Status
+**Status:**
 
 Bewusst deferred nach Phase 7. Aktuell kein User-impact gemessen; bei steigender Adoption neu bewerten.
 

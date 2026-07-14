@@ -17,6 +17,10 @@ related:
 
 # PLAN-06 -- Memory v2 Phase 3 Dynamic Context Composition
 
+## Reasoned exception
+
+319 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Phase 2 (PLAN-05) lieferte die Migration + Hybrid-Search-Bausteine. Phase 3

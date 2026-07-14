@@ -34,7 +34,7 @@ Konsolidiertes Performance-Programm aus zwei unabhaengigen Audit-Berichten am 20
 
 Detail-Targets in [PERF-BASELINE-2026-06-30.md](../../analysis/PERF-BASELINE-2026-06-30.md).
 
-## Status
+**Status:**
 
 - Welle 0: in Arbeit (alle 5 MEAS-Items implementiert, Erst-Messlauf folgt)
 - Welle 1-6: geplant, Entscheidungen in [Plan Abschnitt 13](../../analysis/PERF-PLAN-2026-06-30-konsolidiert.md#13-entscheidungspunkte) gelockt

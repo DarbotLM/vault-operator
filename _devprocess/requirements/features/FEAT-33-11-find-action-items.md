@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # FEAT-33-11: Find-Action-Items-Action (Tasks aus Selection extrahieren)
 
+## Reasoned exception
+
+176 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Der User markiert einen Block (Meeting-Notes, Brainstorm-Notiz, Source-Highlight, Recherche-Auszug) und ruft die Action "Find action items" auf. Das Modell liest die Selection, extrahiert implizite und explizite TODOs und liefert eine Markdown-Checklist im Format `- [ ] item`. Die Liste erscheint in einem Preview-Block unterhalb der Selection mit einem "Insert below"-Button, der die Checklist als neuen Block in der aktiven Note einfuegt. Der Originaltext bleibt unveraendert.
@@ -95,14 +99,14 @@ Tech-agnostisch. Latenz-Konkretisierung steht in den Technical NFRs.
 2. Soll der Insert-Button die Liste am Selection-Ende oder am Block-Ende anhaengen, wenn die Selection nur einen Teil-Block markiert? Default-Empfehlung: Block-Ende.
 3. Wie verhaelt sich die Action bei Selections, die bereits Checklist-Items enthalten? Skip bestehender Items? Dedupe? Frage an Implementierungs-Phase.
 
+## Activation Path
+
+- Type: UI-element (Floating-Menu-Eintrag) plus Command-Palette-Command
+- Identifier: Floating-Menu-Eintrag `"Find action items"`; Command-Palette `"Vault Operator: Extract action items from selection"`
+- Where: Floating-Menu-Registry aus FEAT-33-01 (Variante A) oder Skill-Library als `extract-action-items` mit Capability `inline-action-eligible` (Variante B, sichtbar via FEAT-33-08)
+- How: Selection im Editor anlegen, Floating-Menu erscheint, "Find action items" anklicken; alternativ Command-Palette oeffnen und Command starten
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type:** UI-element (Floating-Menu-Eintrag) plus Command-Palette-Command
-- **Identifier:** Floating-Menu-Eintrag `"Find action items"`; Command-Palette `"Vault Operator: Extract action items from selection"`
-- **Where it lives:** Floating-Menu-Registry aus FEAT-33-01 (Variante A) oder Skill-Library als `extract-action-items` mit Capability `inline-action-eligible` (Variante B, sichtbar via FEAT-33-08)
-- **How a user reaches it:** Selection im Editor anlegen, Floating-Menu erscheint, "Find action items" anklicken; alternativ Command-Palette oeffnen und Command starten
 
 ### Functional checklist
 

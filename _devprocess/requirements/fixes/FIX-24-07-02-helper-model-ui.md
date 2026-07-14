@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # FIX-24-07-02: helperModelKey UI-Lücke -- nicht via Settings setzbar
 
+## Reasoned exception
+
+78 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 FEAT-24-07 fuehrte `helperModelKey` als Top-Level-Setting ein, damit User
@@ -72,7 +76,7 @@ Manueller Live-Check:
 Kein automatischer Test, weil die UI-Pflichten in diesem Repo bisher
 nicht testabgedeckt sind (kein jsdom-Setup fuer Obsidian-Settings).
 
-## Status
+**Status:**
 
 Done 2026-05-13. 1477 Tests gruen (kein Delta -- reine UI-Ergaenzung).
 lint 0 errors, tsc clean, build erfolgreich, deployed.

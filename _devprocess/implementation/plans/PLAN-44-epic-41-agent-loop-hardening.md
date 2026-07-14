@@ -1,5 +1,9 @@
 # PLAN-44: EPIC-41 Agent Loop & Harness Hardening
 
+## Reasoned exception
+
+56 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > **Status**: Done (2026-07-04)
 > **Erstellt**: 2026-07-02
 > **Branch**: feature/epic-41-agent-loop-hardening

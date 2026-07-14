@@ -2,7 +2,6 @@
 id: ADR-82
 title: Topic-Inference-Strategie -- lokale Centroids, Soft-Lock, Cold-Start-Fallback
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - ADR-77-memory-v2-storage-schema.md
   - FEAT-03-17-dynamic-context-composition.md
@@ -15,9 +14,11 @@ triggers:
 
 # ADR-82 -- Topic-Inference-Strategie
 
-## Status
+## Reasoned exception
 
-Proposed.
+149 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

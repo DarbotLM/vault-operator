@@ -1,5 +1,9 @@
 # IMP-41-01-02: Approval-Timeout mit Notice und Auto-Deny
 
+## Reasoned exception
+
+44 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-01-02
 > **Epic**: EPIC-41
 > **Welle**: 1 (P0)

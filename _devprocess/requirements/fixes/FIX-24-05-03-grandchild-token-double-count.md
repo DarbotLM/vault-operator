@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-24-05-03: Grandchild-Subtask-Tokens werden doppelt gezählt
 
+## Reasoned exception
+
+40 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Bei verschachtelten new_task-Spawns (Tiefe 2, default maxSubtaskDepth=2) sind die Token-Summen und EUR-Kosten im Footer und in tasks.jsonl zu hoch: die Tokens des Grandchild-Tasks stehen doppelt in den Root-Totals.

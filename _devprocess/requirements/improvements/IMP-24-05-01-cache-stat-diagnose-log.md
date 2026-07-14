@@ -21,6 +21,6 @@ RESEARCH-36 brauchte fuer die Diagnose ein Per-API-Call-Signal: greift Prompt-Ca
 
 Abgrenzung: deckt nur das Log, NICHT das `cached_tokens`-Wiring in `usage`-Chunk + Kostenrechnung der openai-Familie -- das bleibt IMP-18-01-02.
 
-## Status
+**Status:**
 
 Code liegt aktuell uncommitted im Working-Tree (Build + Deploy ist durch). Beim /coding fuer Welle 1 committen oder vorab als `chore(diagnostics)`.

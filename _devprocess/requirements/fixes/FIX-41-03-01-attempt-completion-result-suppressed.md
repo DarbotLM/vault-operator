@@ -1,5 +1,9 @@
 # FIX-41-03-01: attempt_completion-Antwort wird verworfen (task-globales hasStreamedText-Gate)
 
+## Reasoned exception
+
+50 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: FIX-41-03-01
 > **Epic**: EPIC-41
 > **ADR**: ADR-145

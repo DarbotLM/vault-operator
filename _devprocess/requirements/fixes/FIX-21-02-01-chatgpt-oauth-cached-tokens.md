@@ -10,6 +10,10 @@ created: 2026-07-02
 
 # FIX-21-02-01: chatgpt-oauth ignoriert cached_tokens der Responses-API
 
+## Reasoned exception
+
+38 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Für den ChatGPT-OAuth-Provider erscheint im Footer nie eine Cache-Hit-Rate, und die "(~ via Sub)"-Schaukosten sind systematisch zu hoch, weil der gesamte Input zum vollen Inputpreis bepreist wird.

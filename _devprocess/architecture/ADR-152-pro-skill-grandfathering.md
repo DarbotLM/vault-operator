@@ -1,5 +1,9 @@
 # ADR-152: Grandfathering fuer Pro-Skills bei Early Adoptern
 
+## Reasoned exception
+
+88 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Status:** `ACCEPTED`
 **Datum:** 2026-07-10
 **Kontext:** Skill-Monetarisierung (Free/Pro-Grenze), siehe `memory/project_skill_monetization.md`

@@ -11,6 +11,10 @@ created: 2026-05-13
 
 # IMP-24-06-02: Tool list_pinned_conversations adden -- gepinnte Chats listbar
 
+## Reasoned exception
+
+76 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Aktuell gibt es zwei Mechanismen, die User unter "Memory-Source" verstehen:
@@ -63,7 +67,7 @@ Neues Tool `list_pinned_conversations`:
   bleiben separat, weil Notes-Auto-Extraktion und Chat-Pin verschiedene
   Lifecycles haben.
 
-## Status
+**Status:**
 
 Done 2026-05-13. Neues Tool `ListPinnedConversationsTool` registriert
 + in vault-Gruppe + TOOL_METADATA-Eintrag + ToolExecutionPipeline-

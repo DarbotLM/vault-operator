@@ -16,6 +16,10 @@ related:
 
 # PLAN-05 -- Memory v2 Phase 2 Migration + Vault-RRF
 
+## Reasoned exception
+
+288 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 Phase 1 lieferte die Engine-Foundation -- Stores existieren, Schema ist

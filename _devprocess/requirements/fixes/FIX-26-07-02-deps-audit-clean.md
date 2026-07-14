@@ -12,6 +12,10 @@ released-on: 2026-06-15 (v2.14.7)
 
 # FIX-26-07-02: Dependabot 64/65/66 + uuid override hardened + dompurify advisories
 
+## Reasoned exception
+
+100 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 After v2.14.6 went out, GitHub Dependabot opened three new advisories on

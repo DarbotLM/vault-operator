@@ -1,5 +1,9 @@
 # Epic: Kilo Gateway LLM Provider Integration
 
+## Reasoned exception
+
+76 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-13
 > **Business Alignment**: _devprocess/analysis/BA-08-kilo-gateway-provider.md
 > **Scope**: MVP

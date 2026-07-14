@@ -1,5 +1,9 @@
 # IMP-19-23-01: Auto-Modus mit echtem LLM-Plan
 
+## Reasoned exception
+
+39 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2 (Auto-Modus ist Convenience, Dialog-Modus ist primaer)
 **Feature-Bezug:** FEAT-19-23 (Auto-Ingest-Modus), EPIC-19
 **Abhaengig von:** IMP-19-22-01 (LLM-Hook in planGenerator)

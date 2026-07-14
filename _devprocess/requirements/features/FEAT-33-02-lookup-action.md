@@ -14,6 +14,10 @@ ba-ref: ../../analysis/BA-EPIC-33-inline-editor-ai-actions.md
 
 # Feature: Lookup-Action mit Preview-Block
 
+## Reasoned exception
+
+172 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 ## Feature description
 
 Lookup erklaert einen markierten Begriff oder eine markierte Phrase direkt im Editor. Der Output erscheint als read-only Preview-Block unterhalb der Selection (Notion-Pattern) und bleibt so lange sichtbar, bis der User ihn per Insert-below uebernimmt, kopiert oder verwirft. Die Note selbst wird nicht beruehrt, bis der User explizit Insert-below waehlt. Wenn die Vault-Knowledge-Integration aktiv ist (geliefert ueber FEAT-33-09), erweitert der Block den Erklaerungstext um einen Tooltip mit verlinkten Vault-Quellen.
@@ -88,14 +92,14 @@ We know we are successful when innerhalb von 90 Tagen post-release mindestens 30
 - Wo wandert der Confirm-Dialog-Threshold ein (globales EPIC-33-Setting vs. per-Action-Override via FEAT-33-10)?
 - Verhalten bei Reading-Mode: lebt der Preview-Block dort als HTML-Overlay statt CodeMirror-Decoration? Spike-Outcome entscheidet.
 
+## Activation Path
+
+- Type: UI-element plus command
+- Identifier: Floating-Menu-Eintrag `Lookup` auf aktiver Selection; Command-Palette `Vault Operator: Lookup selection`
+- Where: Editor-Inline-Action-Registry (geliefert in FEAT-33-01) plus neuer Lookup-Handler im Inline-Action-Modul; ARCHITECTURE.map-Konzept `InlineActions / Lookup`
+- How: User markiert Text im Editor (Source-Mode, Live-Preview oder Reading-Mode) und klickt im Floating-Menu auf `Lookup`, oder oeffnet die Command-Palette und waehlt `Vault Operator: Lookup selection`. Optionaler User-konfigurierter Hotkey via Obsidian-Hotkey-Settings.
+
 ## Definition of Done
-
-### Activation Path (mandatory)
-
-- **Type:** UI-element plus command
-- **Identifier:** Floating-Menu-Eintrag `Lookup` auf aktiver Selection; Command-Palette `Vault Operator: Lookup selection`
-- **Where it lives:** Editor-Inline-Action-Registry (geliefert in FEAT-33-01) plus neuer Lookup-Handler im Inline-Action-Modul; ARCHITECTURE.map-Konzept `InlineActions / Lookup`
-- **How a user reaches it:** User markiert Text im Editor (Source-Mode, Live-Preview oder Reading-Mode) und klickt im Floating-Menu auf `Lookup`, oder oeffnet die Command-Palette und waehlt `Vault Operator: Lookup selection`. Optionaler User-konfigurierter Hotkey via Obsidian-Hotkey-Settings.
 
 ### Functional checklist
 

@@ -1,5 +1,9 @@
 # FEATURE: Vault Operator Gateway
 
+## Reasoned exception
+
+409 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 **Priorität:** Nach Agent-Stabilisierung (Monetarisierung)
 **Goal:** Managed LLM relay service that allows Vault Operator users to access AI models without their own API keys, monetized via credit packs.
 

@@ -8,6 +8,10 @@ predecessor: EPIC-18
 
 # EPIC-24: Agent-Loop Effizienz
 
+## Reasoned exception
+
+119 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 ## Hypothesis Statement
 
 FUER Obsilo-Nutzer die taeglich dialogische Notiz- und Recherche-Arbeit an den

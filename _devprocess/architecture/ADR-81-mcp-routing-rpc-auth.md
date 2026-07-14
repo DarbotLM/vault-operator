@@ -2,7 +2,6 @@
 id: ADR-81
 title: MCP-Tool-Routing + Plugin-Standalone-RPC-Authentifizierung
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - ADR-80-persistence-service-pattern.md
   - FEAT-14-04 (MCP Remote Auth)
@@ -15,9 +14,11 @@ triggers:
 
 # ADR-81 -- MCP-Tool-Routing + Plugin-Standalone-RPC
 
-## Status
+## Reasoned exception
 
-Proposed.
+129 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

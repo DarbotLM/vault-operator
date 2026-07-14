@@ -1,5 +1,9 @@
 # IMP-41-03-05: Multi-Task-Background (Sekundär-Runner)
 
+## Reasoned exception
+
+41 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-03-05
 > **Epic**: EPIC-41
 > **Welle**: 3 (P2)

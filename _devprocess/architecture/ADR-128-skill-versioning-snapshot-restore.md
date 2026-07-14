@@ -2,7 +2,6 @@
 id: ADR-128
 title: Skill-Versionierung mit Diff-basiertem Snapshot und Restore
 date: 2026-05-20
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: [ASR-29-17, ASR-29-18]
 feature-refs: [FEAT-29-09]
 related-adrs: [ADR-02, ADR-75]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-128: Skill-Versionierung mit Diff-basiertem Snapshot und Restore
+
+## Reasoned exception
+
+110 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

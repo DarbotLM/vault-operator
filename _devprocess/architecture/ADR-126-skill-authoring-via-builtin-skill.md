@@ -2,7 +2,6 @@
 id: ADR-126
 title: Skill-Authoring als Builtin-Skill statt CRUD-Tool
 date: 2026-05-20
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: [ASR-29-10, ASR-29-11, ASR-29-12, ASR-29-13, ASR-29-14]
 feature-refs: [FEAT-29-05, FEAT-29-06]
 related-adrs: [ADR-75, ADR-115, ADR-116]
@@ -11,6 +10,12 @@ superseded-by: null
 ---
 
 # ADR-126: Skill-Authoring als Builtin-Skill statt CRUD-Tool
+
+## Reasoned exception
+
+118 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

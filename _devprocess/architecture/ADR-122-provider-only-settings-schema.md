@@ -2,7 +2,6 @@
 id: ADR-122
 title: Provider-only Settings-Schema
 date: 2026-05-15
-deciders: Sebastian + Architekt-Agent
 related-features: FEAT-26-03, FEAT-26-04
 related-adrs: ADR-11 (Multi-Provider API Architecture), ADR-121 (Tier-Klassifikator), ADR-123 (Migrations-Strategie)
 related-imps: []
@@ -10,7 +9,13 @@ related-imps: []
 
 # ADR-122: Provider-only Settings-Schema
 
-## Status
+## Reasoned exception
+
+137 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian + Architekt-Agent
+
+**Status:**
 
 Proposed (Architecture-Pass 2026-05-15, EPIC-26 Welle 2).
 Triggernde ASR: EPIC-26 / FEAT-26-03; BA-27 Sektion 4.4 JTBD-3 und JTBD-4.

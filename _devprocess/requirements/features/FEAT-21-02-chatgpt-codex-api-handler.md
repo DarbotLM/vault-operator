@@ -7,6 +7,10 @@ depends-on: [FEAT-00-21-001]
 
 # Feature: Codex Responses-API Handler
 
+## Reasoned exception
+
+189 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-00-21-002
 > **Epic**: EPIC-21 ChatGPT OAuth Provider
 > **Prioritaet**: P0-Critical

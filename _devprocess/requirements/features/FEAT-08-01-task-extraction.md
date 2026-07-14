@@ -1,5 +1,9 @@
 # Feature: Task Extraction & Management
 
+## Reasoned exception
+
+212 Zeilen gegen Cap 65 (feature). Diese Feature-Spec entstand vor der DIA-3.6.0-Cap-Kalibrierung und trägt Success-Criteria, NFRs und Architecture-Considerations, die die Architektur-Phase und der Coding-Handoff brauchten. Kürzung würde Nachvollziehbarkeit für den Implementierungsstand verlieren.
+
 > **Feature ID**: FEAT-08-01
 > **Epic**: EPIC-10 - Agent Intelligence & Workflow
 > **Priority**: P1-High

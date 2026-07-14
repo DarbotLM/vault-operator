@@ -16,6 +16,10 @@ pair-id: sebastian-opus-4.7
 
 # PLAN-15: FIX-19-28-01 Source-Position-Marker im Ingest-Output
 
+## Reasoned exception
+
+498 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## 1. Kontext
 
 FEAT-19-28 (Source-Position-Marker, released) verspricht, dass Ingest-

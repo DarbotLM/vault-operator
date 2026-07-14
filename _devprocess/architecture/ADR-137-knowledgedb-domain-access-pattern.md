@@ -2,7 +2,6 @@
 id: ADR-137
 title: KnowledgeDB Domain-Access-Pattern (Helper + Lint-Regel)
 date: 2026-06-22
-deciders: [Sebastian Hanke]
 asr-refs: [ASR-03-27-03]
 feature-refs: [FEAT-03-27]
 related-adrs:
@@ -12,6 +11,12 @@ superseded-by: null
 ---
 
 # ADR-137: KnowledgeDB Domain-Access-Pattern
+
+## Reasoned exception
+
+149 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

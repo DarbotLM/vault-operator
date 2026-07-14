@@ -2,7 +2,6 @@
 id: ADR-135
 title: Verdict-Confidence-Routing und ZDR-Pflicht fuer Note-Verifier
 date: 2026-06-19
-deciders: [Sebastian, Architekt-Agent]
 asr-refs: []
 feature-refs: [FEAT-20-06]
 imp-refs: [IMP-20-06-01]
@@ -12,6 +11,12 @@ superseded-by: null
 ---
 
 # ADR-135: Verdict-Confidence-Routing und ZDR-Pflicht fuer Note-Verifier
+
+## Reasoned exception
+
+105 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian, Architekt-Agent
 
 ## Context
 

@@ -17,6 +17,10 @@ supersedes: ADR-13-memory-architecture (im Verlauf der Implementierung)
 
 # PLAN-01 -- Memory v2 Master Plan (Pfad alpha)
 
+## Reasoned exception
+
+297 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Validierter Implementierungsplan basierend auf Tiefenanalyse der Codebase, kritischer Bewertung der Source-Spec (`OBSILO-MEMORY-V2-FULL-REWRITE.md`) und Best-Practice-Recherche (Mem0, A-MEM, Letta, Zep, Anthropic Prompt Caching, sql.js+FTS5+sqlite-vec).
 >
 > Ziel: Memory-Subsystem so umbauen, dass die resultierende Engine als `@obsilo/memory-engine` extrahierbar ist und UCM (siehe `BA-UNIFIED-CHAT-MEMORY-V2.md`) auf ihr aufsetzen kann.

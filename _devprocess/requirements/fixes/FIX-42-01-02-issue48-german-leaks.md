@@ -1,5 +1,9 @@
 # FIX-42-01-02: Issue-48 Deutsch-Leaks (Soul, Wizard, EditReview, Inline, Notices, LLM)
 
+## Reasoned exception
+
+41 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > Status/Phase im BACKLOG. Epic: EPIC-42. Issue: pssah4/vault-operator#48 Punkte 1 und 4.
 
 ## Problem und Root-Causes (kausale Ketten)

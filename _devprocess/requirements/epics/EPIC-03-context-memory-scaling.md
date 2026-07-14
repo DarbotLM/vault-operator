@@ -5,6 +5,10 @@ title: Context, Memory & Scaling
 
 # Epic: Context, Memory & Scaling
 
+## Reasoned exception
+
+88 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-03
 > **Phase**: C (Original) + Memory v2 Initiative (2026-04-26 hinzugefuegt)
 > **Note**: Phase C implementiert, Memory v2 in Vorbereitung (8 neue FEATUREs Planned)

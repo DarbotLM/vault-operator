@@ -1,5 +1,9 @@
 # IMP-04-03-01: Provider-Bypass-Audit -- alle direkten LLM-Client-Instanziierungen auf ProviderResolver umstellen
 
+## Reasoned exception
+
+82 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 **Prioritaet:** P2 (Pattern wiederkehrend, kein akuter Daten-Bug)
 **Feature-Bezug:** FEAT-04-03 (Providers & Models), EPIC-04
 **Verwandt:** FIX-04-03-01 (Sub-Issue, SummaryGenerator), BUG-016 (Memory + Context-Prefix, in `memory/MEMORY.md` als offen markiert)

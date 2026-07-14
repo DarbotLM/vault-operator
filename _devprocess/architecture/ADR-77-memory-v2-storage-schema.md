@@ -2,7 +2,6 @@
 id: ADR-77
 title: Memory v2 Storage Schema -- Facts, Edges, Embeddings
 date: 2026-04-26
-deciders: Sebastian Hanke
 related:
   - ADR-13-memory-architecture.md
   - ADR-76-episode-fact-boundary.md
@@ -12,6 +11,12 @@ related:
 ---
 
 # ADR-77 -- Memory v2 Storage Schema
+
+## Reasoned exception
+
+255 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
+**Entscheider:** Sebastian Hanke
 
 ## Context
 

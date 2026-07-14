@@ -10,6 +10,10 @@ pair-id: sebastian-opus-4.7
 
 # PLAN-09 -- ChatGPT OAuth Provider (EPIC-21)
 
+## Reasoned exception
+
+106 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 ## Kontext
 
 EPIC-21 fuegt `chatgpt-oauth` als neuen LLM-Provider ein. ChatGPT-Plus/Pro-Subscriber loggen sich per Browser-PKCE-Flow ein und nutzen `gpt-5-codex` ueber `chatgpt.com/backend-api/codex/responses`. Das Pattern ist analog zu Copilot (EPIC-12), aber mit drei strukturellen Unterschieden:

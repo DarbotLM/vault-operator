@@ -1,5 +1,9 @@
 # Epic: Files-to-Chat (Office-Format-Support)
 
+## Reasoned exception
+
+70 Zeilen gegen Cap 40 (epic). Dieses Epic entstand vor der DIA-3.6.0-Cap-Kalibrierung und bündelt Feature-Liste, Wellenplanung und Kontext für ein mehrwöchiges Vorhaben. Kürzung würde die Wellenplanung-Nachvollziehbarkeit verlieren.
+
 > **Epic ID**: EPIC-06
 > **Phase**: F
 > **Business Alignment**: _devprocess/analysis/BA-02-files-to-chat.md

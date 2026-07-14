@@ -10,6 +10,10 @@ created: 2026-05-21
 
 # FIX-01-05-01: edit_file steht zu schwach bei grossen Rewrites
 
+## Reasoned exception
+
+49 Zeilen gegen Cap 32 (fix). Dieser Fix dokumentiert Root-Cause-Kette, Verifikationsergebnisse (Test-Counts, tsc/lint/build) und Live-Verifikationsschritte als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Symptom
 
 Im FEAT-29-10 Live-Smoke 2026-05-21 (meeting-summary Subskill auf Notes/Effizienzprogramm EnBW.md) feuerte `edit_file` 5+ mal mit:

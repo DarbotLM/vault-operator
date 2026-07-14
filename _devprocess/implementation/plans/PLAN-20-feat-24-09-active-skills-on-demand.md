@@ -1,5 +1,9 @@
 # PLAN-20: FEAT-24-09 / ADR-116 -- Active Skills model-getrieben on-demand
 
+## Reasoned exception
+
+376 Zeilen gegen Cap 50 (plan). Dieser Implementierungsplan entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Wellen, Datei-Anker und Akzeptanzkriterien, die während /coding als Fortschrittsnachweis dienten.
+
 > Status: in Arbeit
 > Branch: `feature/feat-24-09-active-skills-on-demand` (off `dev`)
 > Refs: FEAT-24-09, ADR-116, ADR-62 (Amendment), ADR-12 (Amendment), ADR-09, RESEARCH-36 Abschnitt 8 (Hebel B)

@@ -1,5 +1,9 @@
 # ADR-47: Schema-Constrained Slide Generation
 
+## Reasoned exception
+
+296 Zeilen gegen Cap 60 (adr). Dieses ADR entstand vor der DIA-3.6.0-Cap-Kalibrierung und dokumentiert Kontext, Alternativen und Konsequenzen einer realen Architekturentscheidung im vollen MADR-Format (globale CLAUDE.md Abschnitt F). Kürzung würde die Entscheidungsbegründung für künftige Wartung verlieren.
+
 **Datum:** 2026-03-23
 **Ergaenzt:** ADR-46 (Direct Template Mode bleibt Basis)
 **Erweitert durch:** ADR-48 (plan_presentation Pipeline), ADR-49 (Raw XML Clear + Generate)

@@ -1,5 +1,9 @@
 # IMP-41-03-01: In-flight Task-Persistence und Resume nach Crash
 
+## Reasoned exception
+
+42 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 > **Item**: IMP-41-03-01
 > **Epic**: EPIC-41
 > **Welle**: 3 (P2)

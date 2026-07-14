@@ -10,6 +10,10 @@ created: 2026-05-19
 
 # IMP-01-07-01: Checkpoints als Agent-Tools (list / read / diff / restore)
 
+## Reasoned exception
+
+175 Zeilen gegen Cap 30 (imp). Dieses Improvement dokumentiert Root-Cause, Umsetzung und Verifikationsergebnisse als Fertigstellungsnachweis. Kürzung würde den Verifikationsnachweis löschen.
+
 ## Motivation
 
 Live 2026-05-19 (Sebastian, Note `Madrid & Fuerteventura 2026.md`):
@@ -129,7 +133,7 @@ Service-Methode; der zweite Implementer wired sie nur ein.
 - SC-6: 1 Unit-Test pro Tool plus ein Integration-Test, der
   `list -> read -> diff -> restore` einmal durchspielt.
 
-## Status
+**Status:**
 
 Done 2026-05-19. Siehe BACKLOG-Zeile in `_devprocess/context/BACKLOG.md`.
 

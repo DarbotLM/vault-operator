@@ -63,3 +63,39 @@ Button nach dem Run-Button (`ui.approval.allowForSession`, `ui.editReview.applyF
 - `src/i18n/locales/en.ts` + `packs/*.json`
 - `docs/concepts/governance.md`, `docs/guides/safety-control.md` (Scope-Leiter)
 - `src/core/tool-execution/__tests__/sessionScopedApproval.test.ts`
+
+## Review-Nachschärfung (adversarial Review 2026-07-14)
+
+Ein adversarialer Review des Branch-Diffs fand drei Punkte an der Session-Stufe,
+alle am 2026-07-14 gefixt:
+
+1. **Sandbox-Session-Grant ohne Confirm (MEDIUM).** Der neue Session-Button wurde
+   für jede nicht-alwaysAsk-Effektklasse gerendert, auch für `sandbox`. Ein einziger
+   unbestätigter Klick auf einer `evaluate_expression`-Karte schaltete damit ALLE
+   agent-geschriebene Code-Ausführung bis zum Plugin-Reload frei, obwohl FIX-44-03b
+   den Standing-Grant auf beiden Oberflächen bewusst hinter ein destruktives
+   Confirm-Modal legt. Obsidian-Sessions leben in der Praxis tagelang, der
+   Session-Grant ist damit funktional nah am Standing-Grant. Fix: neue pure Helper-
+   Funktion `scopeGrantNeedsConfirm(permKey, scope)` in `autoApprovalGrant.ts`
+   (sandbox verlangt Confirm für `session` und `standing`, nicht für `run`, weil der
+   Run-Grant mit dem Task stirbt); Session-Button-Handler zeigt bei sandbox dasselbe
+   `confirmModal` mit `ui.approval.sandboxGrantWarning`, Abbruch lässt die Karte
+   offen. Der Standing-Pfad (`enableBtn`) nutzt jetzt denselben Helper (eine
+   Wahrheitsquelle). TDD: 4 neue Tests in `waveB-approval-hardening.test.ts`
+   (RED verifiziert, dann GREEN).
+
+2. **Preview-Gate deckte Run-/Session-Button nicht (LOW).** Das Bulk-Write-Preview-
+   Gate (AUDIT-FEAT-14-07 L-5) deaktivierte nur Allow und Always-allow, bis der
+   Frontmatter-Operator-Preview die Trefferzahl zeigt. Run- und Session-Button
+   blieben klickbar, obwohl sie MEHR gewähren als das einmalige Allow. Fix: alle
+   vier Grant-Buttons hängen jetzt am selben Disable/Release-Set (gleicher
+   2s-Timeout). UI-only, kein Unit-Test möglich (DOM-Verdrahtung in der View).
+
+3. **Doku übertrieb die Grant-Präzision (LOW).** `safety-control.md` behauptete
+   "as precise as the card you approved", `governance.md` "stored under a resolved
+   key, not the coarse effect class". Wahr ist das nur für plugin-api (read/write);
+   für alle anderen Effekte IST der Grant-Schlüssel die grobe Klasse (ein
+   `delete_file`-Session-Grant deckt `move_file`/`create_folder`, eine MCP-Karte
+   deckt alle Server). Beide Stellen umformuliert: Grants decken die ganze
+   Effektklasse, plugin-api trägt als einzige Verfeinerung read vs. write
+   (FIX-44-08-Lehre: eine falsche Zusicherung ist schlimmer als eine fehlende).

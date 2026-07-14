@@ -64,3 +64,15 @@ Grant-Flags defensiv, falls sie doch ankommen.
 - `src/ui/settings/PermissionsTab.ts` (Kill-Switch-Sektion)
 - `src/ui/AgentSidebarView.ts` (Karten-Buttons unter Paranoid ausblenden)
 - `docs/guides/safety-control.md` (Kill-Switch-Abschnitt)
+
+## Review-Nachschärfung (adversarial Review 2026-07-14)
+
+Der Review bestätigte die Epoch-Mechanik als korrekt, fand aber die design-
+tragende Invariante ungepinnt: `RunGrantStore = {keys, epoch}` existiert genau
+deshalb, weil eine per-Pipeline-Epoch von einer NACH dem Reset gebauten Subtask-
+Pipeline frisch gestempelt würde und die vom Parent geerbten Grants am Widerruf
+vorbeischmuggeln könnte. Kein Test baute dieses Szenario nach; ein späteres
+Refactoring (Epoch zurück auf die Pipeline) wäre grün geblieben. Fix 2026-07-14:
+neuer Test in `killSwitch.test.ts` (Parent grantet note-edit für den Run, Epoch
+wird gebumpt, Child-Pipeline wird DANACH gebaut und adoptiert den Store via
+`setRunApprovedEffects`, Assertion: der nächste `write_file` im Child fragt).

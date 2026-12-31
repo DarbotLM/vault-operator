@@ -70,11 +70,15 @@ function checkCommand(command: string): string {
     if (typeof command !== 'string' || command.length === 0) {
         throw new SpawnNotAllowed(String(command), Object.keys(ALLOWED_BINARIES));
     }
-    if (SHELL_METACHARS.test(command)) {
+    // Only exempt separators on the current Windows runtime's absolute path.
+    const checked = process.platform === 'win32' && command === process.execPath
+        ? command.replaceAll('\\', '/')
+        : command;
+    if (SHELL_METACHARS.test(checked)) {
         throw new SpawnNotAllowed(command, Object.keys(ALLOWED_BINARIES));
     }
     const base = path.basename(command);
-    if (!(base in ALLOWED_BINARIES)) {
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_BINARIES, base)) {
         throw new SpawnNotAllowed(command, Object.keys(ALLOWED_BINARIES));
     }
     return command;

@@ -72,9 +72,10 @@ export function parseOpenRouterCatalog(json: unknown): Record<string, ModelPrice
         if (!Number.isFinite(n) || n <= 0 || n > MAX_PLAUSIBLE_PER_MILLION) return undefined;
         return n;
     };
+    let entryCount = 0;
     for (const entry of data) {
         // AUDIT-2026-07-02 I-1: bound the work a hostile catalog can cause.
-        if (Object.keys(catalog).length >= MAX_CATALOG_ENTRIES) break;
+        if (entryCount >= MAX_CATALOG_ENTRIES) break;
         const e = entry as { id?: unknown; pricing?: Record<string, unknown> };
         if (typeof e.id !== 'string' || !e.pricing) continue;
         const key = normalizeCatalogKey(e.id);
@@ -87,6 +88,7 @@ export function parseOpenRouterCatalog(json: unknown): Record<string, ModelPrice
         const cacheWrite = perMillion(e.pricing.input_cache_write, false);
         if (cacheRead !== undefined) price.cacheReadPerMillionUsd = cacheRead;
         if (cacheWrite !== undefined) price.cacheWritePerMillionUsd = cacheWrite;
+        if (!Object.prototype.hasOwnProperty.call(catalog, key)) entryCount++;
         catalog[key] = price;
     }
     return catalog;

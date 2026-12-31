@@ -17,12 +17,8 @@ describe('spawnAllowlist', () => {
         });
 
         it('accepts a full-path allowlisted binary via basename', () => {
-            const candidate = process.platform === 'win32'
-                ? 'C\\Program Files\\nodejs\\node.exe'
-                : '/usr/local/bin/node';
-            // We only check that the *check* passes -- if node is not installed at this
-            // path, spawnSync will fail with ENOENT, that is fine for this test.
-            expect(() => spawnAllowedSync(candidate, ['-e', 'process.exit(0)'])).not.toThrow(SpawnNotAllowed);
+            const result = spawnAllowedSync(process.execPath, ['-e', 'process.exit(0)']);
+            expect(result.status).toBe(0);
         });
 
         it('rejects a non-allowlisted binary', () => {

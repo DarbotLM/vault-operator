@@ -62,6 +62,7 @@ describe('NoteFreshnessHistoryStore (IMP-20-06-01 W1-T3)', () => {
 
     it('records a run with verdict and confidence', () => {
         store.recordRun({
+            now: new Date('2026-06-19T00:00:00Z'),
             path: 'Notes/A.md',
             runAt: '2026-06-19T00:00:00Z',
             verdict: 'matches',
@@ -77,6 +78,7 @@ describe('NoteFreshnessHistoryStore (IMP-20-06-01 W1-T3)', () => {
     it('keeps only the newest 5 runs per path when more are inserted', () => {
         for (let i = 1; i <= 6; i++) {
             store.recordRun({
+                now: new Date('2026-06-19T00:00:00Z'),
                 path: 'Notes/A.md',
                 runAt: `2026-06-${String(10 + i).padStart(2, '0')}T00:00:00Z`,
                 verdict: 'matches',
@@ -123,6 +125,7 @@ describe('NoteFreshnessHistoryStore (IMP-20-06-01 W1-T3)', () => {
     it('retains rows isolated per path (Note B is unaffected by Note A retention)', () => {
         for (let i = 1; i <= 6; i++) {
             store.recordRun({
+                now: new Date('2026-06-19T00:00:00Z'),
                 path: 'Notes/A.md',
                 runAt: `2026-06-${String(10 + i).padStart(2, '0')}T00:00:00Z`,
                 verdict: 'matches',
@@ -133,6 +136,7 @@ describe('NoteFreshnessHistoryStore (IMP-20-06-01 W1-T3)', () => {
             });
         }
         store.recordRun({
+            now: new Date('2026-06-19T00:00:00Z'),
             path: 'Notes/B.md',
             runAt: '2026-06-19T00:00:00Z',
             verdict: 'extends',
@@ -148,6 +152,7 @@ describe('NoteFreshnessHistoryStore (IMP-20-06-01 W1-T3)', () => {
 
     it('accepts optional summary and sources without breaking retention', () => {
         store.recordRun({
+            now: new Date('2026-06-19T00:00:00Z'),
             path: 'Notes/A.md',
             runAt: '2026-06-19T00:00:00Z',
             verdict: 'contradicts',
